@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandon Library — библиотека промтов для необычных персонажей</title>
+<meta name="description" content="Творческий эксперимент: офлайн-библиотека промтов персонажей в двух сборках — Brandon и Grok Bot edition.">
+<style>
+:root{--bg:#08080c;--tx:#f2f1f7;--mut:#a7a4b8;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.055);--a1:#b9a7ff;--a2:#6fd6c4;--r:22px}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:
+radial-gradient(900px 520px at 12% -8%,rgba(185,167,255,.20),transparent 62%),
+radial-gradient(900px 560px at 92% 6%,rgba(111,214,196,.16),transparent 62%),var(--bg);background-attachment:fixed}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(20px,5vw,56px) clamp(16px,4vw,32px) 40px}
+header{margin-bottom:clamp(24px,5vw,44px)}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);background:var(--glass);padding:5px 12px;border-radius:99px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.1;margin:16px 0 12px;font-weight:650;letter-spacing:-.01em}
+h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:680px;color:var(--mut);font-size:clamp(16px,2.4vw,19px);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(14px,2.5vw,24px)}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--glass);border-radius:var(--r);overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.35);transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2)}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line);background:#101016}
+.body{padding:clamp(16px,3vw,24px);display:flex;flex-direction:column;gap:10px;flex:1}
+.body h2{margin:0;font-size:22px;font-weight:620}
+.sub{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.c1 .sub{color:var(--a1)}.c2 .sub{color:var(--a2)}
+.body p{margin:0;color:var(--mut);flex:1}
+.btn{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:14px;color:var(--tx);text-decoration:none;font-weight:560;border:1px solid var(--line);background:rgba(255,255,255,.07);transition:background .2s,border-color .2s}
+.c1 .btn{border-color:rgba(185,167,255,.5);background:rgba(185,167,255,.14)}
+.c2 .btn{border-color:rgba(111,214,196,.5);background:rgba(111,214,196,.13)}
+.btn:hover{background:rgba(255,255,255,.14)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.note{margin-top:clamp(20px,4vw,34px);border:1px solid var(--line);background:var(--glass);border-radius:var(--r);padding:clamp(16px,3vw,24px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.note h3{margin:0 0 8px;font-size:17px}
+.note p{margin:0 0 8px;color:var(--mut)}
+.note p:last-child{margin:0}
+footer{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--mut);font-size:14px}
+a{color:var(--tx)}
+footer a{color:var(--a1)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="eyebrow">Творческий эксперимент</span>
+<h1>Brandon <span>Library</span></h1>
+<p class="lead">Библиотека промтов для необычных персонажей. Выберите героя, позу, план и эмоцию, соберите свой образ и скопируйте готовый промт. Работает прямо в браузере и без интернета.</p>
+</header>
+<main>
+<div class="grid">
+<article class="card c1">
+<img src="brandon-library/preview.svg" alt="Brandon Library: окно библиотеки персонажей" loading="lazy">
+<div class="body">
+<span class="sub">Промты человека</span>
+<h2>Brandon Library</h2>
+<p>112 персонажей с «индивидуальным языком» автора: повторяющиеся сегменты, материалы и эффекты. Жирным выделено то, что дописал Grok Bot в том же стиле.</p>
+<a class="btn" href="brandon-library/">Открыть библиотеку →</a>
+</div>
+</article>
+<article class="card c2">
+<img src="grokbot-edition/preview.svg" alt="Grok Bot edition: окно библиотеки персонажей" loading="lazy">
+<div class="body">
+<span class="sub">Креативная волна</span>
+<h2>Grok Bot edition</h2>
+<p>112 персонажей, которых придумал Grok Bot в том же духе: необычные материалы, странные детали, живые эмоции. Тот же конструктор, другой почерк.</p>
+<a class="btn" href="grokbot-edition/">Открыть edition →</a>
+</div>
+</article>
+</div>
+<section class="note">
+<h3>Про Spicy</h3>
+<p>В обеих сборках есть режим Spicy, но его поля здесь намеренно пустые. Их можно заполнить самому, на своём компьютере.</p>
+<p>Чтобы сохранить сборку себе, на странице репозитория нажмите Code → Download ZIP, распакуйте и откройте файл index.html в браузере.</p>
+</section>
+</main>
+<footer>
+<span>Свободно используйте и делитесь.</span>
+<a href="https://t.me/cozy_comm_comfyui" target="_blank" rel="noopener">Сообщество в Telegram: @cozy_comm_comfyui</a>
+<a href="https://github.com/Smack-World/Brandon-Library" target="_blank" rel="noopener">Репозиторий на GitHub</a>
+</footer>
+</div>
+</body>
+</html>

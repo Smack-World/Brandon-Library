@@ -1,0 +1,354 @@
+{
+ "meta": {
+  "title": "Brandon Library — шаблон персонажа",
+  "legend": "Жирным выделена доработка: то, чего не было в оригинале, дополнено в стиле автора",
+  "version": "template-2",
+  "count": 1,
+  "source": "Brandon Library",
+  "note": "gender: female / male / creature — нужен для «Смешать» в конструкторе. Пропущенный сегмент хранится как \"text\": \"\" и при сборке промта пропускается."
+ },
+ "characters": [
+  {
+   "id": "liruela-tambur",
+   "name": "Liruela Tambur",
+   "gender": "female",
+   "name_invented": false,
+   "lgb": false,
+   "world": "Струны и звук",
+   "summary": "Живая музыкальная шкатулка в образе женщины: заводной ключ на макушке, волосы из фортепианных струн, мелодия из открытой панели на груди.",
+   "stats": {
+    "prompts": 0,
+    "chat": 0,
+    "imagine": 0,
+    "generations": 0
+   },
+   "original": {
+    "text_en": "Liruela Tambur is a living music box in the shape of a slender woman. A brass winding key sits on the crown of her head. Her hair is made of coiled piano strings, copper-gold, falling to her shoulder blades. Her skin is pale lacquered wood with mother-of-pearl inlay in the shape of sheet-music notes. In her chest there is an openwork panel, and behind it a brass cylinder with tiny pins and a steel comb turns. When the key turns, a faint melody plays and glowing notes of light drift out. She wears harp-string stockings and ballet slippers made of folded sheet music with red velvet ribbons. On her back there is a hinged lid, slightly open.",
+    "en_from": "author",
+    "text_src": "",
+    "lang": "ru",
+    "date": "",
+    "source": {
+     "id": "",
+     "kind": "author",
+     "date": "",
+     "gens": null,
+     "chat": null
+    }
+   },
+   "datasets": [
+    {
+     "id": "base",
+     "title": "Базовый датасет",
+     "adult": false,
+     "segments": [
+      {
+       "key": "name",
+       "label": "Имя",
+       "text": "Liruela Tambur.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "gender",
+       "label": "Пол",
+       "text": "Female; a living music box shaped like a woman.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "age",
+       "label": "Возраст",
+       "text": "**Looks about 24.**",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "height",
+       "label": "Рост",
+       "text": "**About 172 cm, including the winding key on her crown.**",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "build",
+       "label": "Телосложение",
+       "text": "",
+       "adult": false,
+       "changed": false,
+       "short": "",
+       "tags": ""
+      },
+      {
+       "key": "head",
+       "label": "Голова",
+       "text": "A large brass winding key is set into the crown of her head; its bow is worn smooth from turning.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "face",
+       "label": "Лицо",
+       "text": "Delicate face of pale lacquered wood; a small round keyhole instead of a beauty mark on her left cheek; lips painted with a thin line of mother-of-pearl. **Faint seams of inlay run from the corners of her mouth to her jaw.**",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "eyes",
+       "label": "Глаза",
+       "text": "Glass eyes like polished amber marbles, with tiny rotating gears visible deep inside the pupils.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "hair",
+       "label": "Волосы",
+       "text": "Hair of coiled piano strings, copper-gold, falling to her shoulder blades; when she turns her head the strings hum softly.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "skin",
+       "label": "Кожа и фактура",
+       "text": "Pale lacquered wood with mother-of-pearl inlay in the shape of sheet-music notes scattered over her shoulders and collarbones.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "neck",
+       "label": "Шея",
+       "text": "**Long neck with a thin brass ring like a music-box hinge, mother-of-pearl notes climbing up to her jaw.**",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "torso",
+       "label": "Торс",
+       "text": "A fitted bodice of dark walnut with an openwork panel in the chest, through which a brass cylinder studded with tiny pins and a steel comb can be seen turning.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "arms",
+       "label": "Руки",
+       "text": "Slim jointed arms of lacquered wood with discreet brass hinges at the elbows.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "hands",
+       "label": "Кисти и ногти",
+       "text": "Long fingers with mother-of-pearl nails shaped like piano keys — alternating white and black. **Fine engraved staff lines run along the backs of her hands.**",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "legs",
+       "label": "Ноги",
+       "text": "Long slender legs in sheer stockings woven from harp strings, faintly shimmering.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "feet",
+       "label": "Стопы и обувь",
+       "text": "Ballet slippers made of folded sheet music, with ribbons of red velvet tied around the ankles.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "back",
+       "label": "Вид сзади",
+       "text": "Back view: a hinged lid on her back, slightly open, showing velvet lining and a small brass governor spinning; piano-string hair falling over the shoulders; harp-string stockings on the legs.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "clothing",
+       "label": "Одежда и материалы",
+       "text": "Dark walnut bodice with openwork chest panel, harp-string stockings, sheet-music ballet slippers with red velvet ribbons. **A short pleated skirt of layered sheet-music pages.**",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "accessories",
+       "label": "Аксессуары",
+       "text": "A brass winding key on the crown; **a thin ribbon bookmark tied around one wrist.**",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "effects",
+       "label": "Эффекты персонажа",
+       "text": "When the key on her crown turns, the cylinder in her chest rotates and a faint melody plays; tiny glowing notes of light drift out of the openwork panel and dissolve in the air. **The piano-string hair vibrates in tune with the melody.**",
+       "adult": false,
+       "changed": false
+      }
+     ],
+     "background": "An empty old ballroom at dusk, parquet floor covered with scattered sheet-music pages; tall windows with dusty velvet curtains; warm light from a single chandelier with half its candles burned out. **Fine dust hangs in the light like slow snow.**",
+     "bg_changed": false,
+     "sources": [],
+     "note": ""
+    },
+    {
+     "id": "v2",
+     "title": "Вариант 2: forgotten and closed",
+     "adult": false,
+     "segments": [
+      {
+       "key": "name",
+       "label": "Имя",
+       "text": "Liruela Tambur.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "gender",
+       "label": "Пол",
+       "text": "Female; a living music box shaped like a woman.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "age",
+       "label": "Возраст",
+       "text": "**Looks about 24.**",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "height",
+       "label": "Рост",
+       "text": "**About 172 cm, including the winding key on her crown.**",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "build",
+       "label": "Телосложение",
+       "text": "",
+       "adult": false,
+       "changed": false,
+       "short": "",
+       "tags": ""
+      },
+      {
+       "key": "head",
+       "label": "Голова",
+       "text": "The winding key on her crown is dark oxidized copper, and a small paper tag hangs from it on a string.",
+       "adult": false,
+       "changed": true
+      },
+      {
+       "key": "face",
+       "label": "Лицо",
+       "text": "Delicate face of pale lacquered wood; a small round keyhole instead of a beauty mark on her left cheek; lips painted with a thin line of mother-of-pearl. **Faint seams of inlay run from the corners of her mouth to her jaw.**",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "eyes",
+       "label": "Глаза",
+       "text": "Glass eyes like polished amber marbles, with tiny rotating gears visible deep inside the pupils.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "hair",
+       "label": "Волосы",
+       "text": "Hair of coiled piano strings, copper-gold, falling to her shoulder blades; when she turns her head the strings hum softly.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "skin",
+       "label": "Кожа и фактура",
+       "text": "Pale birch wood, slightly greyed, with inlay of tarnished silver instead of mother-of-pearl.",
+       "adult": false,
+       "changed": true
+      },
+      {
+       "key": "neck",
+       "label": "Шея",
+       "text": "**Long neck with a thin brass ring like a music-box hinge, mother-of-pearl notes climbing up to her jaw.**",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "torso",
+       "label": "Торс",
+       "text": "A fitted bodice of pale birch, its openwork panel shut; thin cracks run across the wood, and a muffled, slowed-down melody leaks through them.",
+       "adult": false,
+       "changed": true
+      },
+      {
+       "key": "arms",
+       "label": "Руки",
+       "text": "Slim jointed arms of lacquered wood with discreet brass hinges at the elbows.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "hands",
+       "label": "Кисти и ногти",
+       "text": "Long fingers with mother-of-pearl nails shaped like piano keys — alternating white and black. **Fine engraved staff lines run along the backs of her hands.**",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "legs",
+       "label": "Ноги",
+       "text": "Long slender legs in sheer stockings woven from harp strings, faintly shimmering.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "feet",
+       "label": "Стопы и обувь",
+       "text": "Ballet slippers made of folded sheet music, with ribbons of red velvet tied around the ankles.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "back",
+       "label": "Вид сзади",
+       "text": "Back view: a hinged lid on her back, slightly open, showing velvet lining and a small brass governor spinning; piano-string hair falling over the shoulders; harp-string stockings on the legs.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "clothing",
+       "label": "Одежда и материалы",
+       "text": "Dark walnut bodice with openwork chest panel, harp-string stockings, sheet-music ballet slippers with red velvet ribbons. **A short pleated skirt of layered sheet-music pages.**",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "accessories",
+       "label": "Аксессуары",
+       "text": "A brass winding key on the crown; **a thin ribbon bookmark tied around one wrist.**",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "effects",
+       "label": "Эффекты персонажа",
+       "text": "The key on her crown turns slowly by itself; no notes of light come out, only fine silver dust drifting from the cracks in the wood.",
+       "adult": false,
+       "changed": true
+      }
+     ],
+     "background": "The same ballroom, now abandoned and cold; windows frosted over; the chandelier dark; sheet-music pages yellowed and curled on the parquet. **A thin layer of dust covers everything.**",
+     "bg_changed": true,
+     "sources": [],
+     "note": "Забытая шкатулка: панель закрыта, дерево посерело, мелодия звучит приглушённо."
+    }
+   ],
+   "notes": [
+    "**Жирным** выделены дополнения, которых не было в исходном описании."
+   ],
+   "possibly_same": [],
+   "adult": false
+  }
+ ]
+}

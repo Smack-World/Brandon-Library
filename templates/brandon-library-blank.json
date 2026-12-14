@@ -1,0 +1,350 @@
+{
+ "meta": {
+  "title": "Brandon Library — шаблон персонажа",
+  "legend": "Жирным выделена доработка: то, чего не было в оригинале, дополнено в стиле автора",
+  "version": "template-2",
+  "count": 1,
+  "source": "Brandon Library",
+  "note": "gender: female / male / creature — нужен для «Смешать» в конструкторе. Пропущенный сегмент хранится как \"text\": \"\" и при сборке промта пропускается."
+ },
+ "characters": [
+  {
+   "id": "<id-латиницей-без-пробелов>",
+   "name": "<ИМЯ>",
+   "gender": "<female, male или creature>",
+   "name_invented": false,
+   "lgb": false,
+   "world": "<ГРУППА>",
+   "summary": "<краткое описание персонажа по-русски, одна фраза>",
+   "stats": {
+    "prompts": 0,
+    "chat": 0,
+    "imagine": 0,
+    "generations": 0
+   },
+   "original": {
+    "text_en": "<исходное описание персонажа на английском>",
+    "en_from": "author",
+    "text_src": "<исходное описание на языке автора>",
+    "lang": "<ru или en>",
+    "date": "<ГГГГ-ММ-ДД или пусто>",
+    "source": {
+     "id": "",
+     "kind": "author",
+     "date": "",
+     "gens": null,
+     "chat": null
+    }
+   },
+   "datasets": [
+    {
+     "id": "base",
+     "title": "Базовый датасет",
+     "adult": false,
+     "segments": [
+      {
+       "key": "name",
+       "label": "Имя",
+       "text": "<ИМЯ>.",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "gender",
+       "label": "Пол",
+       "text": "<пол на английском, например Female. / Male. / None — a machine.>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "age",
+       "label": "Возраст",
+       "text": "<возраст на английском, например 27 years old.>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "height",
+       "label": "Рост",
+       "text": "<рост на английском, например 175 cm tall.>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "build",
+       "label": "Телосложение",
+       "text": "<телосложение на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "head",
+       "label": "Голова",
+       "text": "<описание головы на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "face",
+       "label": "Лицо",
+       "text": "<описание лица на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "eyes",
+       "label": "Глаза",
+       "text": "<описание глаз на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "hair",
+       "label": "Волосы",
+       "text": "<описание волос на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "skin",
+       "label": "Кожа и фактура",
+       "text": "<описание кожи и фактуры на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "neck",
+       "label": "Шея",
+       "text": "<описание шеи на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "torso",
+       "label": "Торс",
+       "text": "<описание торса и верха одежды на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "arms",
+       "label": "Руки",
+       "text": "<описание рук на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "hands",
+       "label": "Кисти и ногти",
+       "text": "<описание кистей и ногтей на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "legs",
+       "label": "Ноги",
+       "text": "<описание ног на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "feet",
+       "label": "Стопы и обувь",
+       "text": "<описание стоп и обуви на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "back",
+       "label": "Вид сзади",
+       "text": "<вид сзади на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "clothing",
+       "label": "Одежда и материалы",
+       "text": "<одежда и материалы на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "accessories",
+       "label": "Аксессуары",
+       "text": "<аксессуары на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "effects",
+       "label": "Эффекты персонажа",
+       "text": "<собственные эффекты персонажа на английском>",
+       "adult": false,
+       "changed": false
+      }
+     ],
+     "background": "<фон на английском, отдельным пунктом>",
+     "bg_changed": false,
+     "sources": [],
+     "note": ""
+    },
+    {
+     "id": "v2",
+     "title": "Вариант 2: <короткое название варианта на английском>",
+     "adult": false,
+     "segments": [
+      {
+       "key": "name",
+       "label": "Имя",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "gender",
+       "label": "Пол",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "age",
+       "label": "Возраст",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "height",
+       "label": "Рост",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "build",
+       "label": "Телосложение",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "head",
+       "label": "Голова",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "face",
+       "label": "Лицо",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "eyes",
+       "label": "Глаза",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "hair",
+       "label": "Волосы",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "skin",
+       "label": "Кожа и фактура",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "neck",
+       "label": "Шея",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "torso",
+       "label": "Торс",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "arms",
+       "label": "Руки",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "hands",
+       "label": "Кисти и ногти",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "legs",
+       "label": "Ноги",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "feet",
+       "label": "Стопы и обувь",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "back",
+       "label": "Вид сзади",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "clothing",
+       "label": "Одежда и материалы",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "accessories",
+       "label": "Аксессуары",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      },
+      {
+       "key": "effects",
+       "label": "Эффекты персонажа",
+       "text": "<то же, что в базовом датасете, или изменённое описание на английском>",
+       "adult": false,
+       "changed": false
+      }
+     ],
+     "background": "<фон варианта на английском или тот же, что в базовом>",
+     "bg_changed": false,
+     "sources": [],
+     "note": "<чем вариант отличается, по-русски>"
+    }
+   ],
+   "notes": [
+    "<заметка по-русски>"
+   ],
+   "possibly_same": [],
+   "adult": false
+  }
+ ]
+}
