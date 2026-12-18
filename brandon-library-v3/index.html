@@ -781,6 +781,61 @@ body.light-theme .btn.primary { background: var(--acc); color: #ffffff; }
 .subcat-mini.subcat-del:hover { color: var(--danger); }
 .pe-subcat-row { margin-top: 2px; }
 
+/* r5: unified adaptive grid, floating drag, drop slot, lock */
+.workspace-grid {
+  grid-auto-flow: dense;
+  gap: 14px;
+  align-items: stretch;
+}
+.main-layout, .workspace-grid, .wb-block { min-width: 0; max-width: 100%; }
+body.edit-mode .block-head { cursor: grab; touch-action: none; }
+body.edit-mode .wb-block.is-locked .block-head { cursor: default; }
+.wb-block.is-floating {
+  position: fixed !important;
+  z-index: 1000;
+  margin: 0;
+  pointer-events: none;
+  will-change: transform;
+  box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 2px var(--acc);
+  opacity: .96;
+  overflow: hidden;
+}
+body.is-block-dragging { user-select: none; cursor: grabbing; }
+.drop-slot {
+  border: 2px dashed var(--acc);
+  border-radius: var(--r);
+  background: rgba(185, 167, 255, 0.10);
+  box-shadow: 0 0 0 4px rgba(185, 167, 255, 0.10), inset 0 0 24px rgba(185, 167, 255, 0.12);
+  min-height: 60px;
+  transition: background .2s ease;
+}
+.wb-block.is-resizing { outline: 2px solid var(--acc); }
+.span-badge {
+  position: absolute; right: 10px; bottom: 10px; z-index: 25;
+  font-family: var(--font-prompt); font-size: 11px;
+  padding: 2px 7px; border-radius: 999px;
+  background: var(--acc); color: var(--acc-fg);
+  pointer-events: none;
+}
+.lock-btn {
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 3px 6px; font-size: 12px; line-height: 1;
+  border-radius: 7px; border: 1px solid var(--line);
+  background: rgba(255,255,255,0.05); color: var(--mut);
+  filter: grayscale(1); opacity: .75;
+}
+body.edit-mode .lock-btn { display: inline-flex; }
+.lock-btn.locked { display: inline-flex; filter: none; opacity: 1; color: var(--gold); border-color: rgba(232,196,122,.5); background: rgba(232,196,122,.12); }
+.lock-btn.lock-badge-only { pointer-events: none; font-size: 11px; padding: 2px 5px; }
+body.edit-mode .wb-block.is-locked .resize-handle,
+body.edit-mode .wb-block.is-locked .resize-handle-right,
+body.edit-mode .wb-block.is-locked .drag-handle { display: none !important; }
+body.edit-mode .wb-block.is-locked { border-style: solid; border-color: rgba(232,196,122,.45); }
+
+.preset-editor select, .preset-editor input, .pe-add-form input { max-width: 100%; min-width: 0; }
+.preset-editor-head { min-width: 0; }
+
 </style>
 </head>
 <body class="pc-mode">
@@ -952,6 +1007,10 @@ window.I18N = {
     subcatDeleteConfirm: 'Удалить подкатегорию «{name}»? Пресеты останутся в «Все».',
     subcatDeleted: 'Подкатегория «{name}» удалена. Пресеты сохранены.',
     subcatUndoDelete: '↶ Отменить удаление',
+    lockBlock: 'Закрепить блок (защита от сдвига)',
+    unlockBlock: 'Открепить блок',
+    blockLocked: 'Блок «{name}» закреплён 📎',
+    blockUnlocked: 'Блок «{name}» откреплён',
     previewHint: 'PNG, JPG, WebP, SVG · 3:4 · сброс ↺ на карточке',
     fitCover: 'Cover',
     fitContain: 'Contain',
@@ -1101,6 +1160,10 @@ window.I18N = {
     subcatDeleteConfirm: 'Delete subcategory "{name}"? Presets stay under "All".',
     subcatDeleted: 'Subcategory "{name}" deleted. Presets kept.',
     subcatUndoDelete: '↶ Undo delete',
+    lockBlock: 'Lock block (prevent shift)',
+    unlockBlock: 'Unlock block',
+    blockLocked: 'Block "{name}" locked 📎',
+    blockUnlocked: 'Block "{name}" unlocked',
     previewHint: 'PNG, JPG, WebP, SVG · 3:4 · reset ↺ on card',
     fitCover: 'Cover',
     fitContain: 'Contain',
@@ -1248,6 +1311,10 @@ window.I18N = {
     subcatDeleteConfirm: '删除子分类「{name}」？预设将保留在「全部」中。',
     subcatDeleted: '已删除子分类「{name}」，预设已保留。',
     subcatUndoDelete: '↶ 撤销删除',
+    lockBlock: '固定模块（防止移动）',
+    unlockBlock: '取消固定模块',
+    blockLocked: '模块「{name}」已固定 📎',
+    blockUnlocked: '模块「{name}」已取消固定',
     previewHint: 'PNG, JPG, WebP, SVG · 3:4 · 卡片右上 ↺ 重置',
     fitCover: '填充',
     fitContain: '完整',
@@ -2395,7 +2462,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     sortedBlocks.forEach(blk => {
       if (blk.hidden && !ui.editMode) return;
       const section = document.createElement('section');
-      section.className = 'wb-block glass' + (blk.hidden ? ' hidden-block' : '');
+      section.className = 'wb-block glass' + (blk.hidden ? ' hidden-block' : '') + (blk.locked ? ' is-locked' : '');
       section.dataset.blockId = blk.id;
       section.style.gridColumn = 'span ' + Math.max(1, Math.min(12, Number(blk.colSpan || 6)));
       if (config.fonts.blockFonts && config.fonts.blockFonts[blk.id]) {
@@ -2430,6 +2497,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
             '<button class="btn xs blk-narrow-btn">−</button>' +
             '<button class="btn xs blk-wide-btn">+</button>' +
           '</div>' +
+          '<button class="lock-btn' + (blk.locked ? ' locked' : '') + (ui.editMode ? '' : ' lock-badge-only') + '" data-lock="' + escHtml(blk.id) + '" title="' + escHtml(t(blk.locked ? 'unlockBlock' : 'lockBlock')) + '" aria-pressed="' + (blk.locked ? 'true' : 'false') + '">📎</button>' +
           '<button class="mini-gear-btn" data-mini-gear="' + escHtml(blk.id) + '" title="' + escHtml(t('settingsWindowTitle', { name: titleText })) + '">⚙</button>' +
         '</div>';
       section.appendChild(head);
@@ -2442,6 +2510,13 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       head.querySelector('.blk-dn-btn').onclick = () => moveBlockOrder(blk.id, 1);
       head.querySelector('.blk-narrow-btn').onclick = () => { blk.colSpan = Math.max(2, (blk.colSpan || 6) - 1); saveState(); renderWorkspace(); };
       head.querySelector('.blk-wide-btn').onclick = () => { blk.colSpan = Math.min(12, (blk.colSpan || 6) + 1); saveState(); renderWorkspace(); };
+      head.querySelector('.lock-btn').onclick = (e) => {
+        e.stopPropagation();
+        if (!ui.editMode) return;
+        blk.locked = !blk.locked;
+        saveState(); renderWorkspace();
+        showToast(t(blk.locked ? 'blockLocked' : 'blockUnlocked', { name: titleText }));
+      };
       head.querySelector('.mini-gear-btn').onclick = () => {
         ui.drawerScope = blk.id;
         ui.drawerOpen = true;
@@ -2467,16 +2542,19 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       section.appendChild(rhCorner);
 
       bindColorSwatches(section);
-      bindBlockDragAndResize(section, blk, head.querySelector('.drag-handle'), rhRight, rhCorner);
+      bindBlockDragAndResize(section, blk, head, rhRight, rhCorner);
       grid.appendChild(section);
     });
     updatePromptOutputOnly();
+    observeWorkspaceGrid();
   }
 
   function moveBlockOrder(blockId, delta) {
     const sorted = config.blocks.slice().sort((a, b) => a.order - b.order);
     const idx = sorted.findIndex(b => b.id === blockId);
-    const target = idx + delta;
+    if (idx >= 0 && sorted[idx].locked) { showToast(t('blockLocked', { name: config.customBlockTitles[blockId] || t(sorted[idx].titleKey) })); return; }
+    let target = idx + delta;
+    while (target >= 0 && target < sorted.length && sorted[target].locked) target += delta;
     if (idx < 0 || target < 0 || target >= sorted.length) return;
     const tmp = sorted[idx].order;
     sorted[idx].order = sorted[target].order;
@@ -2485,67 +2563,228 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     renderWorkspace();
   }
 
-  function bindBlockDragAndResize(section, blk, handle, rhRight, rhCorner) {
-    if (handle) {
-      handle.addEventListener('pointerdown', (e) => {
-        if (!ui.editMode) return;
+  // ---- ComfyUI-style floating drag, FLIP reflow, snap & 📎 lock (r5) ----
+  const FLIP_MS = 240;
+  const FLIP_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  let gridObserver = null;
+
+  function gridBlocks() {
+    const grid = document.getElementById('workspaceGrid');
+    return grid ? Array.from(grid.querySelectorAll('.wb-block:not(.is-floating)')) : [];
+  }
+
+  function flipCapture() {
+    const map = new Map();
+    gridBlocks().forEach(el => map.set(el, el.getBoundingClientRect()));
+    return map;
+  }
+
+  function flipPlay(before) {
+    gridBlocks().forEach(el => {
+      const prev = before.get(el);
+      if (!prev) return;
+      const now = el.getBoundingClientRect();
+      const dx = prev.left - now.left, dy = prev.top - now.top;
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+      el.style.transition = 'none';
+      el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      void el.offsetWidth;
+      requestAnimationFrame(() => {
+        el.style.transition = 'transform ' + FLIP_MS + 'ms ' + FLIP_EASE;
+        el.style.transform = '';
+        setTimeout(() => { el.style.transition = ''; }, FLIP_MS + 40);
+      });
+    });
+  }
+
+  function reorderKeepingLocked(seq, draggedId, targetIdx) {
+    const lockedAt = new Map();
+    seq.forEach((b, i) => { if (b.locked && b.id !== draggedId) lockedAt.set(i, b); });
+    const freeIdx = [];
+    for (let i = 0; i < seq.length; i++) if (!lockedAt.has(i)) freeIdx.push(i);
+    const moving = seq.filter(b => !(b.locked && b.id !== draggedId));
+    const dragged = seq.find(b => b.id === draggedId);
+    const rest = moving.filter(b => b.id !== draggedId);
+    let pos = freeIdx.findIndex(i => i >= targetIdx);
+    if (pos < 0) pos = freeIdx.length;
+    if (lockedAt.has(targetIdx)) {
+      let best = 0, bestD = Infinity;
+      freeIdx.forEach((fi, k) => { const d = Math.abs(fi - targetIdx); if (d < bestD) { bestD = d; best = k; } });
+      pos = best;
+    }
+    rest.splice(Math.max(0, Math.min(rest.length, pos)), 0, dragged);
+    const out = new Array(seq.length);
+    lockedAt.forEach((b, i) => { out[i] = b; });
+    let k = 0;
+    for (let i = 0; i < seq.length; i++) if (!out[i]) out[i] = rest[k++];
+    return out;
+  }
+
+  function applyOrderToDom(seq) {
+    const grid = document.getElementById('workspaceGrid');
+    const ph = grid.querySelector('.drop-slot');
+    seq.forEach(b => {
+      const el = grid.querySelector('.wb-block[data-block-id="' + b.id + '"]');
+      if (!el) return;
+      if (ph && b.id === ui.dragBlockId) grid.appendChild(ph);
+      else grid.appendChild(el);
+    });
+    if (ph && !ph.parentNode) grid.appendChild(ph);
+  }
+
+  function commitOrder(seq) {
+    seq.forEach((b, i) => { b.order = i; });
+  }
+
+  function bindBlockDragAndResize(section, blk, head, rhRight, rhCorner) {
+    if (head) {
+      head.addEventListener('pointerdown', (e) => {
+        if (!ui.editMode || e.button !== 0) return;
+        if (e.target.closest('button, input, select, textarea, a, .color-swatch-wrap')) return;
+        if (blk.locked) { showToast(t('blockLocked', { name: config.customBlockTitles[blk.id] || t(blk.titleKey) })); return; }
         e.preventDefault();
-        section.classList.add('dragging');
-        let overBlockId = null;
-        const onMove = (ev) => {
-          const el = document.elementFromPoint(ev.clientX, ev.clientY);
-          const targetSec = el && el.closest ? el.closest('.wb-block') : null;
-          document.querySelectorAll('.wb-block.drop-target').forEach(x => x.classList.remove('drop-target'));
-          if (targetSec && targetSec.dataset.blockId !== blk.id) {
-            overBlockId = targetSec.dataset.blockId;
-            targetSec.classList.add('drop-target');
-          } else overBlockId = null;
+        const grid = document.getElementById('workspaceGrid');
+        const rect = section.getBoundingClientRect();
+        const offX = e.clientX - rect.left, offY = e.clientY - rect.top;
+        const startX = e.clientX, startY = e.clientY;
+        let started = false;
+        let placeholder = null;
+        let seq = config.blocks.slice().sort((a, b) => a.order - b.order).filter(b => !(b.hidden && !ui.editMode));
+        const pointerId = e.pointerId;
+        try { head.setPointerCapture(pointerId); } catch (err) {}
+
+        const begin = () => {
+          started = true;
+          ui.dragBlockId = blk.id;
+          placeholder = document.createElement('div');
+          placeholder.className = 'drop-slot';
+          placeholder.dataset.slotFor = blk.id;
+          placeholder.style.gridColumn = section.style.gridColumn;
+          placeholder.style.height = rect.height + 'px';
+          grid.insertBefore(placeholder, section);
+          document.body.appendChild(section);
+          section.classList.add('is-floating', 'dragging');
+          section.style.width = rect.width + 'px';
+          section.style.height = rect.height + 'px';
+          section.style.left = '0px';
+          section.style.top = '0px';
+          section.style.transform = 'translate3d(' + rect.left + 'px,' + rect.top + 'px,0) scale(1.015)';
+          document.body.classList.add('is-block-dragging');
         };
-        const onUp = () => {
-          window.removeEventListener('pointermove', onMove);
-          window.removeEventListener('pointerup', onUp);
-          section.classList.remove('dragging');
-          document.querySelectorAll('.wb-block.drop-target').forEach(x => x.classList.remove('drop-target'));
-          if (overBlockId) {
-            const other = config.blocks.find(b => b.id === overBlockId);
-            if (other) {
-              const tmp = blk.order; blk.order = other.order; other.order = tmp;
-              saveState(); renderWorkspace();
+
+        const onMove = (ev) => {
+          if (!started) {
+            if (Math.hypot(ev.clientX - startX, ev.clientY - startY) < 4) return;
+            begin();
+          }
+          section.style.transform = 'translate3d(' + (ev.clientX - offX) + 'px,' + (ev.clientY - offY) + 'px,0) scale(1.015)';
+          if (ev.clientY < 60) window.scrollBy(0, -12);
+          else if (ev.clientY > window.innerHeight - 60) window.scrollBy(0, 12);
+
+          const nodes = Array.from(grid.children).filter(n => n.classList.contains('wb-block') || n.classList.contains('drop-slot'));
+          const phIdx = nodes.indexOf(placeholder);
+          let bestIdx = phIdx, bestD = Infinity;
+          nodes.forEach((n, i) => {
+            const r = n.getBoundingClientRect();
+            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+            const d = Math.hypot((ev.clientX - cx) * 0.8, ev.clientY - cy);
+            const inside = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+            const score = inside ? -1 : d;
+            if (score < bestD) { bestD = score; bestIdx = i; }
+          });
+          if (bestIdx !== phIdx) {
+            const targetIdx = Math.max(0, Math.min(seq.length - 1, bestIdx));
+            const next = reorderKeepingLocked(seq, blk.id, targetIdx);
+            if (next.map(b => b.id).join() !== seq.map(b => b.id).join()) {
+              const before = flipCapture();
+              const phBefore = placeholder.getBoundingClientRect();
+              seq = next;
+              applyOrderToDom(seq);
+              before.set(placeholder, phBefore);
+              flipPlay(before);
             }
           }
         };
+
+        const finish = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', finish);
+          window.removeEventListener('pointercancel', finish);
+          if (!started) return;
+          const target = placeholder.getBoundingClientRect();
+          section.style.transition = 'transform ' + FLIP_MS + 'ms ' + FLIP_EASE + ', width ' + FLIP_MS + 'ms ' + FLIP_EASE + ', height ' + FLIP_MS + 'ms ' + FLIP_EASE;
+          section.style.transform = 'translate3d(' + target.left + 'px,' + target.top + 'px,0) scale(1)';
+          section.style.width = target.width + 'px';
+          section.style.height = target.height + 'px';
+          setTimeout(() => {
+            grid.insertBefore(section, placeholder);
+            placeholder.remove();
+            section.classList.remove('is-floating', 'dragging');
+            ['width', 'height', 'left', 'top', 'transform', 'transition'].forEach(p => { section.style[p] = ''; });
+            document.body.classList.remove('is-block-dragging');
+            ui.dragBlockId = '';
+            commitOrder(seq.concat(config.blocks.filter(b => !seq.includes(b))));
+            saveState();
+            renderWorkspace();
+          }, FLIP_MS + 10);
+        };
         window.addEventListener('pointermove', onMove);
-        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointerup', finish);
+        window.addEventListener('pointercancel', finish);
       });
     }
 
     const startResize = (e) => {
-      if (!ui.editMode) return;
+      if (!ui.editMode || e.button !== 0) return;
+      if (blk.locked) return;
       e.preventDefault();
       e.stopPropagation();
       const grid = document.getElementById('workspaceGrid');
       const gridW = grid ? grid.getBoundingClientRect().width : 1000;
-      const colW = Math.max(40, gridW / 12);
+      const gap = 14;
+      const colW = Math.max(30, (gridW - gap * 11) / 12 + gap);
       const startX = e.clientX;
       const startSpan = blk.colSpan || 6;
+      const badge = document.createElement('div');
+      badge.className = 'span-badge';
+      badge.textContent = startSpan + ' / 12';
+      section.appendChild(badge);
+      section.classList.add('is-resizing');
       const onMove = (ev) => {
         const dx = ev.clientX - startX;
         const nextSpan = Math.max(2, Math.min(12, Math.round(startSpan + dx / colW)));
         if (nextSpan !== blk.colSpan) {
+          const before = flipCapture();
           blk.colSpan = nextSpan;
           section.style.gridColumn = 'span ' + nextSpan;
+          badge.textContent = nextSpan + ' / 12';
+          flipPlay(before);
         }
       };
       const onUp = () => {
         window.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        badge.remove();
+        section.classList.remove('is-resizing');
         saveState(); renderWorkspace();
       };
       window.addEventListener('pointermove', onMove);
       window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
     };
     if (rhRight) rhRight.addEventListener('pointerdown', startResize);
     if (rhCorner) rhCorner.addEventListener('pointerdown', startResize);
+  }
+
+  function observeWorkspaceGrid() {
+    const grid = document.getElementById('workspaceGrid');
+    if (!grid || gridObserver || typeof ResizeObserver === 'undefined') return;
+    gridObserver = new ResizeObserver(entries => {
+      const w = entries[0].contentRect.width;
+      grid.dataset.cols = (w < 760 || document.body.classList.contains('mobile-adapt')) ? '1' : '12';
+    });
+    gridObserver.observe(grid);
   }
 
   function focusCharHubBlock(prefillRawText) {
