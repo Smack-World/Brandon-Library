@@ -752,6 +752,24 @@ body.light-theme .prompt-colored-view {
 body.light-theme .btn { background: rgba(15, 23, 42, 0.06); }
 body.light-theme .btn.primary { background: var(--acc); color: #ffffff; }
 
+/* Preset editor + preview target hint */
+.prev-target-hint { font-size: 11.5px; color: var(--gold); font-weight: 600; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preset-editor {
+  display: flex; flex-direction: column; gap: 7px;
+  padding: 9px 10px; border-radius: 10px;
+  border: 1px solid rgba(185, 167, 255, 0.35);
+  background: rgba(185, 167, 255, 0.06);
+  font-size: 12px;
+}
+.preset-editor-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.pe-grid { display: grid; grid-template-columns: auto 1fr; gap: 7px; align-items: end; }
+.pe-field { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--mut); }
+.pe-code-badge { font-size: 12px; padding: 5px 8px; }
+.pe-status { font-size: 11px; color: var(--ok); }
+.pe-empty { color: var(--mut); font-size: 12px; }
+.pe-add-form { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; border-top: 1px dashed var(--line); }
+.pe-add-form[hidden] { display: none; }
+
 </style>
 </head>
 <body class="pc-mode">
@@ -904,6 +922,17 @@ window.I18N = {
     addTpl: '+ Шаблон',
     previewNumberLabel: '№ шаблона (0001):',
     uploadPreview: 'Загрузить превью',
+    presetEditorTitle: 'Редактор выбранного пресета',
+    presetLabelField: 'Название:',
+    presetTextField: 'Текст промта:',
+    presetSaveChanges: 'Сохранить изменения',
+    presetSaved: '✓ Сохранено',
+    presetEditorEmpty: 'Выберите пресет, чтобы увидеть и отредактировать его текст.',
+    presetAddBtn: '+ Добавить пресет',
+    presetNewLabelPh: 'Название нового пресета',
+    presetNewTextPh: 'Текст промта нового пресета',
+    presetAddConfirm: 'Добавить',
+    presetAdded: 'Добавлен пресет {code} · {name}',
     previewHint: 'PNG, JPG, WebP, SVG · 3:4 · сброс ↺ на карточке',
     fitCover: 'Cover',
     fitContain: 'Contain',
@@ -1034,6 +1063,17 @@ window.I18N = {
     addTpl: '+ Template',
     previewNumberLabel: 'Template # (0001):',
     uploadPreview: 'Upload Preview',
+    presetEditorTitle: 'Selected Preset Editor',
+    presetLabelField: 'Name:',
+    presetTextField: 'Prompt text:',
+    presetSaveChanges: 'Save changes',
+    presetSaved: '✓ Saved',
+    presetEditorEmpty: 'Select a preset to view and edit its text.',
+    presetAddBtn: '+ Add preset',
+    presetNewLabelPh: 'New preset name',
+    presetNewTextPh: 'New preset prompt text',
+    presetAddConfirm: 'Add',
+    presetAdded: 'Added preset {code} · {name}',
     previewHint: 'PNG, JPG, WebP, SVG · 3:4 · reset ↺ on card',
     fitCover: 'Cover',
     fitContain: 'Contain',
@@ -1162,6 +1202,17 @@ window.I18N = {
     addTpl: '+ 新增模板',
     previewNumberLabel: '模板编号 (0001)：',
     uploadPreview: '上传预览图',
+    presetEditorTitle: '所选预设编辑器',
+    presetLabelField: '名称：',
+    presetTextField: '提示词文本：',
+    presetSaveChanges: '保存修改',
+    presetSaved: '✓ 已保存',
+    presetEditorEmpty: '选择一个预设以查看和编辑其文本。',
+    presetAddBtn: '+ 添加预设',
+    presetNewLabelPh: '新预设名称',
+    presetNewTextPh: '新预设提示词文本',
+    presetAddConfirm: '添加',
+    presetAdded: '已添加预设 {code} · {name}',
     previewHint: 'PNG, JPG, WebP, SVG · 3:4 · 卡片右上 ↺ 重置',
     fitCover: '填充',
     fitContain: '完整',
@@ -1425,6 +1476,9 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     activeEmotionId: '',
     preEnabled: false,
     activePreId: 'pre-sheet',
+    previewTarget: {},
+    editorSel: {},
+    openAddForm: '',
     postEnabled: false,
     activePostId: 'post-3view',
     activeComboId: '',
@@ -1770,6 +1824,134 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     });
     const egBtn = document.getElementById('editGridBtn');
     if (egBtn) egBtn.classList.toggle('active', ui.editMode);
+  }
+
+
+  // ---- Preset preview target code + inline preset editor (r3) ----
+  function getPreviewTargetCode(groupKey) {
+    const items = config.templates[groupKey] || [];
+    const manual = ui.previewTarget[groupKey];
+    if (manual) return manual;
+    const ed = getEditorItem(groupKey);
+    if (ed) return ed.code;
+    return items[0] ? items[0].code : '0001';
+  }
+
+  function getEditorItem(groupKey) {
+    const items = config.templates[groupKey] || [];
+    const selId = ui.editorSel[groupKey];
+    let it = selId ? items.find(x => x.id === selId) : null;
+    if (!it) {
+      let actId = '';
+      if (groupKey === 'poses') actId = ui.activePoseId;
+      else if (groupKey === 'framings') actId = ui.activeFramingId;
+      else if (groupKey === 'emotions') actId = ui.activeEmotionId;
+      else if (groupKey === 'preWrappers') actId = ui.activePreId;
+      else if (groupKey === 'postWrappers') actId = ui.activePostId;
+      it = items.find(x => x.id === actId) || null;
+    }
+    return it;
+  }
+
+  function selectPresetForEditing(groupKey, item) {
+    ui.editorSel[groupKey] = item ? item.id : '';
+    ui.previewTarget[groupKey] = item ? item.code : '';
+  }
+
+  function previewTargetHint(groupKey, code) {
+    const it = (config.templates[groupKey] || []).find(x => x.code === code);
+    return it ? ('→ ' + it.code + ' · ' + it.label) : ('→ ' + code + ' · ?');
+  }
+
+  function buildPresetEditor(groupKey, opts) {
+    opts = opts || {};
+    const items = config.templates[groupKey] || [];
+    const ed = getEditorItem(groupKey);
+    const panel = document.createElement('div');
+    panel.className = 'preset-editor';
+    panel.dataset.editorGroup = groupKey;
+    const selOpts = items.map(x =>
+      '<option value="' + escHtml(x.id) + '" ' + (ed && ed.id === x.id ? 'selected' : '') + '>' + escHtml(x.code + ' · ' + x.label) + '</option>'
+    ).join('');
+    panel.innerHTML =
+      '<div class="preset-editor-head">' +
+        '<strong>✎ ' + escHtml(t('presetEditorTitle')) + '</strong>' +
+        (items.length ? '<select class="select-input pe-select" style="width:auto;max-width:260px;padding:3px 6px">' + selOpts + '</select>' : '') +
+      '</div>' +
+      (ed
+        ? '<div class="pe-grid">' +
+            '<div class="pe-code"><span class="badge code pe-code-badge">' + escHtml(ed.code) + '</span></div>' +
+            '<label class="pe-field"><span>' + escHtml(t('presetLabelField')) + '</span><input type="text" class="text-input pe-label" value="' + escHtml(ed.label) + '" /></label>' +
+          '</div>' +
+          '<label class="pe-field"><span>' + escHtml(t('presetTextField')) + '</span><textarea class="textarea-input pe-text" rows="3">' + escHtml(ed.text || '') + '</textarea></label>' +
+          '<div class="row-inline"><button class="btn xs primary pe-save">' + escHtml(t('presetSaveChanges')) + '</button><span class="pe-status"></span></div>'
+        : '<div class="pe-empty">' + escHtml(t('presetEditorEmpty')) + '</div>') +
+      '<div class="row-inline"><button class="btn xs pe-add-toggle">' + escHtml(t('presetAddBtn')) + '</button></div>' +
+      '<div class="pe-add-form"' + (ui.openAddForm === groupKey ? '' : ' hidden') + '>' +
+        '<input type="text" class="text-input pe-new-label" placeholder="' + escHtml(t('presetNewLabelPh')) + '" />' +
+        '<textarea class="textarea-input pe-new-text" rows="2" placeholder="' + escHtml(t('presetNewTextPh')) + '"></textarea>' +
+        '<div class="row-inline"><button class="btn xs primary pe-new-save">' + escHtml(t('presetAddConfirm')) + '</button>' +
+        '<span class="hint" style="font-size:11px;color:var(--mut)">→ ' + escHtml(pad4(items.length + 1)) + '</span></div>' +
+      '</div>';
+
+    const sel = panel.querySelector('.pe-select');
+    if (sel) sel.onchange = () => {
+      const it = items.find(x => x.id === sel.value);
+      selectPresetForEditing(groupKey, it);
+      renderWorkspace();
+    };
+    if (ed) {
+      const lbl = panel.querySelector('.pe-label');
+      const txt = panel.querySelector('.pe-text');
+      const status = panel.querySelector('.pe-status');
+      const applyEdits = (rerenderCards) => {
+        ed.label = lbl.value;
+        ed.text = txt.value;
+        if (ed.short !== undefined && ed.short !== null) ed.short = '';
+        saveState();
+        // live sync card labels / chip labels / preview hint / final prompt without losing focus
+        document.querySelectorAll('[data-tpl-id="' + ed.id + '"] .tpl-label').forEach(el => { el.textContent = ed.label; });
+        document.querySelectorAll('.wrapper-chip[data-wid="' + ed.id + '"] > span:nth-child(2)').forEach(el => { el.textContent = ed.label; });
+        document.querySelectorAll('.wrapper-chip[data-wid="' + ed.id + '"]').forEach(el => { el.title = ed.text; });
+        const hint = document.querySelector('.prev-target-hint[data-hint-group="' + groupKey + '"]');
+        const inp = document.querySelector('.prev-num-input[data-code-group="' + groupKey + '"]');
+        if (hint && inp) hint.textContent = previewTargetHint(groupKey, pad4(parseInt(inp.value, 10) || 1));
+        if (sel) { const o = Array.from(sel.options).find(o => o.value === ed.id); if (o) o.textContent = ed.code + ' · ' + ed.label; }
+        updatePromptOutputOnly();
+        if (status) status.textContent = t('presetSaved');
+      };
+      lbl.oninput = () => applyEdits();
+      txt.oninput = () => applyEdits();
+      panel.querySelector('.pe-save').onclick = () => { applyEdits(); showToast(t('presetSaved')); };
+    }
+    panel.querySelector('.pe-add-toggle').onclick = () => {
+      ui.openAddForm = ui.openAddForm === groupKey ? '' : groupKey;
+      const f = panel.querySelector('.pe-add-form');
+      f.hidden = ui.openAddForm !== groupKey;
+      if (!f.hidden) { const i = f.querySelector('.pe-new-label'); if (i) i.focus(); }
+    };
+    panel.querySelector('.pe-new-save').onclick = () => {
+      const label = (panel.querySelector('.pe-new-label').value || '').trim();
+      const text = (panel.querySelector('.pe-new-text').value || '').trim();
+      if (!label && !text) return;
+      const newItem = { id: groupKey + '_' + Date.now().toString(36), label: label || text.slice(0, 30), text: text || label, short: '', tags: '', preview: '', fit: 'cover' };
+      const next = items.concat([newItem]);
+      config.templates[groupKey] = assignSequentialCodes(next);
+      const created = config.templates[groupKey][config.templates[groupKey].length - 1];
+      pushUndo();
+      // select the new preset (so it contributes to the final prompt) and target it in the preview uploader
+      if (groupKey === 'poses') { ui.activePoseId = created.id; ui.activeComboId = ''; }
+      else if (groupKey === 'framings') { ui.activeFramingId = created.id; ui.activeComboId = ''; }
+      else if (groupKey === 'emotions') { ui.activeEmotionId = created.id; ui.activeComboId = ''; }
+      else if (groupKey === 'preWrappers') { ui.activePreId = created.id; ui.preEnabled = true; }
+      else if (groupKey === 'postWrappers') { ui.activePostId = created.id; ui.postEnabled = true; }
+      selectPresetForEditing(groupKey, created);
+      ui.openAddForm = '';
+      saveState();
+      renderWorkspace();
+      showToast(t('presetAdded', { code: created.code, name: created.label }));
+    };
+    return panel;
   }
 
   // Character deletion with confirmation + Undo
@@ -2426,14 +2608,10 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         if (e.target.closest('.wrap-del-btn')) return;
         pushUndo(); setActiveId(chip.dataset.wid);
         if (!enabled) setEnabled(true);
+        selectPresetForEditing(groupKey, items.find(x => x.id === chip.dataset.wid) || null);
         renderWorkspace();
       };
-      chip.ondblclick = () => {
-        const w = items.find(x => x.id === chip.dataset.wid);
-        if (!w) return;
-        const nextText = prompt(w.label, w.text);
-        if (nextText != null) { w.text = nextText.trim(); saveState(); renderWorkspace(); }
-      };
+
     });
     box.querySelectorAll('.wrap-del-btn').forEach(btn => {
       btn.onclick = (e) => {
@@ -2445,16 +2623,45 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       };
     });
     box.querySelector('.wrap-add-btn').onclick = () => {
-      const label = prompt('Label:');
-      if (!label) return;
-      const text = prompt('Prompt text:', '');
-      if (text == null) return;
-      items.push({ id: groupKey + '_' + Date.now(), label: label.trim(), text: text.trim(), preview: '', fit: 'cover' });
-      config.templates[groupKey] = assignSequentialCodes(items);
-      saveState(); renderWorkspace();
+      ui.openAddForm = groupKey;
+      renderWorkspace();
+      const inp = document.querySelector('.preset-editor[data-editor-group="' + groupKey + '"] .pe-new-label');
+      if (inp) inp.focus();
     };
     box.querySelector('.wrap-save-btn').onclick = () => exportTemplateSubgroup(groupKey);
     box.querySelector('.wrap-load-btn').onclick = () => triggerImportTemplateSubgroup(groupKey);
+
+    // Preview uploader for wrappers (target code auto-follows the selected wrapper)
+    const wUp = document.createElement('div');
+    wUp.className = 'preview-upload-bar';
+    wUp.innerHTML =
+      '<label>' + escHtml(t('previewNumberLabel')) + '</label>' +
+      '<input type="text" class="text-input prev-num-input" data-code-group="' + groupKey + '" value="' + escHtml(getPreviewTargetCode(groupKey)) + '" style="width:68px;padding:3px 6px;font-family:var(--font-prompt)" />' +
+      '<span class="prev-target-hint" data-hint-group="' + groupKey + '">' + escHtml(previewTargetHint(groupKey, getPreviewTargetCode(groupKey))) + '</span>' +
+      '<button class="btn xs prev-up-btn">' + escHtml(t('uploadPreview')) + '</button>' +
+      '<input type="file" class="prev-file-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden />';
+    const wNum = wUp.querySelector('.prev-num-input');
+    const wFile = wUp.querySelector('.prev-file-input');
+    wNum.oninput = () => {
+      ui.previewTarget[groupKey] = wNum.value.trim();
+      wUp.querySelector('.prev-target-hint').textContent = previewTargetHint(groupKey, pad4(parseInt(wNum.value, 10) || 1));
+    };
+    wUp.querySelector('.prev-up-btn').onclick = () => wFile.click();
+    wFile.onchange = () => {
+      const f = wFile.files && wFile.files[0];
+      if (!f) return;
+      const targetCode = pad4(parseInt(wNum.value, 10) || 1);
+      scaleImageTo3x4DataUrl(f, (dataUrl) => {
+        const target = (config.templates[groupKey] || []).find(x => x.code === targetCode);
+        if (!target) { showToast('Template #' + targetCode + ' not found'); return; }
+        target.preview = dataUrl;
+        saveState(); renderWorkspace();
+        showToast('Preview bound to #' + targetCode + ' (' + target.label + ')');
+      });
+      wFile.value = '';
+    };
+    box.appendChild(wUp);
+    box.appendChild(buildPresetEditor(groupKey));
     container.appendChild(box);
   }
 
@@ -2529,7 +2736,11 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       '<button class="btn sm ' + (ui.sceneTab === s.id ? 'active' : '') + '" data-stab="' + s.id + '">' + escHtml(s.label) + '</button>'
     ).join('');
     tabsBar.querySelectorAll('button').forEach(b => {
-      b.onclick = () => { ui.sceneTab = b.dataset.stab; renderWorkspace(); };
+      b.onclick = () => {
+        ui.sceneTab = b.dataset.stab;
+        ['poses', 'framings', 'emotions'].forEach(g => { ui.previewTarget[g] = ''; ui.editorSel[g] = ''; });
+        renderWorkspace();
+      };
     });
     container.appendChild(tabsBar);
 
@@ -2546,9 +2757,11 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       const setActive = (id) => {
         pushUndo();
         ui.activeComboId = '';
-        if (groupKey === 'poses') ui.activePoseId = (ui.activePoseId === id ? '' : id);
-        else if (groupKey === 'framings') ui.activeFramingId = (ui.activeFramingId === id ? '' : id);
-        else ui.activeEmotionId = (ui.activeEmotionId === id ? '' : id);
+        let nowActive = '';
+        if (groupKey === 'poses') { ui.activePoseId = (ui.activePoseId === id ? '' : id); nowActive = ui.activePoseId; }
+        else if (groupKey === 'framings') { ui.activeFramingId = (ui.activeFramingId === id ? '' : id); nowActive = ui.activeFramingId; }
+        else { ui.activeEmotionId = (ui.activeEmotionId === id ? '' : id); nowActive = ui.activeEmotionId; }
+        selectPresetForEditing(groupKey, items.find(x => x.id === (nowActive || id)) || null);
         renderWorkspace();
       };
 
@@ -2566,13 +2779,10 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           '<button class="btn xs tpl-load-btn">' + escHtml(t('loadTplJson')) + '</button>' +
         '</div>';
       sHead.querySelector('.tpl-add-btn').onclick = () => {
-        const label = prompt('Template label:');
-        if (!label) return;
-        const text = prompt('Prompt text:', label);
-        if (text == null) return;
-        items.push({ id: groupKey + '_' + Date.now(), label: label.trim(), text: text.trim(), short: text.trim(), tags: label.trim(), preview: '', fit: 'cover' });
-        config.templates[groupKey] = assignSequentialCodes(items);
-        saveState(); renderWorkspace();
+        ui.openAddForm = groupKey;
+        renderWorkspace();
+        const inp = document.querySelector('.preset-editor[data-editor-group="' + groupKey + '"] .pe-new-label');
+        if (inp) inp.focus();
       };
       sHead.querySelector('.tpl-save-btn').onclick = () => exportTemplateSubgroup(groupKey);
       sHead.querySelector('.tpl-load-btn').onclick = () => triggerImportTemplateSubgroup(groupKey);
@@ -2583,7 +2793,8 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       upBar.className = 'preview-upload-bar';
       upBar.innerHTML =
         '<label>' + escHtml(t('previewNumberLabel')) + '</label>' +
-        '<input type="text" class="text-input prev-num-input" value="0001" style="width:68px;padding:3px 6px;font-family:var(--font-prompt)" />' +
+        '<input type="text" class="text-input prev-num-input" data-code-group="' + groupKey + '"' + (groupKey === 'poses' ? ' id="photoPreviewCode"' : '') + ' value="' + escHtml(getPreviewTargetCode(groupKey)) + '" style="width:68px;padding:3px 6px;font-family:var(--font-prompt)" />' +
+        '<span class="prev-target-hint" data-hint-group="' + groupKey + '">' + escHtml(previewTargetHint(groupKey, getPreviewTargetCode(groupKey))) + '</span>' +
         '<select class="select-input prev-fit-select" style="width:auto;padding:3px 6px">' +
           '<option value="cover">' + escHtml(t('fitCover')) + '</option>' +
           '<option value="contain">' + escHtml(t('fitContain')) + '</option>' +
@@ -2593,6 +2804,11 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         '<span class="hint">' + escHtml(t('previewHint')) + '</span>';
 
       const numIn = upBar.querySelector('.prev-num-input');
+      numIn.oninput = () => {
+        ui.previewTarget[groupKey] = numIn.value.trim();
+        const hint = upBar.querySelector('.prev-target-hint');
+        if (hint) hint.textContent = previewTargetHint(groupKey, pad4(parseInt(numIn.value, 10) || 1));
+      };
       const fitSel = upBar.querySelector('.prev-fit-select');
       const fileIn = upBar.querySelector('.prev-file-input');
       upBar.querySelector('.prev-up-btn').onclick = () => fileIn.click();
@@ -2664,6 +2880,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         grid.appendChild(card);
       });
       panel.appendChild(grid);
+      panel.appendChild(buildPresetEditor(groupKey));
       container.appendChild(panel);
     });
   }
