@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brandon Library — библиотека промтов для необычных персонажей</title>
-<meta name="description" content="Творческий эксперимент: офлайн-библиотека промтов персонажей в двух сборках — Brandon и Grok Bot edition.">
+<meta name="description" content="Творческий эксперимент: офлайн-библиотека промтов персонажей в трёх сборках — Brandon Library v3, Brandon и Grok Bot edition.">
 <style>
 :root{--bg:#08080c;--tx:#f2f1f7;--mut:#a7a4b8;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.055);--a1:#b9a7ff;--a2:#6fd6c4;--r:22px}
 *{box-sizing:border-box}
@@ -25,9 +25,10 @@ h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background
 .body{padding:clamp(16px,3vw,24px);display:flex;flex-direction:column;gap:10px;flex:1}
 .body h2{margin:0;font-size:22px;font-weight:620}
 .sub{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.c1 .sub{color:var(--a1)}.c2 .sub{color:var(--a2)}
+.c1 .sub,.c3 .sub{color:var(--a1)}.c2 .sub{color:var(--a2)}
 .body p{margin:0;color:var(--mut);flex:1}
 .btn{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:14px;color:var(--tx);text-decoration:none;font-weight:560;border:1px solid var(--line);background:rgba(255,255,255,.07);transition:background .2s,border-color .2s}
+.c3 .btn{border-color:rgba(185,167,255,.5);background:rgba(185,167,255,.14)}
 .c1 .btn{border-color:rgba(185,167,255,.5);background:rgba(185,167,255,.14)}
 .c2 .btn{border-color:rgba(111,214,196,.5);background:rgba(111,214,196,.13)}
 .btn:hover{background:rgba(255,255,255,.14)}
@@ -51,6 +52,15 @@ footer a{color:var(--a1)}
 </header>
 <main>
 <div class="grid">
+<article class="card c3">
+<img src="brandon-library-v3/screenshots/v3-desktop.png" alt="Brandon Library v3 (Editable Edition): редактируемая библиотека" loading="lazy">
+<div class="body">
+<span class="sub">Новое · Editable Edition</span>
+<h2>Brandon Library v3</h2>
+<p>113 персонажей и редактируемый шаблон: языки RU / EN / 中文, перетаскивание и растягивание блоков мышью, режим ПК и смартфона, свои подгруппы, 4 режима JSON, ветка «Без сегментов», обёртки «До/После промта», темы и шрифты.</p>
+<a class="btn" href="brandon-library-v3/">Открыть v3 →</a>
+</div>
+</article>
 <article class="card c1">
 <img src="brandon-library/preview.svg" alt="Brandon Library: окно библиотеки персонажей" loading="lazy">
 <div class="body">
@@ -72,7 +82,7 @@ footer a{color:var(--a1)}
 </div>
 <section class="note">
 <h3>Про Spicy</h3>
-<p>В обеих сборках есть режим Spicy, но его поля здесь намеренно пустые. Их можно заполнить самому, на своём компьютере.</p>
+<p>Во всех сборках есть режим Spicy, но его поля здесь намеренно пустые. Их можно заполнить самому, на своём компьютере.</p>
 <p>Чтобы сохранить сборку себе, на странице репозитория нажмите Code → Download ZIP, распакуйте и откройте файл index.html в браузере.</p>
 </section>
 </main>

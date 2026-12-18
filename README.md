@@ -1,5 +1,37 @@
 # Brandon Library
 
+## Новое: Brandon Library v3 (Editable Edition) · New: v3
+
+**RU.** Редактируемая версия библиотеки: **113 персонажей** (все 112 из оригинальной Brandon Library + LGB-Sufixese). Открыть онлайн: https://smack-world.github.io/Brandon-Library/brandon-library-v3/ · файл для скачивания: [`brandon-library-v3/Brandon-Library-v3.html`](brandon-library-v3/Brandon-Library-v3.html). Оригинальные сборки остались на своих местах.
+
+- Языки интерфейса **RU / EN / 中文** (переключатель в шапке).
+- Режим **«Настройка шаблона»**: блоки перетаскиваются и растягиваются левой кнопкой мыши по сетке из 12 колонок; **режим ПК** и **адаптация под смартфон**.
+- Шаблоны каждой подгруппы (позы, ракурсы, эмоции, обёртки) сохраняются и загружаются в JSON; нумерация `0001+`; превью-картинка привязывается к номеру шаблона.
+- **Свои подгруппы персонажей** (например, «Мультяшки») с откатом удаления ↶; персонажи удалённой подгруппы попадают в «Без группы».
+- **4 режима «Персонажи / JSON»**: ленивый режим для нейросетей (готовый шаблон + инструкция), экспорт существующего персонажа для правки, ручное создание, выборочный экспорт отмеченных персонажей.
+- Ветка **«Без сегментов»** для цельных промтов (по умолчанию «Только оригинал»).
+- Обёртки **«До промта»** и **«После промта»** с заготовками под чаршиты.
+- 5 тем + свои цвета, эффекты и фоновое фото; 6 шрифтов + загрузка своих; экспорт/импорт настроек и **«Скачать готовый HTML со своими настройками»**.
+- Подходит для любого генератора изображений.
+
+| ПК · Desktop | Смартфон · Mobile |
+|---|---|
+| ![Brandon Library v3 — ПК](brandon-library-v3/screenshots/v3-desktop.png) | ![Brandon Library v3 — смартфон](brandon-library-v3/screenshots/v3-mobile.png) |
+
+**EN.** Editable edition of the library with **113 characters** (all 112 from the original Brandon Library + LGB-Sufixese). Live: https://smack-world.github.io/Brandon-Library/brandon-library-v3/ · download: [`brandon-library-v3/Brandon-Library-v3.html`](brandon-library-v3/Brandon-Library-v3.html). The original editions stay where they were.
+
+- UI languages **RU / EN / 中文**.
+- **Template editing mode**: drag and resize blocks with the left mouse button on a 12-column grid; **PC mode** and **mobile adaptation**.
+- Per-subgroup templates (poses, angles, emotions, wrappers) saved/loaded as JSON; `0001+` numbering; preview images bound to a template number.
+- **Custom character subgroups** with Undo ↶ for deletion (their characters move to "No group").
+- **4 "Characters / JSON" modes**: lazy mode for LLMs (template + instructions), export an existing character for editing, manual creation, selective export of checked characters.
+- **"No segments"** branch for whole prompts ("Original only" by default).
+- **"Before prompt"** and **"After prompt"** wrappers with character-sheet presets.
+- 5 themes + custom colors, effects and background photo; 6 fonts + your own; settings export/import and **"Download finished HTML with your settings"**.
+- Works with any image generator.
+
+---
+
 **Творческий эксперимент: библиотека промтов для необычных персонажей.**
 
 Это два готовых каталога, которые открываются прямо в браузере, без установки и без интернета. В каждом по 112 персонажей. Из них можно собрать свой промт для генерации картинок: выбрать героя, позу, план, эмоцию, а затем скопировать готовый текст.
