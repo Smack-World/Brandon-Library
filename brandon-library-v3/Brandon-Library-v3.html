@@ -11,7 +11,7 @@
   --grad1: rgba(150, 120, 255, 0.18);
   --grad2: rgba(232, 196, 122, 0.12);
   --grad3: rgba(80, 170, 255, 0.11);
-  --surface: rgba(22, 25, 36, 0.72);
+  --surface: rgba(22, 25, 36, 0.74);
   --surface-solid: #161924;
   --surface-hover: rgba(255, 255, 255, 0.08);
   --fg: #ecebf2;
@@ -29,7 +29,7 @@
   --font-body: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-heading: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-prompt: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sidebar-w: 310px;
+  --sidebar-w: 400px;
 }
 
 * { box-sizing: border-box; }
@@ -44,7 +44,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Background layers */
 .bg-mesh {
   position: fixed; inset: -15%; z-index: -2; pointer-events: none;
   background:
@@ -79,21 +78,13 @@ button { cursor: pointer; }
   flex-direction: column;
   min-height: 100vh;
   width: 100%;
-  padding: 10px 14px 28px;
+  padding: 10px 14px 32px;
   gap: 10px;
 }
-body.pc-mode .app {
-  max-width: none;
-  width: 100%;
-  padding: 10px 12px 28px;
-}
-body.mobile-adapt .app {
-  max-width: 440px;
-  margin: 0 auto;
-  padding: 8px 8px 80px;
-}
+body.pc-mode .app { max-width: none; width: 100%; padding: 10px 12px 32px; }
+body.mobile-adapt .app { max-width: 440px; margin: 0 auto; padding: 8px 8px 80px; }
 
-/* Header */
+/* Header with Top Button Subtitles & Top-Right Global Gear */
 header.topbar {
   display: flex;
   align-items: center;
@@ -105,7 +96,7 @@ header.topbar {
   top: 8px;
   z-index: 40;
 }
-.brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 220px; }
+.brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 200px; }
 .brand-titles { min-width: 0; }
 .brand-titles h1 {
   margin: 0;
@@ -118,16 +109,29 @@ header.topbar {
   gap: 8px;
   flex-wrap: wrap;
 }
-.brand-titles .subtitle {
-  font-size: 12px;
-  color: var(--mut);
-  margin-top: 2px;
-}
+.brand-titles .subtitle { font-size: 12px; color: var(--mut); margin-top: 2px; }
+
 .header-controls {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 8px;
   flex-wrap: wrap;
+}
+.top-act-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.top-act-desc {
+  font-size: 10px;
+  line-height: 1.15;
+  color: var(--mut);
+  text-align: center;
+  max-width: 118px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Buttons */
@@ -135,8 +139,8 @@ header.topbar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 6px 11px;
+  gap: 5px;
+  padding: 6px 10px;
   border-radius: 10px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.05);
@@ -157,10 +161,48 @@ header.topbar {
   box-shadow: 0 0 0 2px rgba(185, 167, 255, 0.25);
 }
 .btn.danger { color: var(--danger); border-color: rgba(255, 107, 125, 0.35); }
-.btn.danger:hover { background: rgba(255, 107, 125, 0.14); }
+.btn.danger:hover { background: rgba(255, 107, 125, 0.16); }
 .btn.sm { padding: 4px 8px; font-size: 12px; border-radius: 8px; }
 .btn.xs { padding: 2px 6px; font-size: 11px; border-radius: 6px; }
-.btn.icon-only { padding: 5px 8px; }
+
+.gear-btn-global {
+  font-size: 15px;
+  padding: 5px 10px;
+  border-color: rgba(185, 167, 255, 0.45);
+  background: rgba(185, 167, 255, 0.14);
+}
+.mini-gear-btn {
+  padding: 3px 6px;
+  font-size: 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.05);
+  color: var(--mut);
+}
+.mini-gear-btn:hover { color: var(--fg); border-color: var(--acc); background: rgba(185,167,255,0.16); }
+
+/* Group Color Swatch Square */
+.color-swatch-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+.color-swatch {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1.5px solid rgba(255,255,255,0.45);
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.color-swatch::-webkit-color-swatch-wrapper { padding: 0; }
+.color-swatch::-webkit-color-swatch { border: none; border-radius: 3px; }
 
 .lang-switch {
   display: inline-flex;
@@ -177,10 +219,7 @@ header.topbar {
   font-weight: 600;
   color: var(--mut);
 }
-.lang-switch button.active {
-  background: var(--acc);
-  color: var(--acc-fg);
-}
+.lang-switch button.active { background: var(--acc); color: var(--acc-fg); }
 
 .mobile-toggle-pill {
   display: inline-flex;
@@ -196,7 +235,7 @@ header.topbar {
 }
 .mobile-toggle-pill input { accent-color: var(--acc); margin: 0; }
 
-/* Main 2-column area (Sidebar + Fluid 12-col Grid Workspace) */
+/* Main Layout: Sidebar + Fluid 12-col Grid Workspace */
 .main-layout {
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
@@ -205,42 +244,50 @@ header.topbar {
   flex: 1;
   width: 100%;
 }
-body.mobile-adapt .main-layout {
-  grid-template-columns: 1fr;
+body.mobile-adapt .main-layout { grid-template-columns: 1fr; }
+
+aside.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px;
+  position: sticky;
+  top: 78px;
+  max-height: calc(100vh - 92px);
+  overflow: hidden;
 }
+
 @media (max-width: 960px) {
   .main-layout { grid-template-columns: 1fr; }
-  aside.sidebar { position: fixed !important; left: 8px; top: 70px; bottom: 12px; width: min(340px, calc(100vw - 16px)); max-height: calc(100vh - 82px); z-index: 60; transform: translateX(-110%); transition: transform .22s ease; }
+  aside.sidebar {
+    position: fixed !important;
+    left: 8px; top: 70px; bottom: 12px;
+    width: min(370px, calc(100vw - 16px));
+    max-height: calc(100vh - 82px);
+    z-index: 60;
+    transform: translateX(-115%);
+    transition: transform .22s ease;
+  }
   aside.sidebar.open { transform: translateX(0); }
   .menu-btn-mobile { display: inline-flex !important; }
 }
 body.mobile-adapt aside.sidebar {
-  position: relative;
+  position: relative !important;
   left: auto; top: auto; bottom: auto;
   width: 100%;
   transform: none !important;
-  max-height: 360px;
+  max-height: 400px;
 }
 .menu-btn-mobile { display: none; }
 .scrim { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 55; }
 .scrim.open { display: block; }
 
-/* Sidebar Character Gallery */
-aside.sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  position: sticky;
-  top: 72px;
-  max-height: calc(100vh - 86px);
-  overflow: hidden;
-}
+/* Sidebar controls */
 .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .sidebar-head h2 { margin: 0; font-size: 14px; font-family: var(--font-heading); }
 .search-input, .text-input, .select-input, .textarea-input {
   width: 100%;
-  padding: 7px 10px;
+  padding: 6px 9px;
   border-radius: 9px;
   border: 1px solid var(--line);
   background: rgba(0, 0, 0, 0.24);
@@ -254,80 +301,105 @@ aside.sidebar {
 }
 .select-input option { background: var(--surface-solid); color: var(--fg); }
 
-.subgroup-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  align-items: center;
-}
+.subgroup-bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 .sg-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(255,255,255,0.04);
-  font-size: 12px;
-  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255,255,255,0.04);
+  font-size: 11.5px; cursor: pointer;
 }
 .sg-chip.active { background: var(--acc); color: var(--acc-fg); border-color: transparent; font-weight: 600; }
-.sg-chip .cnt { opacity: 0.72; font-size: 11px; }
+.sg-chip .cnt { opacity: 0.72; font-size: 10.5px; }
 
 .select-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--mut);
-  padding: 4px 6px;
-  border-radius: 8px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 5px; flex-wrap: wrap;
+  font-size: 11.5px; color: var(--mut);
+  padding: 5px 6px; border-radius: 8px;
   background: rgba(255,255,255,0.03);
 }
 
-.char-list {
+/* Vertical Split Character List: Left = Segmented | Right = Raw Originals */
+.char-split-tabs { display: none; gap: 6px; }
+.char-split-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+@media (max-width: 520px) {
+  .char-split-tabs { display: flex; }
+  .char-split-cols { grid-template-columns: 1fr; }
+  .char-split-cols[data-mob-pane="seg"] .char-col-raw { display: none; }
+  .char-split-cols[data-mob-pane="raw"] .char-col-seg { display: none; }
+}
+body.mobile-adapt .char-split-tabs { display: flex; }
+body.mobile-adapt .char-split-cols { grid-template-columns: 1fr; }
+body.mobile-adapt .char-split-cols[data-mob-pane="seg"] .char-col-raw { display: none; }
+body.mobile-adapt .char-split-cols[data-mob-pane="raw"] .char-col-seg { display: none; }
+
+.char-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px;
+  background: rgba(0,0,0,0.16);
+}
+.char-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.char-col-raw .char-col-head { color: var(--gold); }
+.char-col-list {
   flex: 1;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding-right: 3px;
+  gap: 4px;
+  padding-right: 2px;
 }
-.branch-divider {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 6px 8px;
-  margin-top: 6px;
-  border-radius: 8px;
-  background: rgba(232, 196, 122, 0.12);
-  border: 1px dashed rgba(232, 196, 122, 0.4);
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 600;
-}
+
 .char-item {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
-  padding: 8px 9px;
-  border-radius: 10px;
+  gap: 5px;
+  padding: 6px 7px;
+  border-radius: 8px;
   border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.03);
   cursor: pointer;
   transition: background .12s, border-color .12s;
 }
 .char-item:hover { background: rgba(255, 255, 255, 0.07); }
-.char-item.active {
-  background: rgba(185, 167, 255, 0.16);
-  border-color: var(--acc);
-}
-.char-item input.char-sel-cb { margin-top: 3px; accent-color: var(--acc); flex-shrink: 0; }
+.char-item.active { background: rgba(185, 167, 255, 0.16); border-color: var(--acc); }
+.char-item input.char-sel-cb { margin-top: 2px; accent-color: var(--acc); flex-shrink: 0; }
 .char-item-body { min-width: 0; flex: 1; }
-.char-item-name { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.char-item-meta { font-size: 11px; color: var(--mut); display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.char-item-name { font-weight: 600; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.char-item-meta { font-size: 10.5px; color: var(--mut); display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+.item-trash-btn {
+  padding: 1px 4px;
+  font-size: 11px;
+  border: none;
+  background: transparent;
+  color: var(--mut);
+  border-radius: 5px;
+  flex-shrink: 0;
+  opacity: 0.65;
+}
+.item-trash-btn:hover { opacity: 1; color: var(--danger); background: rgba(255, 107, 125, 0.15); }
+
 .badge {
   display: inline-flex; align-items: center;
   padding: 1px 6px; border-radius: 999px;
@@ -346,16 +418,12 @@ aside.sidebar {
   width: 100%;
   min-width: 0;
 }
-body.mobile-adapt .workspace-grid {
-  grid-template-columns: 1fr !important;
-}
+body.mobile-adapt .workspace-grid { grid-template-columns: 1fr !important; }
 @media (max-width: 760px) {
   .workspace-grid { grid-template-columns: 1fr !important; }
   .wb-block { grid-column: 1 / -1 !important; }
 }
-body.mobile-adapt .wb-block {
-  grid-column: 1 / -1 !important;
-}
+body.mobile-adapt .wb-block { grid-column: 1 / -1 !important; }
 
 .wb-block {
   position: relative;
@@ -364,22 +432,19 @@ body.mobile-adapt .wb-block {
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-  transition: box-shadow .15s, border-color .15s;
+  transition: box-shadow .18s, border-color .18s;
 }
 .wb-block.hidden-block { display: none; }
+.wb-block.pulse-focus {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 3px rgba(185, 167, 255, 0.35), var(--shadow);
+}
 body.edit-mode .wb-block {
   border-style: dashed;
   border-color: rgba(185, 167, 255, 0.55);
 }
-body.edit-mode .wb-block.dragging {
-  opacity: 0.72;
-  outline: 2px solid var(--acc);
-  z-index: 30;
-}
-body.edit-mode .wb-block.drop-target {
-  outline: 2px dashed var(--gold);
-  box-shadow: 0 0 0 4px rgba(232, 196, 122, 0.18);
-}
+body.edit-mode .wb-block.dragging { opacity: 0.72; outline: 2px solid var(--acc); z-index: 30; }
+body.edit-mode .wb-block.drop-target { outline: 2px dashed var(--gold); box-shadow: 0 0 0 4px rgba(232, 196, 122, 0.18); }
 
 .block-head {
   display: flex;
@@ -398,11 +463,8 @@ body.edit-mode .wb-block.drop-target {
   gap: 7px;
 }
 
-/* Edit-mode-only controls (strictly hidden when NOT in edit mode) */
 .edit-only { display: none !important; }
 body.edit-mode .edit-only { display: inline-flex !important; }
-body.edit-mode .edit-only-block { display: block !important; }
-.edit-only-block { display: none !important; }
 
 .drag-handle {
   cursor: grab;
@@ -419,124 +481,119 @@ body.edit-mode .edit-only-block { display: block !important; }
 
 .resize-handle {
   position: absolute;
-  right: 4px;
-  bottom: 4px;
-  width: 18px;
-  height: 18px;
+  right: 4px; bottom: 4px;
+  width: 18px; height: 18px;
   cursor: nwse-resize;
   border-radius: 4px;
   background: linear-gradient(135deg, transparent 50%, var(--acc) 50%);
   opacity: 0.85;
   touch-action: none;
-  z-index: 10;
+  z-index: 20;
 }
 .resize-handle-right {
   position: absolute;
-  top: 14px;
-  bottom: 24px;
-  right: 2px;
-  width: 12px;
+  top: 14px; bottom: 24px;
+  right: 2px; width: 12px;
   cursor: ew-resize;
   touch-action: none;
   z-index: 20;
 }
 .resize-handle-right:hover { background: rgba(185, 167, 255, 0.35); border-radius: 4px; }
 
-/* Character Detail & Segments */
-.char-header-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
+/* Character Card & Segments */
+.char-header-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .char-summary { font-size: 13px; color: var(--mut); margin: 0; }
-.subgroup-assign-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.segments-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 8px;
-}
+.subgroup-assign-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.segments-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
 .seg-card {
   padding: 8px 10px;
   border-radius: 10px;
   border: 1px solid var(--line);
   background: rgba(0, 0, 0, 0.2);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+  display: flex; flex-direction: column; gap: 5px;
 }
 .seg-card.disabled-seg { opacity: 0.48; }
-.seg-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-}
+.seg-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 600; }
 .seg-card-top label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
 .seg-card textarea {
-  width: 100%;
-  min-height: 46px;
-  resize: vertical;
-  padding: 5px 7px;
-  border-radius: 7px;
+  width: 100%; min-height: 44px; resize: vertical;
+  padding: 5px 7px; border-radius: 7px;
   border: 1px solid rgba(255,255,255,0.08);
-  background: rgba(0,0,0,0.22);
-  color: var(--fg);
-  font-size: 12px;
-  line-height: 1.4;
+  background: rgba(0,0,0,0.22); color: var(--fg);
+  font-size: 12px; line-height: 1.4;
 }
 
 /* Raw Prompt Banner */
 .raw-banner {
-  padding: 10px 12px;
+  padding: 12px;
   border-radius: 10px;
   border: 1px solid rgba(232, 196, 122, 0.45);
-  background: rgba(232, 196, 122, 0.1);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  background: rgba(232, 196, 122, 0.08);
+  display: flex; flex-direction: column; gap: 9px;
 }
 .raw-banner textarea {
-  width: 100%;
-  min-height: 110px;
-  font-family: var(--font-prompt);
-  font-size: 12.5px;
+  width: 100%; min-height: 115px;
+  font-family: var(--font-prompt); font-size: 12.5px;
+}
+.raw-mod-checks {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 7px 9px; border-radius: 8px;
+  background: rgba(0,0,0,0.22);
+  border: 1px solid var(--line);
+  font-size: 12px;
+}
+.raw-hint-box {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(185, 167, 255, 0.1);
+  border: 1px solid rgba(185, 167, 255, 0.3);
+  font-size: 12px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
 }
 
-/* Template Cards Grid (Poses, Framings, Emotions, Wrappers) */
-.tpl-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+/* Unified Photo / Scene Group */
+.scene-locked-overlay {
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(232, 196, 122, 0.14);
+  border: 1px dashed rgba(232, 196, 122, 0.45);
+  color: var(--gold);
+  font-size: 12px;
 }
+.scene-subgroup-inactive {
+  opacity: 0.42;
+  pointer-events: none;
+  filter: grayscale(0.4);
+}
+.scene-tabs {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.scene-sub-panel {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 10px; border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(0,0,0,0.16);
+}
+.scene-sub-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+}
+
+/* Template Cards Grid */
 .tpl-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
   gap: 8px;
 }
 .tpl-card {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  padding: 7px;
-  border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 7px; border-radius: 10px;
   border: 1px solid var(--line);
   background: rgba(255,255,255,0.03);
-  cursor: pointer;
-  text-align: center;
-  transition: border-color .15s, background .15s, transform .1s;
+  cursor: pointer; text-align: center;
+  transition: border-color .15s, background .15s;
 }
 .tpl-card:hover { background: rgba(255,255,255,0.07); }
 .tpl-card.active {
@@ -545,233 +602,152 @@ body.edit-mode .edit-only-block { display: block !important; }
   box-shadow: 0 0 0 2px rgba(185, 167, 255, 0.25);
 }
 .tpl-thumb {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.28);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  color: var(--acc);
+  width: 100%; aspect-ratio: 3 / 4;
+  border-radius: 8px; background: rgba(0, 0, 0, 0.28);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; color: var(--acc);
 }
-.tpl-thumb img {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
+.tpl-thumb img { width: 100%; height: 100%; display: block; }
 .tpl-thumb svg { width: 78%; height: 78%; }
 .tpl-code {
-  position: absolute;
-  top: 5px;
-  left: 5px;
-  font-family: var(--font-prompt);
-  font-size: 10px;
-  padding: 1px 5px;
-  border-radius: 5px;
-  background: rgba(0, 0, 0, 0.68);
-  color: var(--gold);
+  position: absolute; top: 5px; left: 5px;
+  font-family: var(--font-prompt); font-size: 10px;
+  padding: 1px 5px; border-radius: 5px;
+  background: rgba(0, 0, 0, 0.72); color: var(--gold);
   border: 1px solid rgba(255,255,255,0.14);
 }
-.tpl-label {
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.25;
-  word-break: break-word;
+.tpl-card-corner {
+  position: absolute; top: 5px; right: 5px;
+  display: flex; gap: 3px; z-index: 4;
 }
-.tpl-card-actions {
-  display: flex;
-  gap: 4px;
-  margin-top: auto;
+.tpl-reset-preview, .tpl-del-btn {
+  width: 21px; height: 21px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(12, 13, 18, 0.82);
+  color: var(--fg);
+  font-size: 11px;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0;
 }
+.tpl-reset-preview:hover { background: var(--acc); color: var(--acc-fg); }
+.tpl-del-btn:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+.tpl-label { font-size: 11px; font-weight: 600; line-height: 1.25; word-break: break-word; }
 
-/* Preview Photo Uploader Strip inside template blocks */
 .preview-upload-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px dashed var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 7px 9px; border-radius: 10px;
+  background: rgba(0, 0, 0, 0.22); border: 1px dashed var(--line);
   font-size: 12px;
 }
-.preview-upload-bar .hint { color: var(--mut); font-size: 11px; flex: 1 1 200px; }
+.preview-upload-bar .hint { color: var(--mut); font-size: 11px; flex: 1 1 180px; }
 
-/* Wrappers (Pre/Post Prompt) — outside copy box, disabled by default */
+/* Wrappers (Pre/Post Prompt) */
 .wrapper-box {
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: rgba(0, 0, 0, 0.18);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  padding: 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: rgba(0, 0, 0, 0.18);
+  display: flex; flex-direction: column; gap: 8px;
 }
-.wrapper-box.inactive { opacity: 0.72; }
-.wrapper-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
+.wrapper-box.inactive { opacity: 0.68; }
+.wrapper-list { display: flex; flex-wrap: wrap; gap: 6px; }
 .wrapper-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 9px;
-  border-radius: 9px;
-  border: 1px solid var(--line);
-  background: rgba(255,255,255,0.04);
-  font-size: 12px;
-  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 8px; border-radius: 9px;
+  border: 1px solid var(--line); background: rgba(255,255,255,0.04);
+  font-size: 12px; cursor: pointer;
 }
-.wrapper-chip.active {
-  border-color: var(--acc);
-  background: rgba(185, 167, 255, 0.2);
-}
+.wrapper-chip.active { border-color: var(--acc); background: rgba(185, 167, 255, 0.2); }
 
-/* Final Prompt Output */
-.prompt-output-box {
+/* Color-Coded Final Prompt Display */
+.prompt-colored-view {
   width: 100%;
-  min-height: 150px;
+  min-height: 155px;
+  max-height: 360px;
+  overflow-y: auto;
   padding: 12px;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: rgba(0, 0, 0, 0.34);
-  color: var(--fg);
+  background: rgba(0, 0, 0, 0.36);
   font-family: var(--font-prompt);
   font-size: 12.5px;
-  line-height: 1.55;
-  resize: vertical;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
 }
-.quick-combos-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
+.prompt-legend {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  font-size: 11px; color: var(--mut);
 }
+.prompt-legend-item { display: inline-flex; align-items: center; gap: 4px; }
+.prompt-legend-dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
 
-/* Floating Draggable Master Settings Button */
-.fab-edit {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 90;
-  padding: 10px 15px;
-  border-radius: 999px;
-  border: 1px solid rgba(185, 167, 255, 0.55);
-  background: var(--surface-solid);
-  color: var(--fg);
-  font-weight: 600;
-  font-size: 13px;
-  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-}
-.fab-edit.active {
-  background: var(--acc);
-  color: var(--acc-fg);
-}
+.quick-combos-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.combo-pill-wrap { display: inline-flex; align-items: center; gap: 2px; }
 
-/* Settings Drawer (only shown in Edit Mode) */
+/* Settings Drawer (Global Scrollable + Focused Mini-Gear Window Mode) */
 .settings-drawer {
   position: fixed;
-  top: 70px;
-  right: 12px;
-  bottom: 70px;
-  width: min(390px, calc(100vw - 24px));
-  z-index: 80;
+  top: 70px; right: 12px; bottom: 16px;
+  width: min(430px, calc(100vw - 24px));
+  z-index: 95;
   display: none;
   flex-direction: column;
   padding: 14px;
   gap: 10px;
   overflow: hidden;
-}
-body.edit-mode .settings-drawer.open { display: flex; }
-.drawer-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
-.drawer-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; }
-.setting-group {
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: rgba(0,0,0,0.2);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.setting-group h4 { margin: 0; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
-.row-inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.row-inline > label { font-size: 12px; color: var(--mut); }
-
-/* Modals */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.65);
-  z-index: 120;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 14px;
-}
-.modal-backdrop.open { display: flex; }
-.modal-card {
-  width: min(760px, 100%);
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  overflow: hidden;
   background: var(--surface-solid);
 }
-.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.modal-head h3 { margin: 0; font-size: 16px; font-family: var(--font-heading); }
-.modal-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-.modal-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.settings-drawer.open { display: flex; }
+.drawer-jump-bar {
+  display: flex; gap: 4px; flex-wrap: wrap;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.drawer-body {
+  flex: 1; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 12px;
+  padding-right: 4px;
+  scroll-behavior: smooth;
+}
+.setting-group {
+  padding: 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: rgba(0,0,0,0.2);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.setting-group h4 { margin: 0; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.row-inline { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.row-inline > label { font-size: 12px; color: var(--mut); }
 
-/* Toast & Undo Banner */
+/* Toast Stack */
 .toast-stack {
-  position: fixed;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
-  z-index: 150;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: center;
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+  z-index: 150; display: flex; flex-direction: column; gap: 8px; align-items: center;
   pointer-events: none;
 }
 .toast {
   pointer-events: auto;
-  padding: 9px 14px;
-  border-radius: 10px;
-  background: var(--surface-solid);
-  border: 1px solid var(--acc);
-  color: var(--fg);
-  box-shadow: 0 8px 26px rgba(0,0,0,0.45);
-  font-size: 13px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  padding: 9px 14px; border-radius: 10px;
+  background: var(--surface-solid); border: 1px solid var(--acc);
+  color: var(--fg); box-shadow: 0 8px 26px rgba(0,0,0,0.45);
+  font-size: 13px; display: inline-flex; align-items: center; gap: 10px;
 }
 
-/* Light theme tweaks */
+/* Light theme readability */
 body.light-theme .search-input,
 body.light-theme .text-input,
 body.light-theme .select-input,
 body.light-theme .textarea-input,
 body.light-theme .seg-card,
-body.light-theme .prompt-output-box,
 body.light-theme .wrapper-box,
-body.light-theme .setting-group {
+body.light-theme .setting-group,
+body.light-theme .scene-sub-panel,
+body.light-theme .char-col {
   background: rgba(15, 23, 42, 0.05);
+}
+body.light-theme .prompt-colored-view {
+  background: #141722;
+  color: #f1f5f9;
 }
 body.light-theme .btn { background: rgba(15, 23, 42, 0.06); }
 body.light-theme .btn.primary { background: var(--acc); color: #ffffff; }
@@ -791,20 +767,45 @@ body.light-theme .btn.primary { background: var(--acc); color: #ffffff; }
         </div>
       </div>
       <div class="header-controls">
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button data-lang="ru" class="active">RU</button>
-          <button data-lang="en">EN</button>
-          <button data-lang="zh">中文</button>
+        <div class="top-act-wrap">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button data-lang="ru" class="active">RU</button>
+            <button data-lang="en">EN</button>
+            <button data-lang="zh">中文</button>
+          </div>
+          <span class="top-act-desc">RU / EN / 中文</span>
         </div>
-        <label class="mobile-toggle-pill" title="Режим ПК / Адаптировать под смартфон">
-          <input type="checkbox" id="mobileAdaptCb" />
-          <span id="mobileAdaptLabel">Адаптировать под смартфон</span>
-        </label>
-        <button class="btn sm primary" id="charHubBtn">Персонажи / JSON</button>
-        <button class="btn sm" id="loadBtn">Загрузить</button>
-        <button class="btn sm" id="addBtn">Добавить</button>
-        <button class="btn sm" id="saveAllBtn">Сохранить всё</button>
-        <button class="btn sm edit-only" id="openSettingsBtn">Панель настроек</button>
+        <div class="top-act-wrap">
+          <label class="mobile-toggle-pill">
+            <input type="checkbox" id="mobileAdaptCb" />
+            <span id="mobileAdaptLabel">Смартфон</span>
+          </label>
+          <span class="top-act-desc" id="mobileAdaptDesc">Одноколоночный вид</span>
+        </div>
+        <div class="top-act-wrap">
+          <button class="btn sm primary" id="charHubBtn">Персонажи / JSON</button>
+          <span class="top-act-desc" id="charHubDesc">LLM, формы, экспорт</span>
+        </div>
+        <div class="top-act-wrap">
+          <button class="btn sm" id="loadBtn">Загрузить</button>
+          <span class="top-act-desc" id="loadBtnDesc">Заменить весь список</span>
+        </div>
+        <div class="top-act-wrap">
+          <button class="btn sm" id="addBtn">Добавить</button>
+          <span class="top-act-desc" id="addBtnDesc">Дополнить из JSON</span>
+        </div>
+        <div class="top-act-wrap">
+          <button class="btn sm" id="saveAllBtn">Сохранить</button>
+          <span class="top-act-desc" id="saveAllDesc">Скачать всю базу</span>
+        </div>
+        <div class="top-act-wrap">
+          <button class="btn sm" id="editGridBtn">✥ Сетка</button>
+          <span class="top-act-desc" id="editGridDesc">Двигать и тянуть блоки</span>
+        </div>
+        <div class="top-act-wrap">
+          <button class="btn sm gear-btn-global" id="globalGearBtn">⚙ Настройки</button>
+          <span class="top-act-desc" id="globalGearDesc">Все окна и темы</span>
+        </div>
       </div>
     </header>
     <div class="main-layout">
@@ -814,22 +815,16 @@ body.light-theme .btn.primary { background: var(--acc); color: #ffffff; }
         <input type="search" class="search-input" id="charSearch" placeholder="Поиск персонажа..." />
         <div class="subgroup-bar" id="subgroupBar"></div>
         <div class="select-bar" id="selectBar"></div>
-        <div class="char-list" id="charList"></div>
+        <div class="char-split-tabs" id="charSplitTabs"></div>
+        <div class="char-split-cols" id="charSplitCols"></div>
       </aside>
       <main class="workspace-grid" id="workspaceGrid"></main>
     </div>
   </div>
-  <button class="fab-edit" id="fabEdit" title="Drag or Click">⚙ Настройка шаблона</button>
   <div class="settings-drawer glass" id="settingsDrawer">
-    <div class="modal-head"><h3 style="margin:0;font-size:15px">⚙</h3><div class="drawer-tabs" id="drawerTabs"></div><button class="btn xs" id="closeDrawerBtn">✕</button></div>
+    <div class="modal-head"><h3 id="drawerTitle" style="margin:0;font-size:14px">⚙</h3><button class="btn xs" id="closeDrawerBtn">✕</button></div>
+    <div class="drawer-jump-bar" id="drawerJumpBar"></div>
     <div class="drawer-body" id="drawerBody"></div>
-  </div>
-  <div class="modal-backdrop" id="hubModal">
-    <div class="modal-card glass">
-      <div class="modal-head"><h3 id="hubTitle">Работа с персонажами и JSON</h3><button class="btn sm" id="hubCloseBtn">Закрыть</button></div>
-      <div class="modal-tabs" id="hubTabs"></div>
-      <div class="modal-body" id="hubBody"></div>
-    </div>
   </div>
   <div class="toast-stack" id="toastStack"></div>
 <script>
@@ -841,63 +836,97 @@ window.I18N = {
     characters: 'Персонажи',
     searchPlaceholder: 'Поиск персонажа...',
     all: 'Все',
-    unsegmentedBranch: 'Без сегментов',
-    addUnsegmented: '+ Без сегментов',
-    selectAll: 'Выбрать все',
+    segmentedCol: 'Сегментированные',
+    rawCol: 'Raw-промты (оригиналы)',
+    addRawShort: '+ Raw',
+    selectAll: 'Все',
     clearSel: 'Сброс',
     selectedCount: 'Выбрано: {n}',
-    exportSelected: 'Экспорт выбранных',
+    exportSelected: 'Экспорт',
+    deleteSelected: '🗑 Удалить ({n})',
+    deleteCharsConfirm: 'Удалить выбранных персонажей ({n})? Действие можно отменить.',
+    deleteSingleConfirm: 'Удалить «{name}»?',
+    charsDeletedUndo: 'Удалено персонажей: {n}.',
+    undoDeleteChars: '↶ Вернуть удалённых',
+    deleteItemConfirm: 'Удалить «{name}»?',
+    resetPreviewConfirm: 'Сбросить превью к стандартному? (Да / Нет)',
     pcMode: 'Режим ПК',
-    mobileAdapt: 'Адаптировать под смартфон',
-    editMode: '⚙ Настройка шаблона',
-    exitEditMode: '✓ Выйти из настройки',
-    openSettings: 'Панель настроек',
+    mobileAdapt: 'Смартфон',
+    mobileAdaptDesc: 'Одноколоночный вид',
+    editGrid: '✥ Сетка',
+    editGridExit: '✓ Готово',
+    editGridDesc: 'Двигать и тянуть блоки',
+    globalSettings: '⚙ Настройки',
+    globalSettingsDesc: 'Все окна и темы',
     charHub: 'Персонажи / JSON',
+    charHubDesc: 'LLM, формы, экспорт',
     loadReplace: 'Загрузить',
+    loadReplaceDesc: 'Заменить весь список',
     addMerge: 'Добавить',
-    saveAll: 'Сохранить всё',
+    addMergeDesc: 'Дополнить из JSON',
+    saveAll: 'Сохранить',
+    saveAllDesc: 'Скачать всю базу',
     undo: '↶ Отменить',
     copyPrompt: 'Копировать промт',
-    copied: 'Скопировано в буфер!',
+    copied: 'Чистый текст промта скопирован!',
     modeFull: 'Полный',
     modeShort: 'Короткий',
     modeTags: 'Теги',
     skipEmpty: 'Пропускать пустые',
     neutralFill: 'Нейтральное заполнение',
+    noPoseBadge: 'Описание без позы',
+    clearPoseBtn: 'Снять позу',
     subgroupLabel: 'Подгруппа:',
-    newSubgroupBtn: '+ Новая подгруппа',
+    newSubgroupBtn: '+ Подгруппа',
     newSubgroupPrompt: 'Название новой подгруппы (напр. Мультяшки):',
     deleteSubgroupConfirm: 'Удалить подгруппу «{name}»? Персонажи перенесутся в «Без группы».',
     subgroupDeletedUndo: 'Подгруппа «{name}» удалена. Персонажи в «Без группы».',
-    undoDeleteSubgroup: '↶ Отменить удаление подгруппы',
+    undoDeleteSubgroup: '↶ Отменить удаление',
     ungrouped: 'Без группы',
-    rawModeTitle: 'Промт без сегментации (оригинал)',
-    rawOriginalOnly: 'Только оригинал (все доп. пункты отключены)',
-    rawHint: 'Снимите галочку, чтобы поэкспериментировать и подключить позы, планы, эмоции или обёртки.',
-    blockCharacter: 'Карточка персонажа и сегменты',
-    blockPoses: 'Позы (шаблоны 0001+)',
-    blockFramings: 'Планы и ракурсы (0001+)',
-    blockEmotions: 'Эмоции и взгляд (0001+)',
+    rawModeTitle: 'Raw-промт без сегментов (оригинал)',
+    rawModifyToggle: 'Модифицировать пресетами',
+    rawLockedNotice: 'Оригинал защищён: пресеты фото/сцены не активны. Включите «Модифицировать пресетами» в карточке Raw-промта, чтобы добавить позу, план, эмоцию или обёртки.',
+    rawEditHint: 'Чтобы редактировать этот промт по сегментам, скопируйте его и используйте режим «Ленивый (для LLM)» или форму в окне «Персонажи / JSON».',
+    openHubWithRaw: 'Открыть «Персонажи / JSON» и вставить промт',
+    blockCharacter: 'Персонаж (описание без позы)',
     blockOutput: 'Итоговый промт',
     blockCombos: 'Быстрые комбо-кнопки (нажал / отжал)',
+    blockPhotoScene: 'Настройки фото / Сцена',
+    blockCharHub: 'Персонажи / JSON',
+    subPoses: 'Позы (0001+)',
+    subFramings: 'Планы и ракурсы (0001+)',
+    subEmotions: 'Эмоции и взгляд (0001+)',
+    subAllScene: 'Все подгруппы',
     preWrapperTitle: 'До промта (напр. карта персонажа)',
     postWrapperTitle: 'После промта (напр. виды спереди/сзади)',
-    wrapperEnable: 'Включить в промт',
-    saveTplJson: 'Сохранить шаблон (JSON)',
-    loadTplJson: 'Загрузить шаблон (JSON)',
+    saveTplJson: 'Сохранить JSON',
+    loadTplJson: 'Загрузить JSON',
     addTpl: '+ Шаблон',
-    previewNumberLabel: 'Номер шаблона (напр. 0001):',
+    previewNumberLabel: '№ шаблона (0001):',
     uploadPreview: 'Загрузить превью',
-    previewHint: 'Формат: PNG, JPG, WebP, SVG · автоподгонка в блок 3:4',
-    fitCover: 'Заполнить (cover)',
-    fitContain: 'Вместить (contain)',
-    // Settings tabs
+    previewHint: 'PNG, JPG, WebP, SVG · 3:4 · сброс ↺ на карточке',
+    fitCover: 'Cover',
+    fitContain: 'Contain',
+    colorSwatchTitle: 'Цвет шрифта этой группы в финальном промте',
+    grpChar: 'Персонаж',
+    grpRaw: 'Raw-промт',
+    grpPoses: 'Поза',
+    grpFramings: 'План',
+    grpEmotions: 'Эмоция',
+    grpPre: 'До промта',
+    grpPost: 'После промта',
+    // Settings drawer
+    settingsGlobalTitle: '⚙ Глобальные настройки (все группы)',
+    settingsWindowTitle: '⚙ Настройки окна: {name}',
+    switchToGlobal: 'Все настройки',
     tabLayout: 'Сетка',
     tabTheme: 'Темы и фон',
     tabFonts: 'Шрифты',
+    tabColors: 'Цвета промта',
     tabSubgroups: 'Подгруппы',
     tabConfig: 'Конфиг / HTML',
     resetSection: 'Сбросить раздел',
+    resetWindow: 'Сбросить окно',
     resetAll: 'Сбросить всё',
     saveGlobalConfig: 'Сохранить глобальный конфиг (JSON)',
     loadGlobalConfig: 'Загрузить глобальный конфиг (JSON)',
@@ -906,30 +935,28 @@ window.I18N = {
     clearBgPhoto: 'Убрать фото',
     bgOpacity: 'Прозрачность фона',
     uploadFont: 'Загрузить шрифт (.woff2/.ttf/.otf)',
-    // Character Hub Modal (4 workflows)
-    hubTitle: 'Работа с персонажами и JSON',
-    wfLazy: '1. Ленивый режим (для LLM)',
+    // Character Hub (standalone window)
+    wfLazy: '1. Ленивый (для LLM)',
     wfEditExisting: '2. Редактировать существующего',
     wfManual: '3. Создать вручную',
     wfSelective: '4. Выборочный экспорт',
-    lazyDesc: 'Вставьте исходный промт (или оставьте пустым для ручной вставки) — файл скачается с готовой инструкцией для LLM и схемой текущих сегментов проекта.',
-    lazyPromptPlaceholder: 'Вставьте сюда исходный промт персонажа для сегментации через LLM (необязательно)...',
-    downloadLazyJson: 'Скачать JSON с инструкцией для LLM',
+    lazyDesc: 'Вставьте исходный промт (или оставьте пустым) — скачается JSON с инструкцией для LLM и схемой текущих сегментов.',
+    lazyPromptPlaceholder: 'Вставьте исходный промт персонажа для сегментации через LLM...',
+    downloadLazyJson: 'Скачать JSON для LLM',
     copyLazyJson: 'Скопировать для LLM',
     pickCharExport: 'Выберите персонажа для экспорта (без системной инструкции):',
     downloadCharJson: 'Скачать JSON персонажа',
-    createManualSave: 'Сохранить персонажа в библиотеку',
-    downloadBlankJson: 'Скачать чистую форму (JSON)',
+    createManualSave: 'Сохранить в библиотеку',
+    downloadBlankJson: 'Скачать чистую форму',
     manualName: 'Имя персонажа',
     manualSummary: 'Краткое описание',
-    manualRawFlag: 'Создать в ветке «Без сегментов» (оригинальный промт)',
-    manualRawText: 'Исходный промт (без сегментов)',
-    selectiveHint: 'Отметьте персонажей галочками в списке слева или ниже и скачайте одним JSON-файлом:',
-    colWidth: 'Ширина (1-12):',
+    manualRawFlag: 'Создать как Raw-промт (оригинал без сегментов)',
+    manualRawText: 'Исходный промт',
+    selectiveHint: 'Отметьте персонажей галочками и скачайте одним JSON-файлом:',
     moveUp: '↑',
     moveDown: '↓',
     rename: '✎',
-    del: '✕',
+    del: '🗑',
     close: 'Закрыть',
     noSelection: 'Сначала отметьте хотя бы одного персонажа галочкой.'
   },
@@ -939,62 +966,96 @@ window.I18N = {
     characters: 'Characters',
     searchPlaceholder: 'Search character...',
     all: 'All',
-    unsegmentedBranch: 'Unsegmented',
-    addUnsegmented: '+ Raw Prompt',
-    selectAll: 'Select all',
+    segmentedCol: 'Segmented',
+    rawCol: 'Raw Prompts (Originals)',
+    addRawShort: '+ Raw',
+    selectAll: 'All',
     clearSel: 'Clear',
     selectedCount: 'Selected: {n}',
-    exportSelected: 'Export selected',
+    exportSelected: 'Export',
+    deleteSelected: '🗑 Delete ({n})',
+    deleteCharsConfirm: 'Delete {n} selected character(s)? You can undo this.',
+    deleteSingleConfirm: 'Delete "{name}"?',
+    charsDeletedUndo: 'Deleted {n} character(s).',
+    undoDeleteChars: '↶ Undo delete',
+    deleteItemConfirm: 'Delete "{name}"?',
+    resetPreviewConfirm: 'Reset preview to default? (Yes / No)',
     pcMode: 'PC Mode',
-    mobileAdapt: 'Adapt for smartphone',
-    editMode: '⚙ Customize Template',
-    exitEditMode: '✓ Exit Customize',
-    openSettings: 'Settings Panel',
+    mobileAdapt: 'Smartphone',
+    mobileAdaptDesc: 'Single-column view',
+    editGrid: '✥ Grid',
+    editGridExit: '✓ Done',
+    editGridDesc: 'Drag & resize blocks',
+    globalSettings: '⚙ Settings',
+    globalSettingsDesc: 'All windows & themes',
     charHub: 'Characters / JSON',
+    charHubDesc: 'LLM, forms, export',
     loadReplace: 'Load',
+    loadReplaceDesc: 'Replace entire list',
     addMerge: 'Add',
+    addMergeDesc: 'Merge from JSON',
     saveAll: 'Save All',
+    saveAllDesc: 'Download full library',
     undo: '↶ Undo',
     copyPrompt: 'Copy Prompt',
-    copied: 'Copied to clipboard!',
+    copied: 'Clean plain-text prompt copied!',
     modeFull: 'Full',
     modeShort: 'Short',
     modeTags: 'Tags',
     skipEmpty: 'Skip empty',
     neutralFill: 'Neutral fill',
+    noPoseBadge: 'Description without pose',
+    clearPoseBtn: 'Clear pose',
     subgroupLabel: 'Subgroup:',
-    newSubgroupBtn: '+ New Subgroup',
+    newSubgroupBtn: '+ Subgroup',
     newSubgroupPrompt: 'New subgroup name (e.g. Cartoons):',
-    deleteSubgroupConfirm: 'Delete subgroup "{name}"? Characters will move to "Ungrouped".',
+    deleteSubgroupConfirm: 'Delete subgroup "{name}"? Characters move to "Ungrouped".',
     subgroupDeletedUndo: 'Subgroup "{name}" deleted. Characters moved to "Ungrouped".',
-    undoDeleteSubgroup: '↶ Undo subgroup delete',
+    undoDeleteSubgroup: '↶ Undo delete',
     ungrouped: 'Ungrouped',
-    rawModeTitle: 'Unsegmented Prompt (Original)',
-    rawOriginalOnly: 'Original only (all modifiers disabled)',
-    rawHint: 'Uncheck to experiment and enable poses, framings, emotions, or wrappers.',
-    blockCharacter: 'Character Card & Segments',
-    blockPoses: 'Poses (templates 0001+)',
-    blockFramings: 'Framings & Angles (0001+)',
-    blockEmotions: 'Emotions & Gaze (0001+)',
+    rawModeTitle: 'Raw Unsegmented Prompt (Original)',
+    rawModifyToggle: 'Modify with presets',
+    rawLockedNotice: 'Original protected: photo/scene presets are inactive. Enable "Modify with presets" in the Raw prompt card to add pose, framing, emotion, or wrappers.',
+    rawEditHint: 'To edit this prompt by segments, copy it and use "Lazy Mode (LLM)" or the manual form in the "Characters / JSON" window.',
+    openHubWithRaw: 'Open "Characters / JSON" & paste prompt',
+    blockCharacter: 'Character (description without pose)',
     blockOutput: 'Final Prompt',
     blockCombos: 'Quick Combo Buttons (toggle on/off)',
+    blockPhotoScene: 'Photo / Scene Settings',
+    blockCharHub: 'Characters / JSON',
+    subPoses: 'Poses (0001+)',
+    subFramings: 'Framings & Angles (0001+)',
+    subEmotions: 'Emotions & Gaze (0001+)',
+    subAllScene: 'All Subgroups',
     preWrapperTitle: 'Pre-Prompt (e.g. Character Reference Sheet)',
     postWrapperTitle: 'Post-Prompt (e.g. portrait, front & back views)',
-    wrapperEnable: 'Include in prompt',
-    saveTplJson: 'Save Template (JSON)',
-    loadTplJson: 'Load Template (JSON)',
+    saveTplJson: 'Save JSON',
+    loadTplJson: 'Load JSON',
     addTpl: '+ Template',
-    previewNumberLabel: 'Template # (e.g. 0001):',
+    previewNumberLabel: 'Template # (0001):',
     uploadPreview: 'Upload Preview',
-    previewHint: 'Format: PNG, JPG, WebP, SVG · auto-fit 3:4 card',
+    previewHint: 'PNG, JPG, WebP, SVG · 3:4 · reset ↺ on card',
     fitCover: 'Cover',
     fitContain: 'Contain',
+    colorSwatchTitle: 'Font color of this group in Final Prompt',
+    grpChar: 'Character',
+    grpRaw: 'Raw Prompt',
+    grpPoses: 'Pose',
+    grpFramings: 'Framing',
+    grpEmotions: 'Emotion',
+    grpPre: 'Pre-Prompt',
+    grpPost: 'Post-Prompt',
+    settingsGlobalTitle: '⚙ Global Settings (all groups)',
+    settingsWindowTitle: '⚙ Window Settings: {name}',
+    switchToGlobal: 'All Settings',
     tabLayout: 'Grid',
     tabTheme: 'Themes & BG',
     tabFonts: 'Fonts',
+    tabColors: 'Prompt Colors',
     tabSubgroups: 'Subgroups',
     tabConfig: 'Config / HTML',
     resetSection: 'Reset section',
+    resetWindow: 'Reset window',
     resetAll: 'Reset all',
     saveGlobalConfig: 'Save Global Config (JSON)',
     loadGlobalConfig: 'Load Global Config (JSON)',
@@ -1003,29 +1064,27 @@ window.I18N = {
     clearBgPhoto: 'Clear Photo',
     bgOpacity: 'Background opacity',
     uploadFont: 'Upload Font (.woff2/.ttf/.otf)',
-    hubTitle: 'Characters & JSON Workflows',
-    wfLazy: '1. Lazy Mode (for LLM)',
+    wfLazy: '1. Lazy (for LLM)',
     wfEditExisting: '2. Edit Existing',
     wfManual: '3. Create Manually',
     wfSelective: '4. Selective Export',
-    lazyDesc: 'Paste a raw prompt (or leave blank for manual paste) — generates a JSON template with LLM segmentation instructions matching your current project fields.',
-    lazyPromptPlaceholder: 'Paste raw character prompt here for LLM segmentation (optional)...',
-    downloadLazyJson: 'Download LLM JSON Template',
+    lazyDesc: 'Paste a raw prompt (or leave blank) — downloads a JSON template with LLM segmentation instructions matching current segments.',
+    lazyPromptPlaceholder: 'Paste raw character prompt here for LLM segmentation...',
+    downloadLazyJson: 'Download LLM JSON',
     copyLazyJson: 'Copy for LLM',
     pickCharExport: 'Select a character to export (no LLM instructions):',
     downloadCharJson: 'Download Character JSON',
-    createManualSave: 'Save Character to Library',
-    downloadBlankJson: 'Download Blank Form (JSON)',
+    createManualSave: 'Save to Library',
+    downloadBlankJson: 'Download Blank Form',
     manualName: 'Character name',
     manualSummary: 'Short summary',
-    manualRawFlag: 'Create in "Unsegmented" branch (raw prompt)',
+    manualRawFlag: 'Create as Raw Prompt (unsegmented original)',
     manualRawText: 'Original raw prompt',
-    selectiveHint: 'Check characters in the list and export them as one JSON file:',
-    colWidth: 'Width (1-12):',
+    selectiveHint: 'Check characters and export them as one JSON file:',
     moveUp: '↑',
     moveDown: '↓',
     rename: '✎',
-    del: '✕',
+    del: '🗑',
     close: 'Close',
     noSelection: 'Select at least one character first.'
   },
@@ -1035,62 +1094,96 @@ window.I18N = {
     characters: '角色库',
     searchPlaceholder: '搜索角色...',
     all: '全部',
-    unsegmentedBranch: '未分段提示词',
-    addUnsegmented: '+ 原始提示词',
+    segmentedCol: '分段角色',
+    rawCol: 'Raw 原始提示词',
+    addRawShort: '+ Raw',
     selectAll: '全选',
     clearSel: '清空',
     selectedCount: '已选: {n}',
-    exportSelected: '导出所选',
+    exportSelected: '导出',
+    deleteSelected: '🗑 删除 ({n})',
+    deleteCharsConfirm: '确定删除所选的 {n} 个角色吗？可撤销恢复。',
+    deleteSingleConfirm: '确定删除「{name}」吗？',
+    charsDeletedUndo: '已删除 {n} 个角色。',
+    undoDeleteChars: '↶ 撤销删除',
+    deleteItemConfirm: '确定删除「{name}」吗？',
+    resetPreviewConfirm: '确定恢复默认预览图吗？（是 / 否）',
     pcMode: '电脑模式',
-    mobileAdapt: '适配手机视图',
-    editMode: '⚙ 自定义模板',
-    exitEditMode: '✓ 退出自定义',
-    openSettings: '设置面板',
+    mobileAdapt: '手机视图',
+    mobileAdaptDesc: '单列自适应布局',
+    editGrid: '✥ 网格',
+    editGridExit: '✓ 完成',
+    editGridDesc: '拖拽与缩放窗口',
+    globalSettings: '⚙ 全局设置',
+    globalSettingsDesc: '全部窗口与主题',
     charHub: '角色 / JSON',
-    loadReplace: '载入替换',
-    addMerge: '追加导入',
+    charHubDesc: 'LLM 分段与导出',
+    loadReplace: '载入',
+    loadReplaceDesc: '替换整个列表',
+    addMerge: '追加',
+    addMergeDesc: '合并导入 JSON',
     saveAll: '保存全部',
+    saveAllDesc: '下载完整角色库',
     undo: '↶ 撤销',
     copyPrompt: '复制提示词',
-    copied: '已复制到剪贴板！',
+    copied: '已复制纯文本提示词！',
     modeFull: '完整',
     modeShort: '简短',
     modeTags: '标签',
     skipEmpty: '跳过空项',
     neutralFill: '中性补全',
+    noPoseBadge: '不含姿势的角色描述',
+    clearPoseBtn: '清除姿势',
     subgroupLabel: '分组：',
-    newSubgroupBtn: '+ 新建分组',
+    newSubgroupBtn: '+ 分组',
     newSubgroupPrompt: '输入新分组名称（例如：卡通）：',
-    deleteSubgroupConfirm: '确定删除分组「{name}」吗？该组角色将自动移至「未分组」。',
+    deleteSubgroupConfirm: '确定删除分组「{name}」吗？角色将移至「未分组」。',
     subgroupDeletedUndo: '已删除分组「{name}」，角色已移至「未分组」。',
-    undoDeleteSubgroup: '↶ 撤销删除分组',
+    undoDeleteSubgroup: '↶ 撤销删除',
     ungrouped: '未分组',
-    rawModeTitle: '未分段提示词（原始文本）',
-    rawOriginalOnly: '仅保留原文本（关闭所有附加项）',
-    rawHint: '取消勾选后可自由尝试添加姿势、景别、表情或前后缀模板。',
-    blockCharacter: '角色卡片与分段',
-    blockPoses: '姿势模板 (0001+)',
-    blockFramings: '景别与镜头 (0001+)',
-    blockEmotions: '表情与视线 (0001+)',
+    rawModeTitle: 'Raw 未分段提示词（原始文本）',
+    rawModifyToggle: '允许预设修饰',
+    rawLockedNotice: '原文本已保护：摄影/场景预设当前未启用。勾选 Raw 卡片中的「允许预设修饰」即可按需开启姿势、景别、表情或前后缀。',
+    rawEditHint: '如需按分段编辑此提示词，请复制并在「角色 / JSON」窗口中使用「懒人模式 (LLM)」或手动表单。',
+    openHubWithRaw: '打开「角色 / JSON」并填入提示词',
+    blockCharacter: '角色描述（不含姿势）',
     blockOutput: '最终提示词',
     blockCombos: '快捷组合按钮（点击切换）',
+    blockPhotoScene: '摄影 / 场景设置',
+    blockCharHub: '角色 / JSON',
+    subPoses: '姿势 (0001+)',
+    subFramings: '景别与镜头 (0001+)',
+    subEmotions: '表情与视线 (0001+)',
+    subAllScene: '全部分组',
     preWrapperTitle: '前置模板（如：角色设定卡）',
     postWrapperTitle: '后置模板（如：左肖像、中正面、右背面）',
-    wrapperEnable: '启用到提示词',
-    saveTplJson: '保存模板 (JSON)',
-    loadTplJson: '加载模板 (JSON)',
+    saveTplJson: '保存 JSON',
+    loadTplJson: '加载 JSON',
     addTpl: '+ 新增模板',
-    previewNumberLabel: '模板编号 (如 0001)：',
+    previewNumberLabel: '模板编号 (0001)：',
     uploadPreview: '上传预览图',
-    previewHint: '格式: PNG, JPG, WebP, SVG · 自动适配 3:4 比例',
-    fitCover: '填充裁剪 (cover)',
-    fitContain: '完整显示 (contain)',
+    previewHint: 'PNG, JPG, WebP, SVG · 3:4 · 卡片右上 ↺ 重置',
+    fitCover: '填充',
+    fitContain: '完整',
+    colorSwatchTitle: '此分组在最终提示词中的字体颜色',
+    grpChar: '角色',
+    grpRaw: 'Raw 提示词',
+    grpPoses: '姿势',
+    grpFramings: '景别',
+    grpEmotions: '表情',
+    grpPre: '前置',
+    grpPost: '后置',
+    settingsGlobalTitle: '⚙ 全局设置（全部窗口与分组）',
+    settingsWindowTitle: '⚙ 窗口设置：{name}',
+    switchToGlobal: '全部设置',
     tabLayout: '网格布局',
     tabTheme: '主题与背景',
     tabFonts: '字体',
+    tabColors: '提示词配色',
     tabSubgroups: '角色分组',
     tabConfig: '全局配置 / HTML',
     resetSection: '重置此项',
+    resetWindow: '重置此窗口',
     resetAll: '全部重置',
     saveGlobalConfig: '保存全局配置 (JSON)',
     loadGlobalConfig: '加载全局配置 (JSON)',
@@ -1099,29 +1192,27 @@ window.I18N = {
     clearBgPhoto: '清除背景',
     bgOpacity: '背景透明度',
     uploadFont: '上传字体 (.woff2/.ttf/.otf)',
-    hubTitle: '角色管理与 JSON 工作流',
-    wfLazy: '1. 懒人模式 (LLM 分段)',
+    wfLazy: '1. 懒人模式 (LLM)',
     wfEditExisting: '2. 编辑现有角色',
     wfManual: '3. 手动创建',
     wfSelective: '4. 勾选导出',
-    lazyDesc: '粘贴原始提示词（或留空手动填入）— 自动生成含当前项目字段结构与 LLM 分段说明的 JSON 模板。',
-    lazyPromptPlaceholder: '在此粘贴角色原始提示词，交由 LLM 分段（可选）...',
-    downloadLazyJson: '下载 LLM 分段 JSON 模板',
+    lazyDesc: '粘贴原始提示词（或留空）— 自动生成含当前字段与 LLM 分段指令的 JSON 模板。',
+    lazyPromptPlaceholder: '在此粘贴角色原始提示词，交由 LLM 分段...',
+    downloadLazyJson: '下载 LLM JSON',
     copyLazyJson: '复制给 LLM',
     pickCharExport: '选择要导出的角色（不含系统指令）：',
     downloadCharJson: '下载角色 JSON',
     createManualSave: '保存到角色库',
-    downloadBlankJson: '下载空白表单 (JSON)',
+    downloadBlankJson: '下载空白表单',
     manualName: '角色名称',
     manualSummary: '简介',
-    manualRawFlag: '创建到「未分段提示词」分支',
+    manualRawFlag: '创建为 Raw 原始提示词（未分段）',
     manualRawText: '原始提示词文本',
     selectiveHint: '勾选要导出的角色并打包为一个 JSON 文件：',
-    colWidth: '列宽 (1-12)：',
     moveUp: '↑',
     moveDown: '↓',
     rename: '✎',
-    del: '✕',
+    del: '🗑',
     close: '关闭',
     noSelection: '请先至少勾选一个角色。'
   }
@@ -1168,22 +1259,32 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'brandon-library-v3-state';
+  const STORAGE_KEY = 'brandon-library-v3-state-r2';
   const UNGROUPED_ID = 'ungrouped';
 
+  // 7 strictly unique, non-repeating default colors for contributing prompt groups
+  const DEFAULT_GROUP_COLORS = {
+    character: '#7dd3fc',    // Sky Cyan
+    raw: '#fcd34d',          // Amber Gold
+    poses: '#f472b6',        // Rose Pink
+    framings: '#34d399',     // Emerald Green
+    emotions: '#c084fc',     // Violet Purple
+    preWrappers: '#fb923c',  // Warm Orange
+    postWrappers: '#60a5fa'  // Cobalt Blue
+  };
+
   const DEFAULT_SUBGROUPS = [
-    { id: 'female', name: { ru: 'Ж', en: 'Female', zh: '女性' }, promptText: 'Female', system: false },
-    { id: 'male', name: { ru: 'М', en: 'Male', zh: '男性' }, promptText: 'Male', system: false },
-    { id: 'creature', name: { ru: 'Существа', en: 'Creatures', zh: '奇幻生物' }, promptText: 'Creature', system: false }
+    { id: 'female', name: { ru: 'Ж', en: 'Female', zh: '女性' }, promptText: 'Female' },
+    { id: 'male', name: { ru: 'М', en: 'Male', zh: '男性' }, promptText: 'Male' },
+    { id: 'creature', name: { ru: 'Существа', en: 'Creatures', zh: '奇幻生物' }, promptText: 'Creature' }
   ];
 
   const DEFAULT_BLOCKS = [
     { id: 'character', titleKey: 'blockCharacter', colSpan: 7, order: 0, hidden: false },
     { id: 'output', titleKey: 'blockOutput', colSpan: 5, order: 1, hidden: false },
     { id: 'combos', titleKey: 'blockCombos', colSpan: 12, order: 2, hidden: false },
-    { id: 'poses', titleKey: 'blockPoses', colSpan: 6, order: 3, hidden: false },
-    { id: 'framings', titleKey: 'blockFramings', colSpan: 3, order: 4, hidden: false },
-    { id: 'emotions', titleKey: 'blockEmotions', colSpan: 3, order: 5, hidden: false }
+    { id: 'photoScene', titleKey: 'blockPhotoScene', colSpan: 12, order: 3, hidden: false },
+    { id: 'charHub', titleKey: 'blockCharHub', colSpan: 12, order: 4, hidden: false }
   ];
 
   const DEFAULT_PRE_WRAPPERS = [
@@ -1206,14 +1307,11 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
   ];
 
   function pad4(n) { return String(n).padStart(4, '0'); }
-
   function assignSequentialCodes(arr) {
     if (!Array.isArray(arr)) return [];
     return arr.map((item, idx) => Object.assign({}, item, { code: pad4(idx + 1) }));
   }
-
   function deepClone(x) { return JSON.parse(JSON.stringify(x)); }
-
   function escHtml(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -1260,9 +1358,9 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
 
   function makeDefaultConfig() {
     return {
-      version: 3,
+      version: 3.2,
       lang: 'ru',
-      displayMode: 'pc', // 'pc' | 'mobile'
+      displayMode: 'pc',
       customTitle: '',
       customSubtitle: '',
       customBlockTitles: {},
@@ -1270,23 +1368,10 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       subgroups: deepClone(DEFAULT_SUBGROUPS),
       templates: makeInitialTemplates(),
       combos: deepClone(DEFAULT_COMBOS),
-      theme: {
-        id: 'dark-glass',
-        accent: '#b9a7ff',
-        bg: '#0c0d12',
-        blur: 18,
-        glow: 0,
-        radius: 14
-      },
+      groupColors: Object.assign({}, DEFAULT_GROUP_COLORS),
+      theme: { id: 'dark-glass', accent: '#b9a7ff', bg: '#0c0d12', blur: 18, glow: 0, radius: 14 },
       bgPhoto: { dataUrl: '', opacity: 0.28, fit: 'cover' },
-      fonts: {
-        body: 'modern-sans',
-        heading: 'modern-sans',
-        prompt: 'mono-code',
-        blockFonts: {},
-        customFonts: [] // { id, name, dataUrl }
-      },
-      fabPos: null
+      fonts: { body: 'modern-sans', heading: 'modern-sans', prompt: 'mono-code', blockFonts: {}, customFonts: [] }
     };
   }
 
@@ -1299,6 +1384,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       tags: Array.isArray(s.tags) ? s.tags.join(', ') : (s.tags || ''),
       enabled: s.enabled !== false
     })) : [];
+    const mods = c.rawMods || { poses: true, framings: true, emotions: true, preWrappers: true, postWrappers: true };
     return {
       id: c.id || ('char_' + Math.random().toString(36).slice(2, 8)),
       name: c.name || 'Unnamed',
@@ -1308,33 +1394,30 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       background: c.background || '',
       background_short: c.background_short || '',
       background_tags: Array.isArray(c.background_tags) ? c.background_tags.join(', ') : (c.background_tags || ''),
-      spicy: '', // Strictly public-safe empty
+      spicy: '',
       unsegmented: Boolean(c.unsegmented),
       rawPrompt: c.rawPrompt || '',
-      rawOriginalOnly: c.rawOriginalOnly !== false,
+      rawAllowModify: Boolean(c.rawAllowModify), // false by default = protected original
+      rawMods: Object.assign({ poses: true, framings: true, emotions: true, preWrappers: true, postWrappers: true }, mods),
       segments: segs
     };
   }
 
-  function buildInitialCharacters() {
-    const base = (window.INITIAL_CHARACTERS || []).map(normalizeChar);
-    return base;
-  }
-
-  // Runtime state
   let config = makeDefaultConfig();
-  let characters = buildInitialCharacters();
+  let characters = (window.INITIAL_CHARACTERS || []).map(normalizeChar);
   let ui = {
     editMode: false,
     drawerOpen: false,
-    drawerTab: 'layout',
-    hubOpen: false,
+    drawerScope: 'global', // 'global' | blockId
     hubTab: 'lazy',
+    lazyDraftPrompt: '',
+    sceneTab: 'all', // 'all' | 'poses' | 'framings' | 'emotions'
+    mobCharPane: 'seg', // 'seg' | 'raw'
     search: '',
     filterSubgroup: 'all',
     activeCharId: characters[0] ? characters[0].id : null,
     selectedCharIds: new Set(),
-    promptMode: 'full', // 'full' | 'short' | 'tags'
+    promptMode: 'full',
     skipEmpty: true,
     neutralFill: false,
     activePoseId: '',
@@ -1347,48 +1430,42 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     activeComboId: '',
     comboPrevSnapshot: null,
     undoStack: [],
-    deletedSubgroupUndo: null
+    deletedSubgroupUndo: null,
+    deletedCharsUndo: null
   };
 
-  // Load saved state or baked config
   function loadState() {
     try {
-      if (window.__BAKED_CONFIG__) {
-        config = Object.assign(makeDefaultConfig(), deepClone(window.__BAKED_CONFIG__));
-      }
-      if (window.__BAKED_CHARACTERS__) {
-        characters = window.__BAKED_CHARACTERS__.map(normalizeChar);
-      }
+      if (window.__BAKED_CONFIG__) config = Object.assign(makeDefaultConfig(), deepClone(window.__BAKED_CONFIG__));
+      if (window.__BAKED_CHARACTERS__) characters = window.__BAKED_CHARACTERS__.map(normalizeChar);
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed.config) {
           config = Object.assign(makeDefaultConfig(), parsed.config);
-          // Ensure sequential codes
+          config.groupColors = Object.assign({}, DEFAULT_GROUP_COLORS, config.groupColors || {});
           if (config.templates) {
             ['poses', 'framings', 'emotions', 'preWrappers', 'postWrappers'].forEach(k => {
               config.templates[k] = assignSequentialCodes(config.templates[k] || []);
             });
           }
+          // Ensure new blocks exist
+          DEFAULT_BLOCKS.forEach(db => {
+            if (!config.blocks.some(b => b.id === db.id)) config.blocks.push(deepClone(db));
+          });
         }
         if (Array.isArray(parsed.characters) && parsed.characters.length) {
           characters = parsed.characters.map(normalizeChar);
         }
       }
-    } catch (e) {
-      console.warn('State load fallback:', e);
-    }
+    } catch (e) { console.warn('State load fallback:', e); }
     if (!characters.find(c => c.id === ui.activeCharId)) {
       ui.activeCharId = characters[0] ? characters[0].id : null;
     }
   }
 
   function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ config, characters }));
-    } catch (e) {
-      // ignore quota errors
-    }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ config, characters })); } catch (e) {}
   }
 
   function pushUndo() {
@@ -1412,13 +1489,10 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     renderWorkspace();
   }
 
-  // Translation helper
   function t(key, vars) {
     const dict = (window.I18N && window.I18N[config.lang]) || (window.I18N && window.I18N.ru) || {};
     let str = dict[key] || (window.I18N && window.I18N.ru && window.I18N.ru[key]) || key;
-    if (vars) {
-      Object.keys(vars).forEach(k => { str = str.replace('{' + k + '}', vars[k]); });
-    }
+    if (vars) Object.keys(vars).forEach(k => { str = str.replace('{' + k + '}', vars[k]); });
     return str;
   }
 
@@ -1437,7 +1511,17 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     return characters.find(c => c.id === ui.activeCharId) || characters[0] || null;
   }
 
-  // Toast notifications
+  function getGroupColor(groupKey) {
+    return (config.groupColors && config.groupColors[groupKey]) || DEFAULT_GROUP_COLORS[groupKey] || '#ecebf2';
+  }
+
+  function isGroupActiveForCurrentChar(groupKey) {
+    const ch = getActiveChar();
+    if (!ch || !ch.unsegmented) return true;
+    if (!ch.rawAllowModify) return false;
+    return Boolean(ch.rawMods && ch.rawMods[groupKey]);
+  }
+
   function showToast(msg, actionLabel, actionFn) {
     const stack = document.getElementById('toastStack');
     if (!stack) return;
@@ -1461,14 +1545,34 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     const blob = new Blob([content], { type: mime || 'application/json;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
+    a.href = url; a.download = filename;
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 250);
   }
 
-  // Apply Theme, Fonts, Background Photo, Display Mode
+  function makeColorSwatchHtml(groupKey) {
+    return '<span class="color-swatch-wrap" title="' + escHtml(t('colorSwatchTitle')) + '">' +
+      '<input type="color" class="color-swatch" data-color-group="' + escHtml(groupKey) + '" value="' + escHtml(getGroupColor(groupKey)) + '" />' +
+    '</span>';
+  }
+
+  function bindColorSwatches(rootEl) {
+    rootEl.querySelectorAll('input.color-swatch[data-color-group]').forEach(inp => {
+      inp.oninput = (e) => {
+        const g = inp.dataset.colorGroup;
+        config.groupColors[g] = e.target.value;
+        // Sync any other swatches for same group
+        document.querySelectorAll('input.color-swatch[data-color-group="' + g + '"]').forEach(other => {
+          if (other !== inp) other.value = e.target.value;
+        });
+        saveState();
+        updatePromptOutputOnly();
+      };
+    });
+  }
+
+  // Apply Visual Settings
   function applyVisualSettings() {
     const root = document.documentElement;
     const themePreset = (window.BUILTIN_THEMES && window.BUILTIN_THEMES[config.theme.id]) || window.BUILTIN_THEMES['dark-glass'];
@@ -1492,7 +1596,6 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     const glowVal = Number(config.theme.glow || 0);
     root.style.setProperty('--glow', glowVal > 0 ? ('0 0 ' + glowVal + 'px ' + (config.theme.accent || themePreset.accent)) : '0 0 0 transparent');
 
-    // Background photo
     const bgPhotoEl = document.getElementById('bgPhoto');
     if (bgPhotoEl) {
       if (config.bgPhoto && config.bgPhoto.dataUrl) {
@@ -1505,7 +1608,6 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       }
     }
 
-    // Inject custom uploaded fonts
     let styleEl = document.getElementById('customFontsStyle');
     if (!styleEl) {
       styleEl = document.createElement('style');
@@ -1530,43 +1632,51 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     if (promptF) root.style.setProperty('--font-prompt', promptF);
   }
 
-  // Prompt Assembly
-  function buildFinalPrompt() {
+  // Prompt Assembly returning structured colored fragments (and clean plain text)
+  function buildPromptFragments() {
     const ch = getActiveChar();
-    if (!ch) return '';
+    if (!ch) return [];
+    const frags = [];
+    const pushFrag = (group, text) => {
+      const clean = (text || '').replace(/\*\*/g, '').trim();
+      if (clean) frags.push({ group, text: clean, color: getGroupColor(group) });
+    };
 
-    const parts = [];
-
-    // Raw / unsegmented branch
     if (ch.unsegmented) {
-      if (ch.rawOriginalOnly) {
-        return (ch.rawPrompt || '').trim();
+      if (!ch.rawAllowModify) {
+        pushFrag('raw', ch.rawPrompt || '');
+        return frags;
       }
-      if (ui.preEnabled) {
+      if (ui.preEnabled && isGroupActiveForCurrentChar('preWrappers')) {
         const pre = config.templates.preWrappers.find(w => w.id === ui.activePreId);
-        if (pre && pre.text) parts.push(pre.text.trim());
+        if (pre) pushFrag('preWrappers', pre.text);
       }
-      if (ch.rawPrompt) parts.push(ch.rawPrompt.trim());
-      const pose = config.templates.poses.find(p => p.id === ui.activePoseId);
-      if (pose && pose.text) parts.push(pose.text.trim());
-      const fr = config.templates.framings.find(f => f.id === ui.activeFramingId);
-      if (fr && fr.text) parts.push(fr.text.trim());
-      const em = config.templates.emotions.find(e => e.id === ui.activeEmotionId);
-      if (em && em.text) parts.push(em.text.trim());
-      if (ui.postEnabled) {
+      pushFrag('raw', ch.rawPrompt || '');
+      if (isGroupActiveForCurrentChar('poses')) {
+        const pose = config.templates.poses.find(p => p.id === ui.activePoseId);
+        if (pose) pushFrag('poses', pose.text);
+      }
+      if (isGroupActiveForCurrentChar('framings')) {
+        const fr = config.templates.framings.find(f => f.id === ui.activeFramingId);
+        if (fr) pushFrag('framings', fr.text);
+      }
+      if (isGroupActiveForCurrentChar('emotions')) {
+        const em = config.templates.emotions.find(e => e.id === ui.activeEmotionId);
+        if (em) pushFrag('emotions', em.text);
+      }
+      if (ui.postEnabled && isGroupActiveForCurrentChar('postWrappers')) {
         const post = config.templates.postWrappers.find(w => w.id === ui.activePostId);
-        if (post && post.text) parts.push(post.text.trim());
+        if (post) pushFrag('postWrappers', post.text);
       }
-      return parts.filter(Boolean).join(ui.promptMode === 'tags' ? ', ' : ' ');
+      return frags;
     }
 
     // Standard segmented character
     if (ui.preEnabled) {
       const pre = config.templates.preWrappers.find(w => w.id === ui.activePreId);
-      if (pre && pre.text) parts.push(pre.text.trim());
+      if (pre) pushFrag('preWrappers', pre.text);
     }
 
-    const sep = ui.promptMode === 'tags' ? ', ' : ' ';
     const neutralDefaults = {
       pose: 'Natural relaxed standing pose.',
       framing: 'Medium full shot, eye-level camera.',
@@ -1574,105 +1684,131 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       background: 'Clean neutral studio background, soft diffused lighting.'
     };
 
+    const segParts = [];
     (ch.segments || []).forEach(seg => {
       if (seg.enabled === false) return;
-      // If segment is gender and character is in ungrouped, omit so "нет" never pollutes prompt
       if (seg.key === 'gender' && ch.subgroup === UNGROUPED_ID) return;
-      let val = '';
-      if (ui.promptMode === 'full') val = seg.text;
-      else if (ui.promptMode === 'short') val = seg.short || seg.text;
-      else val = seg.tags || seg.short || seg.text;
+      let val = ui.promptMode === 'full' ? seg.text : (ui.promptMode === 'short' ? (seg.short || seg.text) : (seg.tags || seg.short || seg.text));
       val = (val || '').replace(/\*\*/g, '').trim();
       if (!val && ui.skipEmpty) return;
-      if (val) parts.push(val);
+      if (val) segParts.push(val);
     });
+    const bgVal = ui.promptMode === 'tags' ? (ch.background_tags || ch.background) : (ui.promptMode === 'short' ? (ch.background_short || ch.background) : ch.background);
+    if (bgVal && bgVal.trim()) segParts.push(bgVal.trim());
+    else if (ui.neutralFill) segParts.push(neutralDefaults.background);
 
-    // Pose / Framing / Emotion
+    const sep = ui.promptMode === 'tags' ? ', ' : ' ';
+    if (segParts.length) pushFrag('character', segParts.join(sep));
+
     const pose = config.templates.poses.find(p => p.id === ui.activePoseId);
     if (pose) {
-      const pt = ui.promptMode === 'tags' ? (pose.tags || pose.text) : (ui.promptMode === 'short' ? (pose.short || pose.text) : pose.text);
-      if (pt) parts.push(pt.trim());
+      pushFrag('poses', ui.promptMode === 'tags' ? (pose.tags || pose.text) : (ui.promptMode === 'short' ? (pose.short || pose.text) : pose.text));
     } else if (ui.neutralFill) {
-      parts.push(neutralDefaults.pose);
+      pushFrag('poses', neutralDefaults.pose);
     }
 
     const fr = config.templates.framings.find(f => f.id === ui.activeFramingId);
     if (fr) {
-      const ft = ui.promptMode === 'tags' ? (fr.tags || fr.text) : (ui.promptMode === 'short' ? (fr.short || fr.text) : fr.text);
-      if (ft) parts.push(ft.trim());
+      pushFrag('framings', ui.promptMode === 'tags' ? (fr.tags || fr.text) : (ui.promptMode === 'short' ? (fr.short || fr.text) : fr.text));
     } else if (ui.neutralFill) {
-      parts.push(neutralDefaults.framing);
+      pushFrag('framings', neutralDefaults.framing);
     }
 
     const em = config.templates.emotions.find(e => e.id === ui.activeEmotionId);
     if (em) {
-      const et = ui.promptMode === 'tags' ? (em.tags || em.text) : (ui.promptMode === 'short' ? (em.short || em.text) : em.text);
-      if (et) parts.push(et.trim());
+      pushFrag('emotions', ui.promptMode === 'tags' ? (em.tags || em.text) : (ui.promptMode === 'short' ? (em.short || em.text) : em.text));
     } else if (ui.neutralFill) {
-      parts.push(neutralDefaults.emotion);
+      pushFrag('emotions', neutralDefaults.emotion);
     }
-
-    // Background
-    const bgVal = ui.promptMode === 'tags' ? (ch.background_tags || ch.background) : (ui.promptMode === 'short' ? (ch.background_short || ch.background) : ch.background);
-    if (bgVal && bgVal.trim()) parts.push(bgVal.trim());
-    else if (ui.neutralFill) parts.push(neutralDefaults.background);
 
     if (ui.postEnabled) {
       const post = config.templates.postWrappers.find(w => w.id === ui.activePostId);
-      if (post && post.text) parts.push(post.text.trim());
+      if (post) pushFrag('postWrappers', post.text);
     }
-
-    return parts.filter(Boolean).join(sep);
+    return frags;
   }
 
-  // Render Header
+  function buildFinalPrompt() {
+    const sep = ui.promptMode === 'tags' ? ', ' : ' ';
+    return buildPromptFragments().map(f => f.text).join(sep);
+  }
+
+  // Render Header (with short descriptions under top buttons & Top-Right Global Gear)
   function renderHeader() {
     const titleEl = document.getElementById('appTitleText');
     const subEl = document.getElementById('appSubtitleText');
     if (titleEl) titleEl.textContent = config.customTitle || t('appTitle');
     if (subEl) subEl.textContent = config.customSubtitle || t('appSubtitle');
 
-    // Language buttons
     document.querySelectorAll('.lang-switch button').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === config.lang);
     });
 
-    // Display mode checkbox
     const mobCb = document.getElementById('mobileAdaptCb');
-    const mobLbl = document.getElementById('mobileAdaptLabel');
     if (mobCb) mobCb.checked = config.displayMode === 'mobile';
-    if (mobLbl) mobLbl.textContent = t('mobileAdapt');
 
-    // Header action labels
-    const map = {
+    const textMap = {
       menuBtn: '☰ ' + t('characters'),
+      mobileAdaptLabel: t('mobileAdapt'),
+      mobileAdaptDesc: t('mobileAdaptDesc'),
       charHubBtn: t('charHub'),
+      charHubDesc: t('charHubDesc'),
       loadBtn: t('loadReplace'),
+      loadBtnDesc: t('loadReplaceDesc'),
       addBtn: t('addMerge'),
+      addBtnDesc: t('addMergeDesc'),
       saveAllBtn: t('saveAll'),
-      openSettingsBtn: t('openSettings')
+      saveAllDesc: t('saveAllDesc'),
+      editGridBtn: ui.editMode ? t('editGridExit') : t('editGrid'),
+      editGridDesc: t('editGridDesc'),
+      globalGearBtn: t('globalSettings'),
+      globalGearDesc: t('globalSettingsDesc')
     };
-    Object.keys(map).forEach(id => {
+    Object.keys(textMap).forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.textContent = map[id];
+      if (el) el.textContent = textMap[id];
     });
-
-    // FAB text
-    const fab = document.getElementById('fabEdit');
-    if (fab) {
-      fab.textContent = ui.editMode ? t('exitEditMode') : t('editMode');
-      fab.classList.toggle('active', ui.editMode);
-    }
+    const egBtn = document.getElementById('editGridBtn');
+    if (egBtn) egBtn.classList.toggle('active', ui.editMode);
   }
 
-  // Render Sidebar (Subgroups + Search + Multi-select + Characters + Unsegmented Branch)
+  // Character deletion with confirmation + Undo
+  function deleteCharactersWithUndo(idsToDelete, confirmMsg) {
+    const idSet = new Set(idsToDelete);
+    const toRemove = characters.filter(c => idSet.has(c.id));
+    if (!toRemove.length) return;
+    if (!confirm(confirmMsg)) return;
+
+    const snapshot = deepClone(characters);
+    characters = characters.filter(c => !idSet.has(c.id));
+    idSet.forEach(id => ui.selectedCharIds.delete(id));
+    if (!characters.find(c => c.id === ui.activeCharId)) {
+      ui.activeCharId = characters[0] ? characters[0].id : null;
+    }
+    ui.deletedCharsUndo = snapshot;
+    saveState();
+    renderSidebar();
+    renderWorkspace();
+
+    showToast(t('charsDeletedUndo', { n: toRemove.length }), t('undoDeleteChars'), () => {
+      if (!ui.deletedCharsUndo) return;
+      characters = ui.deletedCharsUndo;
+      ui.deletedCharsUndo = null;
+      if (!characters.find(c => c.id === ui.activeCharId) && characters[0]) ui.activeCharId = characters[0].id;
+      saveState();
+      renderSidebar();
+      renderWorkspace();
+    });
+  }
+
+  // Render Sidebar: Vertical Split (Left = Segmented | Right = Raw Originals) + Trash Delete
   function renderSidebar() {
     const h2 = document.getElementById('sidebarTitle');
     if (h2) h2.textContent = t('characters') + ' (' + characters.length + ')';
     const qEl = document.getElementById('charSearch');
     if (qEl) qEl.placeholder = t('searchPlaceholder');
 
-    // Subgroup chips
+    // Subgroup filter chips
     const sgBar = document.getElementById('subgroupBar');
     if (sgBar) {
       const counts = { all: characters.length, [UNGROUPED_ID]: 0 };
@@ -1695,15 +1831,17 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       });
     }
 
-    // Multi-select bar
+    // Multi-select toolbar with Export + Trash Delete Selected
     const selBar = document.getElementById('selectBar');
     if (selBar) {
+      const selCount = ui.selectedCharIds.size;
       selBar.innerHTML =
-        '<span>' + escHtml(t('selectedCount', { n: ui.selectedCharIds.size })) + '</span>' +
+        '<span>' + escHtml(t('selectedCount', { n: selCount })) + '</span>' +
         '<div class="row-inline">' +
           '<button class="btn xs" id="selAllBtn">' + escHtml(t('selectAll')) + '</button>' +
           '<button class="btn xs" id="selClearBtn">' + escHtml(t('clearSel')) + '</button>' +
           '<button class="btn xs primary" id="selExportBtn">' + escHtml(t('exportSelected')) + '</button>' +
+          (selCount > 0 ? '<button class="btn xs danger" id="selDeleteBtn">' + escHtml(t('deleteSelected', { n: selCount })) + '</button>' : '') +
         '</div>';
       document.getElementById('selAllBtn').onclick = () => {
         getFilteredChars().forEach(c => ui.selectedCharIds.add(c.id));
@@ -1714,14 +1852,33 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         renderSidebar();
       };
       document.getElementById('selExportBtn').onclick = exportSelectedCharacters;
+      const delBtn = document.getElementById('selDeleteBtn');
+      if (delBtn) {
+        delBtn.onclick = () => {
+          const ids = Array.from(ui.selectedCharIds);
+          deleteCharactersWithUndo(ids, t('deleteCharsConfirm', { n: ids.length }));
+        };
+      }
     }
 
-    // Character list (separated into Segmented and Unsegmented branch)
-    const listEl = document.getElementById('charList');
-    if (!listEl) return;
     const filtered = getFilteredChars();
     const segmented = filtered.filter(c => !c.unsegmented);
-    const unsegmented = filtered.filter(c => c.unsegmented);
+    const rawList = filtered.filter(c => c.unsegmented);
+
+    // Mobile split tabs
+    const mobTabs = document.getElementById('charSplitTabs');
+    if (mobTabs) {
+      mobTabs.innerHTML =
+        '<button class="btn xs ' + (ui.mobCharPane === 'seg' ? 'active' : '') + '" data-mp="seg">' + escHtml(t('segmentedCol')) + ' (' + segmented.length + ')</button>' +
+        '<button class="btn xs ' + (ui.mobCharPane === 'raw' ? 'active' : '') + '" data-mp="raw">' + escHtml(t('rawCol')) + ' (' + rawList.length + ')</button>';
+      mobTabs.querySelectorAll('button').forEach(b => {
+        b.onclick = () => { ui.mobCharPane = b.dataset.mp; renderSidebar(); };
+      });
+    }
+
+    const colsWrap = document.getElementById('charSplitCols');
+    if (!colsWrap) return;
+    colsWrap.dataset.mobPane = ui.mobCharPane;
 
     const renderItem = (c) => {
       const sg = config.subgroups.find(s => s.id === c.subgroup);
@@ -1731,47 +1888,52 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       return '<div class="char-item ' + (isAct ? 'active' : '') + '" data-cid="' + escHtml(c.id) + '">' +
         '<input type="checkbox" class="char-sel-cb" data-cid="' + escHtml(c.id) + '" ' + (isChecked ? 'checked' : '') + ' />' +
         '<div class="char-item-body">' +
-          '<div class="char-item-name">' + escHtml(c.name) + '</div>' +
+          '<div class="char-item-name" title="' + escHtml(c.name) + '">' + escHtml(c.name) + '</div>' +
           '<div class="char-item-meta">' +
             '<span class="badge">' + escHtml(sgText) + '</span>' +
-            (c.unsegmented ? '<span class="badge raw">' + escHtml(t('unsegmentedBranch')) + '</span>' : '') +
-            (c.world ? '<span>' + escHtml(c.world) + '</span>' : '') +
           '</div>' +
         '</div>' +
+        '<button class="item-trash-btn" data-del-cid="' + escHtml(c.id) + '" title="' + escHtml(t('del')) + '">🗑</button>' +
       '</div>';
     };
 
-    let html = segmented.map(renderItem).join('');
-    html += '<div class="branch-divider">' +
-      '<span>✦ ' + escHtml(t('unsegmentedBranch')) + ' (' + unsegmented.length + ')</span>' +
-      '<button class="btn xs" id="addRawQuickBtn">' + escHtml(t('addUnsegmented')) + '</button>' +
-    '</div>';
-    html += unsegmented.map(renderItem).join('');
-    listEl.innerHTML = html;
+    colsWrap.innerHTML =
+      '<div class="char-col char-col-seg">' +
+        '<div class="char-col-head"><span>' + escHtml(t('segmentedCol')) + ' (' + segmented.length + ')</span></div>' +
+        '<div class="char-col-list">' + segmented.map(renderItem).join('') + '</div>' +
+      '</div>' +
+      '<div class="char-col char-col-raw">' +
+        '<div class="char-col-head">' +
+          '<span>' + escHtml(t('rawCol')) + ' (' + rawList.length + ')</span>' +
+          '<button class="btn xs" id="addRawQuickBtn">' + escHtml(t('addRawShort')) + '</button>' +
+        '</div>' +
+        '<div class="char-col-list">' + rawList.map(renderItem).join('') + '</div>' +
+      '</div>';
 
     const addRawBtn = document.getElementById('addRawQuickBtn');
     if (addRawBtn) {
       addRawBtn.onclick = (e) => {
         e.stopPropagation();
-        const name = prompt(t('manualName'), 'Raw Prompt ' + (unsegmented.length + 1));
-        if (!name) return;
+        const name = prompt(t('manualName'), 'Raw Prompt ' + (rawList.length + 1));
+        if (!name || !name.trim()) return;
         const newC = normalizeChar({
           id: 'raw_' + Date.now(),
           name: name.trim(),
           subgroup: ui.filterSubgroup !== 'all' ? ui.filterSubgroup : UNGROUPED_ID,
           unsegmented: true,
           rawPrompt: 'Enter your original unsegmented prompt here...',
-          rawOriginalOnly: true
+          rawAllowModify: false
         });
         characters.push(newC);
         ui.activeCharId = newC.id;
+        ui.mobCharPane = 'raw';
         saveState();
         renderSidebar();
         renderWorkspace();
       };
     }
 
-    listEl.querySelectorAll('.char-sel-cb').forEach(cb => {
+    colsWrap.querySelectorAll('.char-sel-cb').forEach(cb => {
       cb.onclick = (e) => {
         e.stopPropagation();
         if (cb.checked) ui.selectedCharIds.add(cb.dataset.cid);
@@ -1779,7 +1941,15 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         renderSidebar();
       };
     });
-    listEl.querySelectorAll('.char-item').forEach(item => {
+    colsWrap.querySelectorAll('.item-trash-btn[data-del-cid]').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const ch = characters.find(x => x.id === btn.dataset.delCid);
+        if (!ch) return;
+        deleteCharactersWithUndo([ch.id], t('deleteSingleConfirm', { name: ch.name }));
+      };
+    });
+    colsWrap.querySelectorAll('.char-item').forEach(item => {
       item.onclick = () => {
         ui.activeCharId = item.dataset.cid;
         document.getElementById('sidebar').classList.remove('open');
@@ -1796,9 +1966,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       if (ui.filterSubgroup !== 'all') {
         if (ui.filterSubgroup === UNGROUPED_ID) {
           if (config.subgroups.some(s => s.id === c.subgroup)) return false;
-        } else if (c.subgroup !== ui.filterSubgroup) {
-          return false;
-        }
+        } else if (c.subgroup !== ui.filterSubgroup) return false;
       }
       if (!q) return true;
       return (c.name || '').toLowerCase().includes(q) ||
@@ -1807,7 +1975,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     });
   }
 
-  // Render Workspace 12-column Fluid Grid
+  // Render Workspace 12-column Fluid Grid (every window has a Mini-Gear ⚙ top-right!)
   function renderWorkspace() {
     const grid = document.getElementById('workspaceGrid');
     if (!grid) return;
@@ -1828,40 +1996,49 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
 
       const customTitle = config.customBlockTitles && config.customBlockTitles[blk.id];
       const titleText = customTitle || t(blk.titleKey);
+      const ch = getActiveChar();
 
-      // Block Header with Edit-Mode-only drag/rename/width controls
+      // Contributing color swatch right in header for Character/Raw block
+      let headerSwatch = '';
+      if (blk.id === 'character') {
+        headerSwatch = makeColorSwatchHtml(ch && ch.unsegmented ? 'raw' : 'character');
+      }
+
       const head = document.createElement('div');
       head.className = 'block-head';
       head.innerHTML =
         '<h3 class="block-title">' +
           '<span class="drag-handle edit-only" title="Drag LMB">✥</span>' +
+          headerSwatch +
           '<span class="block-title-text">' + escHtml(titleText) + '</span>' +
           '<button class="btn xs edit-only rename-blk-btn" title="Rename">' + escHtml(t('rename')) + '</button>' +
         '</h3>' +
-        '<div class="row-inline edit-only">' +
-          '<span style="font-size:11px;color:var(--mut)">' + blk.colSpan + '/12</span>' +
-          '<button class="btn xs blk-up-btn">' + escHtml(t('moveUp')) + '</button>' +
-          '<button class="btn xs blk-dn-btn">' + escHtml(t('moveDown')) + '</button>' +
-          '<button class="btn xs blk-narrow-btn">−</button>' +
-          '<button class="btn xs blk-wide-btn">+</button>' +
+        '<div class="row-inline">' +
+          '<div class="row-inline edit-only">' +
+            '<span style="font-size:11px;color:var(--mut)">' + blk.colSpan + '/12</span>' +
+            '<button class="btn xs blk-up-btn">' + escHtml(t('moveUp')) + '</button>' +
+            '<button class="btn xs blk-dn-btn">' + escHtml(t('moveDown')) + '</button>' +
+            '<button class="btn xs blk-narrow-btn">−</button>' +
+            '<button class="btn xs blk-wide-btn">+</button>' +
+          '</div>' +
+          '<button class="mini-gear-btn" data-mini-gear="' + escHtml(blk.id) + '" title="' + escHtml(t('settingsWindowTitle', { name: titleText })) + '">⚙</button>' +
         '</div>';
       section.appendChild(head);
 
-      // Rename button
       head.querySelector('.rename-blk-btn').onclick = () => {
         const next = prompt(t('rename'), titleText);
-        if (next != null) {
-          config.customBlockTitles[blk.id] = next.trim();
-          saveState();
-          renderWorkspace();
-        }
+        if (next != null) { config.customBlockTitles[blk.id] = next.trim(); saveState(); renderWorkspace(); }
       };
       head.querySelector('.blk-up-btn').onclick = () => moveBlockOrder(blk.id, -1);
       head.querySelector('.blk-dn-btn').onclick = () => moveBlockOrder(blk.id, 1);
       head.querySelector('.blk-narrow-btn').onclick = () => { blk.colSpan = Math.max(2, (blk.colSpan || 6) - 1); saveState(); renderWorkspace(); };
       head.querySelector('.blk-wide-btn').onclick = () => { blk.colSpan = Math.min(12, (blk.colSpan || 6) + 1); saveState(); renderWorkspace(); };
+      head.querySelector('.mini-gear-btn').onclick = () => {
+        ui.drawerScope = blk.id;
+        ui.drawerOpen = true;
+        renderSettingsDrawer();
+      };
 
-      // Body content by block type
       const body = document.createElement('div');
       body.style.display = 'flex';
       body.style.flexDirection = 'column';
@@ -1869,12 +2046,10 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       if (blk.id === 'character') renderCharacterBlock(body);
       else if (blk.id === 'output') renderOutputBlock(body);
       else if (blk.id === 'combos') renderCombosBlock(body);
-      else if (blk.id === 'poses') renderTemplateBlock(body, 'poses');
-      else if (blk.id === 'framings') renderTemplateBlock(body, 'framings');
-      else if (blk.id === 'emotions') renderTemplateBlock(body, 'emotions');
+      else if (blk.id === 'photoScene') renderPhotoSceneBlock(body);
+      else if (blk.id === 'charHub') renderCharHubBlock(body);
       section.appendChild(body);
 
-      // Resize handles (Edit Mode only)
       const rhRight = document.createElement('div');
       rhRight.className = 'resize-handle-right edit-only';
       const rhCorner = document.createElement('div');
@@ -1882,9 +2057,11 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       section.appendChild(rhRight);
       section.appendChild(rhCorner);
 
+      bindColorSwatches(section);
       bindBlockDragAndResize(section, blk, head.querySelector('.drag-handle'), rhRight, rhCorner);
       grid.appendChild(section);
     });
+    updatePromptOutputOnly();
   }
 
   function moveBlockOrder(blockId, delta) {
@@ -1899,16 +2076,13 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     renderWorkspace();
   }
 
-  // LMB / Touch Drag to reorder + Edge/Corner Resize snapping to 12-column grid
   function bindBlockDragAndResize(section, blk, handle, rhRight, rhCorner) {
-    // Drag to reorder
     if (handle) {
       handle.addEventListener('pointerdown', (e) => {
         if (!ui.editMode) return;
         e.preventDefault();
         section.classList.add('dragging');
         let overBlockId = null;
-
         const onMove = (ev) => {
           const el = document.elementFromPoint(ev.clientX, ev.clientY);
           const targetSec = el && el.closest ? el.closest('.wb-block') : null;
@@ -1916,9 +2090,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           if (targetSec && targetSec.dataset.blockId !== blk.id) {
             overBlockId = targetSec.dataset.blockId;
             targetSec.classList.add('drop-target');
-          } else {
-            overBlockId = null;
-          }
+          } else overBlockId = null;
         };
         const onUp = () => {
           window.removeEventListener('pointermove', onMove);
@@ -1928,11 +2100,8 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           if (overBlockId) {
             const other = config.blocks.find(b => b.id === overBlockId);
             if (other) {
-              const tmp = blk.order;
-              blk.order = other.order;
-              other.order = tmp;
-              saveState();
-              renderWorkspace();
+              const tmp = blk.order; blk.order = other.order; other.order = tmp;
+              saveState(); renderWorkspace();
             }
           }
         };
@@ -1941,7 +2110,6 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       });
     }
 
-    // Resize edge / corner
     const startResize = (e) => {
       if (!ui.editMode) return;
       e.preventDefault();
@@ -1951,7 +2119,6 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       const colW = Math.max(40, gridW / 12);
       const startX = e.clientX;
       const startSpan = blk.colSpan || 6;
-
       const onMove = (ev) => {
         const dx = ev.clientX - startX;
         const nextSpan = Math.max(2, Math.min(12, Math.round(startSpan + dx / colW)));
@@ -1963,8 +2130,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       const onUp = () => {
         window.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerup', onUp);
-        saveState();
-        renderWorkspace();
+        saveState(); renderWorkspace();
       };
       window.addEventListener('pointermove', onMove);
       window.addEventListener('pointerup', onUp);
@@ -1973,7 +2139,23 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     if (rhCorner) rhCorner.addEventListener('pointerdown', startResize);
   }
 
-  // Block 1: Character Card & Segments (or Unsegmented Raw Editor)
+  function focusCharHubBlock(prefillRawText) {
+    const hubBlk = config.blocks.find(b => b.id === 'charHub');
+    if (hubBlk && hubBlk.hidden) { hubBlk.hidden = false; saveState(); }
+    if (typeof prefillRawText === 'string') {
+      ui.hubTab = 'lazy';
+      ui.lazyDraftPrompt = prefillRawText;
+    }
+    renderWorkspace();
+    const el = document.querySelector('.wb-block[data-block-id="charHub"]');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.classList.add('pulse-focus');
+      setTimeout(() => el.classList.remove('pulse-focus'), 1400);
+    }
+  }
+
+  // Block 1: Character Card (Description without pose) OR Smart Raw Prompt Panel
   function renderCharacterBlock(container) {
     const ch = getActiveChar();
     if (!ch) {
@@ -1981,7 +2163,6 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       return;
     }
 
-    // Header bar with character name + subgroup dropdown + "+ New Subgroup" button
     const top = document.createElement('div');
     top.className = 'char-header-bar';
     const sgOpts = config.subgroups.map(sg =>
@@ -1990,32 +2171,34 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       '<option value="' + UNGROUPED_ID + '" ' + (!config.subgroups.some(s => s.id === ch.subgroup) ? 'selected' : '') + '>' + escHtml(t('ungrouped')) + '</option>';
 
     top.innerHTML =
-      '<div>' +
+      '<div class="row-inline">' +
         '<strong style="font-size:16px">' + escHtml(ch.name) + '</strong>' +
-        (ch.world ? ' <span class="badge">' + escHtml(ch.world) + '</span>' : '') +
+        (ch.world ? '<span class="badge">' + escHtml(ch.world) + '</span>' : '') +
+        (!ch.unsegmented ? '<span class="badge" style="color:var(--acc)">' + escHtml(t('noPoseBadge')) + '</span>' : '') +
+        (ui.activePoseId ? '<button class="btn xs" id="clearPoseQuickBtn">' + escHtml(t('clearPoseBtn')) + '</button>' : '') +
       '</div>' +
       '<div class="subgroup-assign-row">' +
         '<label style="font-size:12px;color:var(--mut)">' + escHtml(t('subgroupLabel')) + '</label>' +
-        '<select class="select-input" id="charSubgroupSelect" style="width:auto;min-width:120px">' + sgOpts + '</select>' +
+        '<select class="select-input" id="charSubgroupSelect" style="width:auto;min-width:110px">' + sgOpts + '</select>' +
         '<button class="btn sm" id="quickNewSubgroupBtn">' + escHtml(t('newSubgroupBtn')) + '</button>' +
+        '<button class="btn sm danger" id="delActiveCharBtn" title="' + escHtml(t('del')) + '">🗑</button>' +
       '</div>';
     container.appendChild(top);
 
+    const cpBtn = top.querySelector('#clearPoseQuickBtn');
+    if (cpBtn) cpBtn.onclick = () => { pushUndo(); ui.activePoseId = ''; ui.activeComboId = ''; renderWorkspace(); };
     top.querySelector('#charSubgroupSelect').onchange = (e) => {
-      ch.subgroup = e.target.value;
-      saveState();
-      renderSidebar();
-      updatePromptOutputOnly();
+      ch.subgroup = e.target.value; saveState(); renderSidebar(); updatePromptOutputOnly();
     };
     top.querySelector('#quickNewSubgroupBtn').onclick = () => {
       const name = prompt(t('newSubgroupPrompt'));
       if (!name || !name.trim()) return;
       const id = 'sg_' + Date.now().toString(36);
-      config.subgroups.push({ id, name: { ru: name.trim(), en: name.trim(), zh: name.trim() }, promptText: name.trim(), system: false });
-      ch.subgroup = id;
-      saveState();
-      renderSidebar();
-      renderWorkspace();
+      config.subgroups.push({ id, name: { ru: name.trim(), en: name.trim(), zh: name.trim() }, promptText: name.trim() });
+      ch.subgroup = id; saveState(); renderSidebar(); renderWorkspace();
+    };
+    top.querySelector('#delActiveCharBtn').onclick = () => {
+      deleteCharactersWithUndo([ch.id], t('deleteSingleConfirm', { name: ch.name }));
     };
 
     if (ch.summary) {
@@ -2025,31 +2208,59 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       container.appendChild(sum);
     }
 
-    // Unsegmented Branch view
+    // Raw Unsegmented Prompt Editor with Master "Modify with presets" toggle + per-group checkboxes + 1-click Hub button
     if (ch.unsegmented) {
       const rawBox = document.createElement('div');
       rawBox.className = 'raw-banner';
+      const modGroups = [
+        { k: 'poses', lbl: t('grpPoses') },
+        { k: 'framings', lbl: t('grpFramings') },
+        { k: 'emotions', lbl: t('grpEmotions') },
+        { k: 'preWrappers', lbl: t('grpPre') },
+        { k: 'postWrappers', lbl: t('grpPost') }
+      ];
       rawBox.innerHTML =
         '<div class="row-inline" style="justify-content:space-between">' +
           '<strong>✦ ' + escHtml(t('rawModeTitle')) + '</strong>' +
-          '<label class="row-inline" style="cursor:pointer;color:var(--fg)">' +
-            '<input type="checkbox" id="rawOrigOnlyCb" ' + (ch.rawOriginalOnly ? 'checked' : '') + ' />' +
-            '<span>' + escHtml(t('rawOriginalOnly')) + '</span>' +
+          '<label class="row-inline" style="cursor:pointer;color:var(--fg);font-weight:600">' +
+            '<input type="checkbox" id="rawModifyCb" ' + (ch.rawAllowModify ? 'checked' : '') + ' />' +
+            '<span>' + escHtml(t('rawModifyToggle')) + '</span>' +
           '</label>' +
         '</div>' +
-        '<div style="font-size:12px;color:var(--mut)">' + escHtml(t('rawHint')) + '</div>' +
-        '<textarea class="textarea-input" id="rawPromptInput">' + escHtml(ch.rawPrompt || '') + '</textarea>';
+        (ch.rawAllowModify
+          ? '<div class="raw-mod-checks">' + modGroups.map(g =>
+              '<label class="row-inline" style="cursor:pointer;color:var(--fg)">' +
+                '<input type="checkbox" class="raw-submod-cb" data-mod="' + g.k + '" ' + (ch.rawMods[g.k] ? 'checked' : '') + ' />' +
+                '<span>' + escHtml(g.lbl) + '</span>' +
+              '</label>'
+            ).join('') + '</div>'
+          : '<div style="font-size:12px;color:var(--gold)">' + escHtml(t('rawLockedNotice')) + '</div>') +
+        '<textarea class="textarea-input" id="rawPromptInput">' + escHtml(ch.rawPrompt || '') + '</textarea>' +
+        '<div class="raw-hint-box">' +
+          '<span style="flex:1 1 220px">' + escHtml(t('rawEditHint')) + '</span>' +
+          '<button class="btn sm primary" id="openHubWithRawBtn">' + escHtml(t('openHubWithRaw')) + '</button>' +
+        '</div>';
       container.appendChild(rawBox);
 
-      rawBox.querySelector('#rawOrigOnlyCb').onchange = (e) => {
-        ch.rawOriginalOnly = e.target.checked;
+      rawBox.querySelector('#rawModifyCb').onchange = (e) => {
+        ch.rawAllowModify = e.target.checked;
         saveState();
-        updatePromptOutputOnly();
+        renderWorkspace();
       };
+      rawBox.querySelectorAll('.raw-submod-cb').forEach(cb => {
+        cb.onchange = () => {
+          ch.rawMods[cb.dataset.mod] = cb.checked;
+          saveState();
+          renderWorkspace();
+        };
+      });
       rawBox.querySelector('#rawPromptInput').oninput = (e) => {
         ch.rawPrompt = e.target.value;
         saveState();
         updatePromptOutputOnly();
+      };
+      rawBox.querySelector('#openHubWithRawBtn').onclick = () => {
+        focusCharHubBlock(ch.rawPrompt || '');
       };
       return;
     }
@@ -2057,7 +2268,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     // Segmented editor grid
     const segGrid = document.createElement('div');
     segGrid.className = 'segments-grid';
-    (ch.segments || []).forEach((seg, idx) => {
+    (ch.segments || []).forEach(seg => {
       const card = document.createElement('div');
       card.className = 'seg-card' + (seg.enabled === false ? ' disabled-seg' : '');
       card.innerHTML =
@@ -2082,9 +2293,8 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     container.appendChild(segGrid);
   }
 
-  // Block 2: Final Prompt Output + Pre/Post Wrappers (outside copy box, disabled by default)
+  // Block 2: Final Prompt (Color-Coded Visual View + Clean Plain-Text Copy + Pre/Post Wrappers)
   function renderOutputBlock(container) {
-    // Mode & options row
     const bar = document.createElement('div');
     bar.className = 'row-inline';
     bar.style.justifyContent = 'space-between';
@@ -2108,13 +2318,17 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     bar.querySelector('#skipEmptyCb').onchange = (e) => { ui.skipEmpty = e.target.checked; updatePromptOutputOnly(); };
     bar.querySelector('#neutralFillCb').onchange = (e) => { ui.neutralFill = e.target.checked; updatePromptOutputOnly(); };
 
-    // Copy box
-    const ta = document.createElement('textarea');
-    ta.className = 'prompt-output-box';
-    ta.id = 'finalPromptOutput';
-    ta.readOnly = true;
-    ta.value = buildFinalPrompt();
-    container.appendChild(ta);
+    // Color-coded visual prompt view
+    const coloredDiv = document.createElement('div');
+    coloredDiv.className = 'prompt-colored-view';
+    coloredDiv.id = 'finalPromptColored';
+    container.appendChild(coloredDiv);
+
+    // Compact color legend
+    const legend = document.createElement('div');
+    legend.className = 'prompt-legend';
+    legend.id = 'promptColorLegend';
+    container.appendChild(legend);
 
     // Copy + Undo row
     const actRow = document.createElement('div');
@@ -2125,32 +2339,67 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     container.appendChild(actRow);
 
     actRow.querySelector('#copyPromptBtn').onclick = () => {
-      const txt = ta.value;
+      const plain = buildFinalPrompt(); // ALWAYS clean plain text, zero HTML/color tags!
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast(t('copied'))).catch(() => { ta.select(); document.execCommand('copy'); showToast(t('copied')); });
-      } else {
-        ta.select(); document.execCommand('copy'); showToast(t('copied'));
-      }
+        navigator.clipboard.writeText(plain).then(() => showToast(t('copied'))).catch(() => fallbackCopy(plain));
+      } else fallbackCopy(plain);
     };
     actRow.querySelector('#undoStepBtn').onclick = popUndo;
 
-    // Pre-Prompt & Post-Prompt Wrapper Sub-Blocks (outside copy box, disabled by default)
+    updatePromptOutputOnly();
+
+    // Pre-Prompt & Post-Prompt Wrappers (outside copy box, disabled by default, with color swatch & delete)
     renderWrapperSubBlock(container, 'preWrappers', t('preWrapperTitle'), ui.preEnabled, ui.activePreId, (en) => { ui.preEnabled = en; }, (id) => { ui.activePreId = id; });
     renderWrapperSubBlock(container, 'postWrappers', t('postWrapperTitle'), ui.postEnabled, ui.activePostId, (en) => { ui.postEnabled = en; }, (id) => { ui.activePostId = id; });
   }
 
+  function fallbackCopy(txt) {
+    const tmp = document.createElement('textarea');
+    tmp.value = txt; tmp.style.position = 'fixed'; tmp.style.opacity = '0';
+    document.body.appendChild(tmp); tmp.select();
+    try { document.execCommand('copy'); showToast(t('copied')); } catch (e) {}
+    tmp.remove();
+  }
+
+  function updatePromptOutputOnly() {
+    const div = document.getElementById('finalPromptColored');
+    const leg = document.getElementById('promptColorLegend');
+    if (!div) return;
+    const frags = buildPromptFragments();
+    const sep = ui.promptMode === 'tags' ? ', ' : ' ';
+    div.innerHTML = frags.map((f, idx) =>
+      '<span class="pfrag" data-group="' + escHtml(f.group) + '" style="color:' + escHtml(f.color) + '">' + escHtml(f.text) + '</span>' +
+      (idx < frags.length - 1 ? '<span style="opacity:.45">' + escHtml(sep) + '</span>' : '')
+    ).join('');
+    if (leg) {
+      const lblMap = {
+        character: t('grpChar'), raw: t('grpRaw'), poses: t('grpPoses'),
+        framings: t('grpFramings'), emotions: t('grpEmotions'),
+        preWrappers: t('grpPre'), postWrappers: t('grpPost')
+      };
+      const seen = new Set();
+      leg.innerHTML = frags.filter(f => { if (seen.has(f.group)) return false; seen.add(f.group); return true; }).map(f =>
+        '<span class="prompt-legend-item"><span class="prompt-legend-dot" style="background:' + escHtml(f.color) + '"></span>' + escHtml(lblMap[f.group] || f.group) + '</span>'
+      ).join('');
+    }
+  }
+
   function renderWrapperSubBlock(container, groupKey, heading, enabled, activeId, setEnabled, setActiveId) {
     const items = config.templates[groupKey] || [];
+    const allowed = isGroupActiveForCurrentChar(groupKey);
     const box = document.createElement('div');
-    box.className = 'wrapper-box' + (enabled ? '' : ' inactive');
+    box.className = 'wrapper-box' + (enabled ? '' : ' inactive') + (allowed ? '' : ' scene-subgroup-inactive');
     box.dataset.wrapperGroup = groupKey;
 
     box.innerHTML =
       '<div class="row-inline" style="justify-content:space-between">' +
-        '<label class="row-inline" style="cursor:pointer;color:var(--fg);font-weight:600">' +
-          '<input type="checkbox" class="wrap-en-cb" ' + (enabled ? 'checked' : '') + ' />' +
-          '<span>' + escHtml(heading) + '</span>' +
-        '</label>' +
+        '<div class="row-inline">' +
+          makeColorSwatchHtml(groupKey) +
+          '<label class="row-inline" style="cursor:pointer;color:var(--fg);font-weight:600">' +
+            '<input type="checkbox" class="wrap-en-cb" ' + (enabled ? 'checked' : '') + ' />' +
+            '<span>' + escHtml(heading) + '</span>' +
+          '</label>' +
+        '</div>' +
         '<div class="row-inline">' +
           '<button class="btn xs wrap-add-btn">' + escHtml(t('addTpl')) + '</button>' +
           '<button class="btn xs wrap-save-btn">' + escHtml(t('saveTplJson')) + '</button>' +
@@ -2159,35 +2408,40 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       '</div>' +
       '<div class="wrapper-list">' +
         items.map(w =>
-          '<button class="wrapper-chip ' + (w.id === activeId ? 'active' : '') + '" data-wid="' + escHtml(w.id) + '" title="' + escHtml(w.text) + '">' +
+          '<span class="wrapper-chip ' + (w.id === activeId ? 'active' : '') + '" data-wid="' + escHtml(w.id) + '" title="' + escHtml(w.text) + '">' +
             '<span class="badge code">' + escHtml(w.code) + '</span>' +
             '<span>' + escHtml(w.label) + '</span>' +
-          '</button>'
+            '<button class="item-trash-btn wrap-del-btn" data-del-wid="' + escHtml(w.id) + '" title="' + escHtml(t('del')) + '">🗑</button>' +
+          '</span>'
         ).join('') +
       '</div>';
 
     box.querySelector('.wrap-en-cb').onchange = (e) => {
-      pushUndo();
-      setEnabled(e.target.checked);
+      pushUndo(); setEnabled(e.target.checked);
       box.classList.toggle('inactive', !e.target.checked);
       updatePromptOutputOnly();
     };
-    box.querySelectorAll('.wrapper-chip').forEach(btn => {
-      btn.onclick = () => {
-        pushUndo();
-        setActiveId(btn.dataset.wid);
+    box.querySelectorAll('.wrapper-chip').forEach(chip => {
+      chip.onclick = (e) => {
+        if (e.target.closest('.wrap-del-btn')) return;
+        pushUndo(); setActiveId(chip.dataset.wid);
         if (!enabled) setEnabled(true);
         renderWorkspace();
       };
-      btn.ondblclick = () => {
-        const w = items.find(x => x.id === btn.dataset.wid);
+      chip.ondblclick = () => {
+        const w = items.find(x => x.id === chip.dataset.wid);
         if (!w) return;
         const nextText = prompt(w.label, w.text);
-        if (nextText != null) {
-          w.text = nextText.trim();
-          saveState();
-          renderWorkspace();
-        }
+        if (nextText != null) { w.text = nextText.trim(); saveState(); renderWorkspace(); }
+      };
+    });
+    box.querySelectorAll('.wrap-del-btn').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const w = items.find(x => x.id === btn.dataset.delWid);
+        if (!w || !confirm(t('deleteItemConfirm', { name: w.label }))) return;
+        config.templates[groupKey] = assignSequentialCodes(items.filter(x => x.id !== w.id));
+        saveState(); renderWorkspace();
       };
     });
     box.querySelector('.wrap-add-btn').onclick = () => {
@@ -2197,33 +2451,29 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       if (text == null) return;
       items.push({ id: groupKey + '_' + Date.now(), label: label.trim(), text: text.trim(), preview: '', fit: 'cover' });
       config.templates[groupKey] = assignSequentialCodes(items);
-      saveState();
-      renderWorkspace();
+      saveState(); renderWorkspace();
     };
     box.querySelector('.wrap-save-btn').onclick = () => exportTemplateSubgroup(groupKey);
     box.querySelector('.wrap-load-btn').onclick = () => triggerImportTemplateSubgroup(groupKey);
-
     container.appendChild(box);
   }
 
-  function updatePromptOutputOnly() {
-    const ta = document.getElementById('finalPromptOutput');
-    if (ta) ta.value = buildFinalPrompt();
-  }
-
-  // Block 3: Toggleable Quick Combo Buttons (Press / Unpress)
+  // Block 3: Toggleable Quick Combo Buttons (with trash delete)
   function renderCombosBlock(container) {
+    const ch = getActiveChar();
+    const locked = ch && ch.unsegmented && !ch.rawAllowModify;
     const bar = document.createElement('div');
-    bar.className = 'quick-combos-bar';
+    bar.className = 'quick-combos-bar' + (locked ? ' scene-subgroup-inactive' : '');
     config.combos.forEach(cb => {
       const isAct = ui.activeComboId === cb.id;
+      const wrap = document.createElement('span');
+      wrap.className = 'combo-pill-wrap';
       const btn = document.createElement('button');
       btn.className = 'btn sm' + (isAct ? ' toggled' : '');
       btn.dataset.comboId = cb.id;
       btn.textContent = comboLabel(cb);
       btn.onclick = () => {
         if (ui.activeComboId === cb.id && ui.comboPrevSnapshot) {
-          // Unpress -> restore previous state!
           ui.activePoseId = ui.comboPrevSnapshot.activePoseId;
           ui.activeFramingId = ui.comboPrevSnapshot.activeFramingId;
           ui.activeEmotionId = ui.comboPrevSnapshot.activeEmotionId;
@@ -2231,11 +2481,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           ui.comboPrevSnapshot = null;
         } else {
           pushUndo();
-          ui.comboPrevSnapshot = {
-            activePoseId: ui.activePoseId,
-            activeFramingId: ui.activeFramingId,
-            activeEmotionId: ui.activeEmotionId
-          };
+          ui.comboPrevSnapshot = { activePoseId: ui.activePoseId, activeFramingId: ui.activeFramingId, activeEmotionId: ui.activeEmotionId };
           ui.activeComboId = cb.id;
           if (cb.poseId) ui.activePoseId = cb.poseId;
           if (cb.framingId) ui.activeFramingId = cb.framingId;
@@ -2243,112 +2489,309 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         }
         renderWorkspace();
       };
-      bar.appendChild(btn);
+      const del = document.createElement('button');
+      del.className = 'item-trash-btn';
+      del.title = t('del');
+      del.textContent = '🗑';
+      del.onclick = () => {
+        if (!confirm(t('deleteItemConfirm', { name: comboLabel(cb) }))) return;
+        config.combos = config.combos.filter(x => x.id !== cb.id);
+        saveState(); renderWorkspace();
+      };
+      wrap.appendChild(btn);
+      wrap.appendChild(del);
+      bar.appendChild(wrap);
     });
     container.appendChild(bar);
   }
 
-  // Blocks 4-6: Template Subgroups (Poses, Framings, Emotions) with 0001+ codes, JSON save/load, and Numbered Preview Uploader
-  function renderTemplateBlock(container, groupKey) {
-    const items = config.templates[groupKey] || [];
-    const activeId = groupKey === 'poses' ? ui.activePoseId : (groupKey === 'framings' ? ui.activeFramingId : ui.activeEmotionId);
-    const setActive = (id) => {
-      pushUndo();
-      ui.activeComboId = '';
-      if (groupKey === 'poses') ui.activePoseId = (ui.activePoseId === id ? '' : id);
-      else if (groupKey === 'framings') ui.activeFramingId = (ui.activeFramingId === id ? '' : id);
-      else ui.activeEmotionId = (ui.activeEmotionId === id ? '' : id);
-      renderWorkspace();
-    };
+  // Block 4: Unified "Photo / Scene Settings" Group (Poses + Framings + Emotions as internal subgroups)
+  function renderPhotoSceneBlock(container) {
+    const ch = getActiveChar();
+    const rawLocked = ch && ch.unsegmented && !ch.rawAllowModify;
+    if (rawLocked) {
+      const notice = document.createElement('div');
+      notice.className = 'scene-locked-overlay';
+      notice.textContent = '🔒 ' + t('rawLockedNotice');
+      container.appendChild(notice);
+    }
 
-    // Subgroup Toolbar (bound specifically to this subgroup!)
-    const tb = document.createElement('div');
-    tb.className = 'tpl-toolbar';
-    tb.innerHTML =
-      '<div class="row-inline">' +
-        '<button class="btn xs tpl-add-btn">' + escHtml(t('addTpl')) + '</button>' +
-        '<button class="btn xs tpl-save-btn">' + escHtml(t('saveTplJson')) + '</button>' +
-        '<button class="btn xs tpl-load-btn">' + escHtml(t('loadTplJson')) + '</button>' +
-      '</div>';
-    tb.querySelector('.tpl-add-btn').onclick = () => {
-      const label = prompt('Template label:');
-      if (!label) return;
-      const text = prompt('Prompt text:', label);
-      if (text == null) return;
-      items.push({ id: groupKey + '_' + Date.now(), label: label.trim(), text: text.trim(), short: text.trim(), tags: label.trim(), preview: '', fit: 'cover' });
-      config.templates[groupKey] = assignSequentialCodes(items);
-      saveState();
-      renderWorkspace();
-    };
-    tb.querySelector('.tpl-save-btn').onclick = () => exportTemplateSubgroup(groupKey);
-    tb.querySelector('.tpl-load-btn').onclick = () => triggerImportTemplateSubgroup(groupKey);
-    container.appendChild(tb);
-
-    // Numbered Preview Photo Uploader Strip (with 0001 target input, format hint, cover/contain)
-    const upBar = document.createElement('div');
-    upBar.className = 'preview-upload-bar';
-    upBar.innerHTML =
-      '<label>' + escHtml(t('previewNumberLabel')) + '</label>' +
-      '<input type="text" class="text-input prev-num-input" value="0001" style="width:74px;padding:4px 6px;font-family:var(--font-prompt)" />' +
-      '<select class="select-input prev-fit-select" style="width:auto;padding:4px 6px">' +
-        '<option value="cover">' + escHtml(t('fitCover')) + '</option>' +
-        '<option value="contain">' + escHtml(t('fitContain')) + '</option>' +
-      '</select>' +
-      '<button class="btn xs primary prev-up-btn">' + escHtml(t('uploadPreview')) + '</button>' +
-      '<input type="file" class="prev-file-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden />' +
-      '<span class="hint">' + escHtml(t('previewHint')) + '</span>';
-
-    const numIn = upBar.querySelector('.prev-num-input');
-    const fitSel = upBar.querySelector('.prev-fit-select');
-    const fileIn = upBar.querySelector('.prev-file-input');
-    upBar.querySelector('.prev-up-btn').onclick = () => fileIn.click();
-    fileIn.onchange = () => {
-      const f = fileIn.files && fileIn.files[0];
-      if (!f) return;
-      const targetCode = pad4(parseInt(numIn.value, 10) || 1);
-      const fit = fitSel.value || 'cover';
-      scaleImageTo3x4DataUrl(f, (dataUrl) => {
-        const target = (config.templates[groupKey] || []).find(x => x.code === targetCode);
-        if (!target) {
-          showToast('Template #' + targetCode + ' not found');
-          return;
-        }
-        target.preview = dataUrl;
-        target.fit = fit;
-        saveState();
-        renderWorkspace();
-        showToast('Preview bound to #' + targetCode + ' (' + target.label + ')');
-      });
-      fileIn.value = '';
-    };
-    container.appendChild(upBar);
-
-    // Template Cards Grid
-    const grid = document.createElement('div');
-    grid.className = 'tpl-grid';
-    items.forEach(item => {
-      const card = document.createElement('div');
-      card.className = 'tpl-card' + (item.id === activeId ? ' active' : '');
-      card.dataset.tplCode = item.code;
-      card.dataset.tplId = item.id;
-
-      let thumbHtml = '';
-      if (item.preview) {
-        thumbHtml = '<img src="' + item.preview + '" alt="' + escHtml(item.label) + '" style="object-fit:' + escHtml(item.fit || 'cover') + '" />';
-      } else if (item.stick && typeof window.poseSvg === 'function') {
-        thumbHtml = window.poseSvg(item.stick, 76, 'picon');
-      } else {
-        thumbHtml = '<span style="font-size:20px;opacity:.55">✦</span>';
-      }
-
-      card.innerHTML =
-        '<span class="tpl-code">' + escHtml(item.code) + '</span>' +
-        '<div class="tpl-thumb">' + thumbHtml + '</div>' +
-        '<div class="tpl-label">' + escHtml(item.label) + '</div>';
-      card.onclick = () => setActive(item.id);
-      grid.appendChild(card);
+    // Internal subgroup tabs
+    const tabsBar = document.createElement('div');
+    tabsBar.className = 'scene-tabs';
+    const subDefs = [
+      { id: 'all', label: t('subAllScene') },
+      { id: 'poses', label: t('subPoses') },
+      { id: 'framings', label: t('subFramings') },
+      { id: 'emotions', label: t('subEmotions') }
+    ];
+    tabsBar.innerHTML = subDefs.map(s =>
+      '<button class="btn sm ' + (ui.sceneTab === s.id ? 'active' : '') + '" data-stab="' + s.id + '">' + escHtml(s.label) + '</button>'
+    ).join('');
+    tabsBar.querySelectorAll('button').forEach(b => {
+      b.onclick = () => { ui.sceneTab = b.dataset.stab; renderWorkspace(); };
     });
-    container.appendChild(grid);
+    container.appendChild(tabsBar);
+
+    const groupsToShow = ui.sceneTab === 'all' ? ['poses', 'framings', 'emotions'] : [ui.sceneTab];
+    groupsToShow.forEach(groupKey => {
+      const titleKey = groupKey === 'poses' ? 'subPoses' : (groupKey === 'framings' ? 'subFramings' : 'subEmotions');
+      const allowed = isGroupActiveForCurrentChar(groupKey);
+      const panel = document.createElement('div');
+      panel.className = 'scene-sub-panel' + (allowed ? '' : ' scene-subgroup-inactive');
+      panel.dataset.sceneSubgroup = groupKey;
+
+      const items = config.templates[groupKey] || [];
+      const activeId = groupKey === 'poses' ? ui.activePoseId : (groupKey === 'framings' ? ui.activeFramingId : ui.activeEmotionId);
+      const setActive = (id) => {
+        pushUndo();
+        ui.activeComboId = '';
+        if (groupKey === 'poses') ui.activePoseId = (ui.activePoseId === id ? '' : id);
+        else if (groupKey === 'framings') ui.activeFramingId = (ui.activeFramingId === id ? '' : id);
+        else ui.activeEmotionId = (ui.activeEmotionId === id ? '' : id);
+        renderWorkspace();
+      };
+
+      // Subgroup Header with unique Color Swatch + Add + Save/Load JSON
+      const sHead = document.createElement('div');
+      sHead.className = 'scene-sub-head';
+      sHead.innerHTML =
+        '<div class="row-inline">' +
+          makeColorSwatchHtml(groupKey) +
+          '<strong>' + escHtml(t(titleKey)) + '</strong>' +
+        '</div>' +
+        '<div class="row-inline">' +
+          '<button class="btn xs tpl-add-btn">' + escHtml(t('addTpl')) + '</button>' +
+          '<button class="btn xs tpl-save-btn">' + escHtml(t('saveTplJson')) + '</button>' +
+          '<button class="btn xs tpl-load-btn">' + escHtml(t('loadTplJson')) + '</button>' +
+        '</div>';
+      sHead.querySelector('.tpl-add-btn').onclick = () => {
+        const label = prompt('Template label:');
+        if (!label) return;
+        const text = prompt('Prompt text:', label);
+        if (text == null) return;
+        items.push({ id: groupKey + '_' + Date.now(), label: label.trim(), text: text.trim(), short: text.trim(), tags: label.trim(), preview: '', fit: 'cover' });
+        config.templates[groupKey] = assignSequentialCodes(items);
+        saveState(); renderWorkspace();
+      };
+      sHead.querySelector('.tpl-save-btn').onclick = () => exportTemplateSubgroup(groupKey);
+      sHead.querySelector('.tpl-load-btn').onclick = () => triggerImportTemplateSubgroup(groupKey);
+      panel.appendChild(sHead);
+
+      // Numbered Preview Uploader Strip
+      const upBar = document.createElement('div');
+      upBar.className = 'preview-upload-bar';
+      upBar.innerHTML =
+        '<label>' + escHtml(t('previewNumberLabel')) + '</label>' +
+        '<input type="text" class="text-input prev-num-input" value="0001" style="width:68px;padding:3px 6px;font-family:var(--font-prompt)" />' +
+        '<select class="select-input prev-fit-select" style="width:auto;padding:3px 6px">' +
+          '<option value="cover">' + escHtml(t('fitCover')) + '</option>' +
+          '<option value="contain">' + escHtml(t('fitContain')) + '</option>' +
+        '</select>' +
+        '<button class="btn xs primary prev-up-btn">' + escHtml(t('uploadPreview')) + '</button>' +
+        '<input type="file" class="prev-file-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden />' +
+        '<span class="hint">' + escHtml(t('previewHint')) + '</span>';
+
+      const numIn = upBar.querySelector('.prev-num-input');
+      const fitSel = upBar.querySelector('.prev-fit-select');
+      const fileIn = upBar.querySelector('.prev-file-input');
+      upBar.querySelector('.prev-up-btn').onclick = () => fileIn.click();
+      fileIn.onchange = () => {
+        const f = fileIn.files && fileIn.files[0];
+        if (!f) return;
+        const targetCode = pad4(parseInt(numIn.value, 10) || 1);
+        const fit = fitSel.value || 'cover';
+        scaleImageTo3x4DataUrl(f, (dataUrl) => {
+          const target = (config.templates[groupKey] || []).find(x => x.code === targetCode);
+          if (!target) { showToast('Template #' + targetCode + ' not found'); return; }
+          target.preview = dataUrl;
+          target.fit = fit;
+          saveState(); renderWorkspace();
+          showToast('Preview bound to #' + targetCode + ' (' + target.label + ')');
+        });
+        fileIn.value = '';
+      };
+      panel.appendChild(upBar);
+
+      // Cards grid with Reset Preview (↺) & Delete (🗑) on each card
+      const grid = document.createElement('div');
+      grid.className = 'tpl-grid';
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'tpl-card' + (item.id === activeId ? ' active' : '');
+        card.dataset.tplCode = item.code;
+        card.dataset.tplId = item.id;
+
+        let thumbHtml = '';
+        if (item.preview) {
+          thumbHtml = '<img src="' + item.preview + '" alt="' + escHtml(item.label) + '" style="object-fit:' + escHtml(item.fit || 'cover') + '" />';
+        } else if (item.stick && typeof window.poseSvg === 'function') {
+          thumbHtml = window.poseSvg(item.stick, 72, 'picon');
+        } else {
+          thumbHtml = '<span style="font-size:20px;opacity:.55">✦</span>';
+        }
+
+        card.innerHTML =
+          '<span class="tpl-code">' + escHtml(item.code) + '</span>' +
+          '<div class="tpl-card-corner">' +
+            (item.preview ? '<button class="tpl-reset-preview" title="' + escHtml(t('resetPreviewConfirm')) + '">↺</button>' : '') +
+            '<button class="tpl-del-btn" title="' + escHtml(t('del')) + '">🗑</button>' +
+          '</div>' +
+          '<div class="tpl-thumb">' + thumbHtml + '</div>' +
+          '<div class="tpl-label">' + escHtml(item.label) + '</div>';
+
+        const resetBtn = card.querySelector('.tpl-reset-preview');
+        if (resetBtn) {
+          resetBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (!confirm(t('resetPreviewConfirm'))) return;
+            item.preview = '';
+            saveState(); renderWorkspace();
+          };
+        }
+        card.querySelector('.tpl-del-btn').onclick = (e) => {
+          e.stopPropagation();
+          if (!confirm(t('deleteItemConfirm', { name: item.label }))) return;
+          config.templates[groupKey] = assignSequentialCodes(items.filter(x => x.id !== item.id));
+          if (activeId === item.id) {
+            if (groupKey === 'poses') ui.activePoseId = '';
+            else if (groupKey === 'framings') ui.activeFramingId = '';
+            else ui.activeEmotionId = '';
+          }
+          saveState(); renderWorkspace();
+        };
+        card.onclick = () => setActive(item.id);
+        grid.appendChild(card);
+      });
+      panel.appendChild(grid);
+      container.appendChild(panel);
+    });
+  }
+
+  // Block 5: Standalone "Characters / JSON" Window (4 Workflows directly in workspace!)
+  function renderCharHubBlock(container) {
+    const tabsEl = document.createElement('div');
+    tabsEl.className = 'row-inline';
+    const tabs = [
+      { id: 'lazy', label: t('wfLazy') },
+      { id: 'existing', label: t('wfEditExisting') },
+      { id: 'manual', label: t('wfManual') },
+      { id: 'selective', label: t('wfSelective') }
+    ];
+    tabsEl.innerHTML = tabs.map(tb =>
+      '<button class="btn sm ' + (ui.hubTab === tb.id ? 'active' : '') + '" data-htab="' + tb.id + '">' + escHtml(tb.label) + '</button>'
+    ).join('');
+    tabsEl.querySelectorAll('button').forEach(b => {
+      b.onclick = () => { ui.hubTab = b.dataset.htab; renderWorkspace(); };
+    });
+    container.appendChild(tabsEl);
+
+    const bodyEl = document.createElement('div');
+    bodyEl.style.display = 'flex';
+    bodyEl.style.flexDirection = 'column';
+    bodyEl.style.gap = '9px';
+
+    if (ui.hubTab === 'lazy') {
+      bodyEl.innerHTML =
+        '<p style="margin:0;color:var(--mut);font-size:12.5px">' + escHtml(t('lazyDesc')) + '</p>' +
+        '<textarea class="textarea-input" id="lazyRawInput" rows="5" placeholder="' + escHtml(t('lazyPromptPlaceholder')) + '">' + escHtml(ui.lazyDraftPrompt || '') + '</textarea>' +
+        '<div class="row-inline">' +
+          '<button class="btn primary" id="dlLazyBtn">' + escHtml(t('downloadLazyJson')) + '</button>' +
+          '<button class="btn" id="cpLazyBtn">' + escHtml(t('copyLazyJson')) + '</button>' +
+        '</div>';
+      const ta = bodyEl.querySelector('#lazyRawInput');
+      ta.oninput = () => { ui.lazyDraftPrompt = ta.value; };
+      const buildLazyPayload = () => {
+        const raw = (ta.value || '').trim();
+        const refChar = characters.find(c => !c.unsegmented) || characters[0];
+        const segSchema = (refChar && refChar.segments ? refChar.segments : []).map(s => ({ key: s.key, label: s.label, text: '', short: '', tags: '' }));
+        return {
+          llm_instructions: 'Segment the character prompt in "source_prompt" for Brandon Library v3. Fill matching fields in "character_template" (text = full, short = compact, tags = comma-separated). Keep "spicy" strictly empty "". Available subgroups: ' + config.subgroups.map(s => s.id + ' (' + subgroupName(s) + ')').join(', ') + '. Return ONLY valid JSON of the filled "character_template" object.',
+          source_prompt: raw || '[MANUAL PLACEHOLDER: paste your raw character prompt here before sending to LLM]',
+          available_subgroups: config.subgroups.map(s => ({ id: s.id, name: subgroupName(s) })),
+          character_template: {
+            id: 'new_character_id', name: '', subgroup: config.subgroups[0] ? config.subgroups[0].id : UNGROUPED_ID,
+            world: '', summary: '', background: '', background_short: '', background_tags: '', spicy: '', unsegmented: false, segments: segSchema
+          }
+        };
+      };
+      bodyEl.querySelector('#dlLazyBtn').onclick = () => {
+        downloadFile('brandon-v3-lazy-llm-template.json', JSON.stringify(buildLazyPayload(), null, 2));
+        showToast('LLM JSON template downloaded');
+      };
+      bodyEl.querySelector('#cpLazyBtn').onclick = () => {
+        const str = JSON.stringify(buildLazyPayload(), null, 2);
+        if (navigator.clipboard) navigator.clipboard.writeText(str).then(() => showToast(t('copied')));
+      };
+    } else if (ui.hubTab === 'existing') {
+      const opts = characters.map(c => '<option value="' + escHtml(c.id) + '" ' + (c.id === ui.activeCharId ? 'selected' : '') + '>' + escHtml(c.name) + '</option>').join('');
+      bodyEl.innerHTML =
+        '<label style="font-size:12.5px;color:var(--mut)">' + escHtml(t('pickCharExport')) + '</label>' +
+        '<select class="select-input" id="existCharSel">' + opts + '</select>' +
+        '<div><button class="btn primary" id="dlExistCharBtn">' + escHtml(t('downloadCharJson')) + '</button></div>';
+      bodyEl.querySelector('#dlExistCharBtn').onclick = () => {
+        const ch = characters.find(x => x.id === bodyEl.querySelector('#existCharSel').value);
+        if (!ch) return;
+        downloadFile((ch.id || 'character') + '.json', JSON.stringify(ch, null, 2));
+        showToast('Exported ' + ch.name);
+      };
+    } else if (ui.hubTab === 'manual') {
+      const sgOpts = config.subgroups.map(sg => '<option value="' + escHtml(sg.id) + '">' + escHtml(subgroupName(sg)) + '</option>').join('') +
+        '<option value="' + UNGROUPED_ID + '">' + escHtml(t('ungrouped')) + '</option>';
+      bodyEl.innerHTML =
+        '<div class="row-inline">' +
+          '<input class="text-input" id="manNameIn" style="flex:1 1 200px" placeholder="' + escHtml(t('manualName')) + '" />' +
+          '<select class="select-input" id="manSgSel" style="width:auto;min-width:140px">' + sgOpts + '</select>' +
+        '</div>' +
+        '<input class="text-input" id="manSumIn" placeholder="' + escHtml(t('manualSummary')) + '" />' +
+        '<label class="row-inline" style="cursor:pointer"><input type="checkbox" id="manRawCb" /><span>' + escHtml(t('manualRawFlag')) + '</span></label>' +
+        '<textarea class="textarea-input" id="manRawText" rows="4" placeholder="' + escHtml(t('manualRawText')) + '"></textarea>' +
+        '<div class="row-inline">' +
+          '<button class="btn primary" id="manSaveBtn">' + escHtml(t('createManualSave')) + '</button>' +
+          '<button class="btn" id="manBlankBtn">' + escHtml(t('downloadBlankJson')) + '</button>' +
+        '</div>';
+      bodyEl.querySelector('#manSaveBtn').onclick = () => {
+        const name = (bodyEl.querySelector('#manNameIn').value || '').trim();
+        if (!name) return;
+        const isRaw = bodyEl.querySelector('#manRawCb').checked;
+        const refChar = characters.find(c => !c.unsegmented);
+        const segs = isRaw ? [] : (refChar ? refChar.segments.map(s => ({ key: s.key, label: s.label, text: '', short: '', tags: '', enabled: true })) : []);
+        const newC = normalizeChar({
+          id: 'char_' + Date.now().toString(36),
+          name, subgroup: bodyEl.querySelector('#manSgSel').value,
+          summary: bodyEl.querySelector('#manSumIn').value.trim(),
+          unsegmented: isRaw, rawPrompt: bodyEl.querySelector('#manRawText').value.trim(),
+          rawAllowModify: false, segments: segs
+        });
+        characters.unshift(newC);
+        ui.activeCharId = newC.id;
+        saveState(); renderSidebar(); renderWorkspace();
+        showToast('Created ' + newC.name);
+      };
+      bodyEl.querySelector('#manBlankBtn').onclick = () => {
+        const refChar = characters.find(c => !c.unsegmented);
+        const blank = {
+          id: 'new_char', name: '', subgroup: config.subgroups[0] ? config.subgroups[0].id : UNGROUPED_ID,
+          world: '', summary: '', background: '', spicy: '',
+          segments: (refChar ? refChar.segments : []).map(s => ({ key: s.key, label: s.label, text: '', short: '', tags: '' }))
+        };
+        downloadFile('brandon-v3-blank-character.json', JSON.stringify(blank, null, 2));
+      };
+    } else if (ui.hubTab === 'selective') {
+      bodyEl.innerHTML =
+        '<p style="margin:0;color:var(--mut);font-size:12.5px">' + escHtml(t('selectiveHint')) + '</p>' +
+        '<div class="row-inline">' +
+          '<button class="btn primary" id="hubExportSelBtn">' + escHtml(t('exportSelected')) + ' (' + ui.selectedCharIds.size + ')</button>' +
+          (ui.selectedCharIds.size > 0 ? '<button class="btn danger" id="hubDeleteSelBtn">' + escHtml(t('deleteSelected', { n: ui.selectedCharIds.size })) + '</button>' : '') +
+        '</div>';
+      bodyEl.querySelector('#hubExportSelBtn').onclick = exportSelectedCharacters;
+      const dBtn = bodyEl.querySelector('#hubDeleteSelBtn');
+      if (dBtn) dBtn.onclick = () => {
+        const ids = Array.from(ui.selectedCharIds);
+        deleteCharactersWithUndo(ids, t('deleteCharsConfirm', { n: ids.length }));
+      };
+    }
+    container.appendChild(bodyEl);
   }
 
   function scaleImageTo3x4DataUrl(file, cb) {
@@ -2364,8 +2807,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         const h = Math.max(1, Math.round(img.height * scale));
         const canvas = document.createElement('canvas');
         canvas.width = w; canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
         cb(canvas.toDataURL('image/webp', 0.86));
       };
       img.onerror = () => cb(dataUrl);
@@ -2374,13 +2816,12 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     reader.readAsDataURL(file);
   }
 
-  // Per-Section Template JSON Export / Import (bound to specific subgroup)
   function exportTemplateSubgroup(groupKey) {
     const payload = {
       format: 'brandon-library-v3-template-subgroup',
       subgroup: groupKey,
       exportedAt: new Date().toISOString(),
-      instructions_for_llm: 'Edit or add templates in the "items" array. Keep label and text concise. Sequential 4-digit codes (0001, 0002...) are auto-assigned on import.',
+      instructions_for_llm: 'Edit or add templates in "items". Sequential 4-digit codes (0001, 0002...) are auto-assigned on import.',
       items: (config.templates[groupKey] || []).map(x => ({
         id: x.id, code: x.code, label: x.label, text: x.text, short: x.short || '', tags: x.tags || '', fit: x.fit || 'cover', preview: x.preview || ''
       }))
@@ -2391,8 +2832,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
 
   function triggerImportTemplateSubgroup(groupKey) {
     const inp = document.createElement('input');
-    inp.type = 'file';
-    inp.accept = '.json,application/json';
+    inp.type = 'file'; inp.accept = '.json,application/json';
     inp.onchange = () => {
       const f = inp.files && inp.files[0];
       if (!f) return;
@@ -2406,231 +2846,280 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
             id: x.id || (groupKey + '_' + (i + 1)),
             label: x.label || x.name || ('Item ' + (i + 1)),
             text: x.text || x.prompt || '',
-            short: x.short || '',
-            tags: x.tags || '',
-            stick: x.stick || null,
-            preview: x.preview || '',
-            fit: x.fit || 'cover'
+            short: x.short || '', tags: x.tags || '', stick: x.stick || null, preview: x.preview || '', fit: x.fit || 'cover'
           })));
-          saveState();
-          renderWorkspace();
+          saveState(); renderWorkspace();
           showToast('Loaded ' + config.templates[groupKey].length + ' items into ' + groupKey);
-        } catch (err) {
-          showToast('JSON error: ' + err.message);
-        }
+        } catch (err) { showToast('JSON error: ' + err.message); }
       };
       r.readAsText(f);
     };
     inp.click();
   }
 
-  // Settings Drawer (only accessible in Edit Mode)
+  // Two-Tier Settings Drawer:
+  // - scope === 'global': ALL sections stacked top-to-bottom (scrollable) + top jump bar
+  // - scope === blockId (from window Mini-Gear ⚙): ONLY settings for that specific window!
   function renderSettingsDrawer() {
     const drawer = document.getElementById('settingsDrawer');
     if (!drawer) return;
-    drawer.classList.toggle('open', ui.editMode && ui.drawerOpen);
+    drawer.classList.toggle('open', ui.drawerOpen);
+    if (!ui.drawerOpen) return;
 
-    const tabsEl = document.getElementById('drawerTabs');
+    const titleEl = document.getElementById('drawerTitle');
+    const jumpEl = document.getElementById('drawerJumpBar');
     const bodyEl = document.getElementById('drawerBody');
-    if (!tabsEl || !bodyEl) return;
+    const allFonts = (window.BUILTIN_FONTS || []).concat(config.fonts.customFonts || []);
+    const fontOpts = (sel) => '<option value="">Default</option>' + allFonts.map(f => '<option value="' + escHtml(f.id) + '" ' + (sel === f.id ? 'selected' : '') + '>' + escHtml(f.name) + '</option>').join('');
 
-    const tabs = [
-      { id: 'layout', label: t('tabLayout') },
-      { id: 'theme', label: t('tabTheme') },
-      { id: 'fonts', label: t('tabFonts') },
-      { id: 'subgroups', label: t('tabSubgroups') },
-      { id: 'config', label: t('tabConfig') }
-    ];
-    tabsEl.innerHTML = tabs.map(tb =>
-      '<button class="btn xs ' + (ui.drawerTab === tb.id ? 'active' : '') + '" data-dtab="' + tb.id + '">' + escHtml(tb.label) + '</button>'
-    ).join('');
-    tabsEl.querySelectorAll('button').forEach(b => {
-      b.onclick = () => { ui.drawerTab = b.dataset.dtab; renderSettingsDrawer(); };
-    });
+    if (ui.drawerScope !== 'global') {
+      // FOCUSED MINI-GEAR WINDOW SETTINGS
+      const blk = config.blocks.find(b => b.id === ui.drawerScope);
+      if (!blk) { ui.drawerScope = 'global'; renderSettingsDrawer(); return; }
+      const winTitle = (config.customBlockTitles && config.customBlockTitles[blk.id]) || t(blk.titleKey);
+      titleEl.textContent = t('settingsWindowTitle', { name: winTitle });
+      jumpEl.innerHTML = '<button class="btn xs primary" id="switchGlobalBtn">← ' + escHtml(t('switchToGlobal')) + '</button>';
+      jumpEl.querySelector('#switchGlobalBtn').onclick = () => { ui.drawerScope = 'global'; renderSettingsDrawer(); };
 
-    if (ui.drawerTab === 'layout') {
+      // Group color swatches relevant ONLY to this window
+      let colorHtml = '';
+      if (blk.id === 'character') {
+        colorHtml = '<div class="row-inline"><label>' + escHtml(t('grpChar')) + '</label>' + makeColorSwatchHtml('character') +
+                    '<label>' + escHtml(t('grpRaw')) + '</label>' + makeColorSwatchHtml('raw') + '</div>';
+      } else if (blk.id === 'photoScene') {
+        colorHtml = '<div class="row-inline"><label>' + escHtml(t('grpPoses')) + '</label>' + makeColorSwatchHtml('poses') +
+                    '<label>' + escHtml(t('grpFramings')) + '</label>' + makeColorSwatchHtml('framings') +
+                    '<label>' + escHtml(t('grpEmotions')) + '</label>' + makeColorSwatchHtml('emotions') + '</div>';
+      } else if (blk.id === 'output') {
+        colorHtml = '<div class="row-inline"><label>' + escHtml(t('grpPre')) + '</label>' + makeColorSwatchHtml('preWrappers') +
+                    '<label>' + escHtml(t('grpPost')) + '</label>' + makeColorSwatchHtml('postWrappers') + '</div>';
+      }
+
       bodyEl.innerHTML =
-        '<div class="setting-group">' +
-          '<h4><span>' + escHtml(t('tabLayout')) + '</span><button class="btn xs" id="resetLayoutBtn">' + escHtml(t('resetSection')) + '</button></h4>' +
-          '<div class="row-inline">' +
-            '<label>' + escHtml(t('pcMode')) + ' / ' + escHtml(t('mobileAdapt')) + '</label>' +
-            '<select class="select-input" id="dispModeSel">' +
-              '<option value="pc" ' + (config.displayMode === 'pc' ? 'selected' : '') + '>' + escHtml(t('pcMode')) + '</option>' +
-              '<option value="mobile" ' + (config.displayMode === 'mobile' ? 'selected' : '') + '>' + escHtml(t('mobileAdapt')) + '</option>' +
-            '</select>' +
-          '</div>' +
-          config.blocks.slice().sort((a, b) => a.order - b.order).map(blk =>
-            '<div class="row-inline" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:6px">' +
-              '<label style="color:var(--fg)"><input type="checkbox" class="blk-vis-cb" data-bid="' + blk.id + '" ' + (!blk.hidden ? 'checked' : '') + ' /> ' + escHtml(config.customBlockTitles[blk.id] || t(blk.titleKey)) + '</label>' +
-              '<input type="range" min="2" max="12" value="' + blk.colSpan + '" class="blk-span-rng" data-bid="' + blk.id + '" style="width:90px" />' +
-            '</div>'
-          ).join('') +
+        '<div class="setting-group" data-focused-window="' + escHtml(blk.id) + '">' +
+          '<h4><span>' + escHtml(winTitle) + '</span><button class="btn xs" id="resetWinBtn">' + escHtml(t('resetWindow')) + '</button></h4>' +
+          '<label>' + escHtml(t('rename')) + '</label>' +
+          '<input class="text-input" id="winTitleIn" value="' + escHtml(winTitle) + '" />' +
+          '<label class="row-inline" style="cursor:pointer;color:var(--fg)"><input type="checkbox" id="winVisCb" ' + (!blk.hidden ? 'checked' : '') + ' /> Visible</label>' +
+          '<div class="row-inline"><label>Width (2-12): ' + blk.colSpan + '/12</label><input type="range" min="2" max="12" value="' + blk.colSpan + '" id="winSpanRng" style="flex:1" /></div>' +
+          '<label>' + escHtml(t('tabFonts')) + '</label>' +
+          '<select class="select-input" id="winFontSel">' + fontOpts(config.fonts.blockFonts[blk.id] || '') + '</select>' +
+          colorHtml +
         '</div>';
-      bodyEl.querySelector('#dispModeSel').onchange = (e) => { config.displayMode = e.target.value; saveState(); applyVisualSettings(); renderHeader(); };
-      bodyEl.querySelectorAll('.blk-vis-cb').forEach(cb => {
-        cb.onchange = () => {
-          const b = config.blocks.find(x => x.id === cb.dataset.bid);
-          if (b) { b.hidden = !cb.checked; saveState(); renderWorkspace(); }
-        };
-      });
-      bodyEl.querySelectorAll('.blk-span-rng').forEach(rng => {
-        rng.oninput = () => {
-          const b = config.blocks.find(x => x.id === rng.dataset.bid);
-          if (b) { b.colSpan = Number(rng.value); saveState(); renderWorkspace(); }
-        };
-      });
-      bodyEl.querySelector('#resetLayoutBtn').onclick = () => {
-        config.blocks = deepClone(DEFAULT_BLOCKS);
-        config.customBlockTitles = {};
+
+      bodyEl.querySelector('#winTitleIn').oninput = (e) => { config.customBlockTitles[blk.id] = e.target.value.trim(); saveState(); renderWorkspace(); };
+      bodyEl.querySelector('#winVisCb').onchange = (e) => { blk.hidden = !e.target.checked; saveState(); renderWorkspace(); };
+      bodyEl.querySelector('#winSpanRng').oninput = (e) => { blk.colSpan = Number(e.target.value); saveState(); renderWorkspace(); };
+      bodyEl.querySelector('#winFontSel').onchange = (e) => { config.fonts.blockFonts[blk.id] = e.target.value; saveState(); renderWorkspace(); };
+      bodyEl.querySelector('#resetWinBtn').onclick = () => {
+        const def = DEFAULT_BLOCKS.find(x => x.id === blk.id);
+        if (def) { blk.colSpan = def.colSpan; blk.hidden = false; }
+        delete config.customBlockTitles[blk.id];
+        delete config.fonts.blockFonts[blk.id];
         saveState(); renderWorkspace(); renderSettingsDrawer();
       };
-    } else if (ui.drawerTab === 'theme') {
-      const themeOpts = Object.keys(window.BUILTIN_THEMES || {}).map(k =>
-        '<option value="' + k + '" ' + (config.theme.id === k ? 'selected' : '') + '>' + escHtml(window.BUILTIN_THEMES[k].name) + '</option>'
-      ).join('');
-      bodyEl.innerHTML =
-        '<div class="setting-group">' +
-          '<h4><span>' + escHtml(t('tabTheme')) + '</span><button class="btn xs" id="resetThemeBtn">' + escHtml(t('resetSection')) + '</button></h4>' +
-          '<select class="select-input" id="themePresetSel">' + themeOpts + '</select>' +
-          '<div class="row-inline"><label>Accent</label><input type="color" id="accentClr" value="' + escHtml(config.theme.accent || '#b9a7ff') + '" /><label>BG</label><input type="color" id="bgClr" value="' + escHtml(config.theme.bg || '#0c0d12') + '" /></div>' +
-          '<div class="row-inline"><label>Blur</label><input type="range" id="blurRng" min="0" max="32" value="' + (config.theme.blur != null ? config.theme.blur : 18) + '" /></div>' +
-          '<div class="row-inline"><label>Glow</label><input type="range" id="glowRng" min="0" max="28" value="' + (config.theme.glow || 0) + '" /></div>' +
-          '<div class="row-inline">' +
-            '<button class="btn xs primary" id="upBgBtn">' + escHtml(t('uploadBgPhoto')) + '</button>' +
-            '<button class="btn xs" id="clrBgBtn">' + escHtml(t('clearBgPhoto')) + '</button>' +
-            '<input type="file" id="bgFileIn" accept="image/*" hidden />' +
-          '</div>' +
-          '<div class="row-inline"><label>' + escHtml(t('bgOpacity')) + '</label><input type="range" id="bgOpRng" min="0" max="1" step="0.05" value="' + (config.bgPhoto.opacity != null ? config.bgPhoto.opacity : 0.28) + '" /></div>' +
-        '</div>';
-      bodyEl.querySelector('#themePresetSel').onchange = (e) => {
-        const p = window.BUILTIN_THEMES[e.target.value];
-        config.theme.id = e.target.value;
-        config.theme.accent = p.accent;
-        config.theme.bg = p.bg;
+      bindColorSwatches(bodyEl);
+      return;
+    }
+
+    // GLOBAL SETTINGS: ALL sections stacked top-to-bottom (scrollable) + Jump Bar
+    titleEl.textContent = t('settingsGlobalTitle');
+    const sections = [
+      { id: 'sec-layout', label: t('tabLayout') },
+      { id: 'sec-colors', label: t('tabColors') },
+      { id: 'sec-theme', label: t('tabTheme') },
+      { id: 'sec-fonts', label: t('tabFonts') },
+      { id: 'sec-subgroups', label: t('tabSubgroups') },
+      { id: 'sec-config', label: t('tabConfig') }
+    ];
+    jumpEl.innerHTML = sections.map(s =>
+      '<button class="btn xs" data-jump="' + s.id + '">' + escHtml(s.label) + '</button>'
+    ).join('');
+    jumpEl.querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        const target = document.getElementById(b.dataset.jump);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+    });
+
+    const themeOpts = Object.keys(window.BUILTIN_THEMES || {}).map(k =>
+      '<option value="' + k + '" ' + (config.theme.id === k ? 'selected' : '') + '>' + escHtml(window.BUILTIN_THEMES[k].name) + '</option>'
+    ).join('');
+    const colorKeys = [
+      { k: 'character', lbl: t('grpChar') }, { k: 'raw', lbl: t('grpRaw') },
+      { k: 'poses', lbl: t('grpPoses') }, { k: 'framings', lbl: t('grpFramings') },
+      { k: 'emotions', lbl: t('grpEmotions') }, { k: 'preWrappers', lbl: t('grpPre') },
+      { k: 'postWrappers', lbl: t('grpPost') }
+    ];
+
+    bodyEl.innerHTML =
+      // 1. Grid & Windows
+      '<div class="setting-group" id="sec-layout">' +
+        '<h4><span>' + escHtml(t('tabLayout')) + '</span><button class="btn xs" id="resetLayoutBtn">' + escHtml(t('resetSection')) + '</button></h4>' +
+        '<div class="row-inline">' +
+          '<label>' + escHtml(t('pcMode')) + ' / ' + escHtml(t('mobileAdapt')) + '</label>' +
+          '<select class="select-input" id="dispModeSel">' +
+            '<option value="pc" ' + (config.displayMode === 'pc' ? 'selected' : '') + '>' + escHtml(t('pcMode')) + '</option>' +
+            '<option value="mobile" ' + (config.displayMode === 'mobile' ? 'selected' : '') + '>' + escHtml(t('mobileAdapt')) + '</option>' +
+          '</select>' +
+        '</div>' +
+        config.blocks.slice().sort((a, b) => a.order - b.order).map(blk =>
+          '<div class="row-inline" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:6px">' +
+            '<label style="color:var(--fg)"><input type="checkbox" class="blk-vis-cb" data-bid="' + blk.id + '" ' + (!blk.hidden ? 'checked' : '') + ' /> ' + escHtml(config.customBlockTitles[blk.id] || t(blk.titleKey)) + '</label>' +
+            '<div class="row-inline">' +
+              '<input type="range" min="2" max="12" value="' + blk.colSpan + '" class="blk-span-rng" data-bid="' + blk.id + '" style="width:76px" />' +
+              '<button class="mini-gear-btn jump-win-gear" data-wbid="' + blk.id + '">⚙</button>' +
+            '</div>' +
+          '</div>'
+        ).join('') +
+      '</div>' +
+
+      // 2. Prompt Group Colors
+      '<div class="setting-group" id="sec-colors">' +
+        '<h4><span>' + escHtml(t('tabColors')) + '</span><button class="btn xs" id="resetColorsBtn">' + escHtml(t('resetSection')) + '</button></h4>' +
+        colorKeys.map(ck =>
+          '<div class="row-inline" style="justify-content:space-between">' +
+            '<span style="font-size:12px">' + escHtml(ck.lbl) + '</span>' +
+            makeColorSwatchHtml(ck.k) +
+          '</div>'
+        ).join('') +
+      '</div>' +
+
+      // 3. Themes & Background Photo
+      '<div class="setting-group" id="sec-theme">' +
+        '<h4><span>' + escHtml(t('tabTheme')) + '</span><button class="btn xs" id="resetThemeBtn">' + escHtml(t('resetSection')) + '</button></h4>' +
+        '<select class="select-input" id="themePresetSel">' + themeOpts + '</select>' +
+        '<div class="row-inline"><label>Accent</label><input type="color" id="accentClr" value="' + escHtml(config.theme.accent || '#b9a7ff') + '" /><label>BG</label><input type="color" id="bgClr" value="' + escHtml(config.theme.bg || '#0c0d12') + '" /></div>' +
+        '<div class="row-inline"><label>Blur</label><input type="range" id="blurRng" min="0" max="32" value="' + (config.theme.blur != null ? config.theme.blur : 18) + '" /></div>' +
+        '<div class="row-inline"><label>Glow</label><input type="range" id="glowRng" min="0" max="28" value="' + (config.theme.glow || 0) + '" /></div>' +
+        '<div class="row-inline">' +
+          '<button class="btn xs primary" id="upBgBtn">' + escHtml(t('uploadBgPhoto')) + '</button>' +
+          '<button class="btn xs" id="clrBgBtn">' + escHtml(t('clearBgPhoto')) + '</button>' +
+          '<input type="file" id="bgFileIn" accept="image/*" hidden />' +
+        '</div>' +
+        '<div class="row-inline"><label>' + escHtml(t('bgOpacity')) + '</label><input type="range" id="bgOpRng" min="0" max="1" step="0.05" value="' + (config.bgPhoto.opacity != null ? config.bgPhoto.opacity : 0.28) + '" /></div>' +
+      '</div>' +
+
+      // 4. Fonts
+      '<div class="setting-group" id="sec-fonts">' +
+        '<h4><span>' + escHtml(t('tabFonts')) + '</span><button class="btn xs" id="resetFontsBtn">' + escHtml(t('resetSection')) + '</button></h4>' +
+        '<label>Body</label><select class="select-input" id="fBodySel">' + fontOpts(config.fonts.body) + '</select>' +
+        '<label>Headings</label><select class="select-input" id="fHeadSel">' + fontOpts(config.fonts.heading) + '</select>' +
+        '<label>Prompt</label><select class="select-input" id="fPromptSel">' + fontOpts(config.fonts.prompt) + '</select>' +
+        '<button class="btn xs primary" id="upFontBtn">' + escHtml(t('uploadFont')) + '</button>' +
+        '<input type="file" id="fontFileIn" accept=".woff2,.woff,.ttf,.otf" hidden />' +
+      '</div>' +
+
+      // 5. Character Subgroups
+      '<div class="setting-group" id="sec-subgroups">' +
+        '<h4><span>' + escHtml(t('tabSubgroups')) + '</span><button class="btn xs primary" id="addSgDrawerBtn">' + escHtml(t('newSubgroupBtn')) + '</button></h4>' +
+        config.subgroups.map(sg =>
+          '<div class="row-inline" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:6px">' +
+            '<strong>' + escHtml(subgroupName(sg)) + '</strong>' +
+            '<div class="row-inline">' +
+              '<button class="btn xs sg-ren-btn" data-sgid="' + escHtml(sg.id) + '">' + escHtml(t('rename')) + '</button>' +
+              '<button class="btn xs danger sg-del-btn" data-sgid="' + escHtml(sg.id) + '">' + escHtml(t('del')) + '</button>' +
+            '</div>' +
+          '</div>'
+        ).join('') +
+      '</div>' +
+
+      // 6. Global Config & HTML Export
+      '<div class="setting-group" id="sec-config">' +
+        '<h4><span>' + escHtml(t('tabConfig')) + '</span></h4>' +
+        '<button class="btn sm primary" id="saveGlobCfgBtn">' + escHtml(t('saveGlobalConfig')) + '</button>' +
+        '<button class="btn sm" id="loadGlobCfgBtn">' + escHtml(t('loadGlobalConfig')) + '</button>' +
+        '<button class="btn sm" id="exportHtmlCopyBtn">' + escHtml(t('exportHtmlBtn')) + '</button>' +
+        '<button class="btn sm danger" id="resetEverythingBtn">' + escHtml(t('resetAll')) + '</button>' +
+      '</div>';
+
+    // Bind global settings handlers
+    bindColorSwatches(bodyEl);
+    bodyEl.querySelector('#dispModeSel').onchange = (e) => { config.displayMode = e.target.value; saveState(); applyVisualSettings(); renderHeader(); };
+    bodyEl.querySelectorAll('.blk-vis-cb').forEach(cb => {
+      cb.onchange = () => { const b = config.blocks.find(x => x.id === cb.dataset.bid); if (b) { b.hidden = !cb.checked; saveState(); renderWorkspace(); } };
+    });
+    bodyEl.querySelectorAll('.blk-span-rng').forEach(rng => {
+      rng.oninput = () => { const b = config.blocks.find(x => x.id === rng.dataset.bid); if (b) { b.colSpan = Number(rng.value); saveState(); renderWorkspace(); } };
+    });
+    bodyEl.querySelectorAll('.jump-win-gear').forEach(b => {
+      b.onclick = () => { ui.drawerScope = b.dataset.wbid; renderSettingsDrawer(); };
+    });
+    bodyEl.querySelector('#resetLayoutBtn').onclick = () => { config.blocks = deepClone(DEFAULT_BLOCKS); config.customBlockTitles = {}; saveState(); renderWorkspace(); renderSettingsDrawer(); };
+    bodyEl.querySelector('#resetColorsBtn').onclick = () => { config.groupColors = Object.assign({}, DEFAULT_GROUP_COLORS); saveState(); renderWorkspace(); renderSettingsDrawer(); };
+    bodyEl.querySelector('#themePresetSel').onchange = (e) => {
+      const p = window.BUILTIN_THEMES[e.target.value];
+      config.theme.id = e.target.value; config.theme.accent = p.accent; config.theme.bg = p.bg;
+      saveState(); applyVisualSettings(); renderSettingsDrawer();
+    };
+    bodyEl.querySelector('#accentClr').oninput = (e) => { config.theme.accent = e.target.value; saveState(); applyVisualSettings(); };
+    bodyEl.querySelector('#bgClr').oninput = (e) => { config.theme.bg = e.target.value; saveState(); applyVisualSettings(); };
+    bodyEl.querySelector('#blurRng').oninput = (e) => { config.theme.blur = Number(e.target.value); saveState(); applyVisualSettings(); };
+    bodyEl.querySelector('#glowRng').oninput = (e) => { config.theme.glow = Number(e.target.value); saveState(); applyVisualSettings(); };
+    bodyEl.querySelector('#upBgBtn').onclick = () => bodyEl.querySelector('#bgFileIn').click();
+    bodyEl.querySelector('#bgFileIn').onchange = (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => { config.bgPhoto.dataUrl = r.result; saveState(); applyVisualSettings(); }; r.readAsDataURL(f);
+    };
+    bodyEl.querySelector('#clrBgBtn').onclick = () => { config.bgPhoto.dataUrl = ''; saveState(); applyVisualSettings(); };
+    bodyEl.querySelector('#bgOpRng').oninput = (e) => { config.bgPhoto.opacity = Number(e.target.value); saveState(); applyVisualSettings(); };
+    bodyEl.querySelector('#resetThemeBtn').onclick = () => { config.theme = makeDefaultConfig().theme; config.bgPhoto = makeDefaultConfig().bgPhoto; saveState(); applyVisualSettings(); renderSettingsDrawer(); };
+    bodyEl.querySelector('#fBodySel').onchange = (e) => { config.fonts.body = e.target.value || 'modern-sans'; saveState(); applyVisualSettings(); };
+    bodyEl.querySelector('#fHeadSel').onchange = (e) => { config.fonts.heading = e.target.value || 'modern-sans'; saveState(); applyVisualSettings(); };
+    bodyEl.querySelector('#fPromptSel').onchange = (e) => { config.fonts.prompt = e.target.value || 'mono-code'; saveState(); applyVisualSettings(); };
+    bodyEl.querySelector('#upFontBtn').onclick = () => bodyEl.querySelector('#fontFileIn').click();
+    bodyEl.querySelector('#fontFileIn').onchange = (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const id = 'custom_' + Date.now();
+        config.fonts.customFonts.push({ id, name: f.name, dataUrl: r.result });
+        config.fonts.body = id;
         saveState(); applyVisualSettings(); renderSettingsDrawer();
+        showToast('Font loaded: ' + f.name);
       };
-      bodyEl.querySelector('#accentClr').oninput = (e) => { config.theme.accent = e.target.value; saveState(); applyVisualSettings(); };
-      bodyEl.querySelector('#bgClr').oninput = (e) => { config.theme.bg = e.target.value; saveState(); applyVisualSettings(); };
-      bodyEl.querySelector('#blurRng').oninput = (e) => { config.theme.blur = Number(e.target.value); saveState(); applyVisualSettings(); };
-      bodyEl.querySelector('#glowRng').oninput = (e) => { config.theme.glow = Number(e.target.value); saveState(); applyVisualSettings(); };
-      bodyEl.querySelector('#upBgBtn').onclick = () => bodyEl.querySelector('#bgFileIn').click();
-      bodyEl.querySelector('#bgFileIn').onchange = (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => { config.bgPhoto.dataUrl = r.result; saveState(); applyVisualSettings(); };
-        r.readAsDataURL(f);
+      r.readAsDataURL(f);
+    };
+    bodyEl.querySelector('#resetFontsBtn').onclick = () => { config.fonts = makeDefaultConfig().fonts; saveState(); applyVisualSettings(); renderSettingsDrawer(); };
+    bodyEl.querySelector('#addSgDrawerBtn').onclick = () => {
+      const name = prompt(t('newSubgroupPrompt'));
+      if (!name || !name.trim()) return;
+      config.subgroups.push({ id: 'sg_' + Date.now().toString(36), name: { ru: name.trim(), en: name.trim(), zh: name.trim() }, promptText: name.trim() });
+      saveState(); renderSidebar(); renderWorkspace(); renderSettingsDrawer();
+    };
+    bodyEl.querySelectorAll('.sg-ren-btn').forEach(btn => {
+      btn.onclick = () => {
+        const sg = config.subgroups.find(x => x.id === btn.dataset.sgid); if (!sg) return;
+        const next = prompt(t('rename'), subgroupName(sg));
+        if (next && next.trim()) { sg.name = { ru: next.trim(), en: next.trim(), zh: next.trim() }; saveState(); renderSidebar(); renderWorkspace(); renderSettingsDrawer(); }
       };
-      bodyEl.querySelector('#clrBgBtn').onclick = () => { config.bgPhoto.dataUrl = ''; saveState(); applyVisualSettings(); };
-      bodyEl.querySelector('#bgOpRng').oninput = (e) => { config.bgPhoto.opacity = Number(e.target.value); saveState(); applyVisualSettings(); };
-      bodyEl.querySelector('#resetThemeBtn').onclick = () => {
-        config.theme = makeDefaultConfig().theme;
-        config.bgPhoto = makeDefaultConfig().bgPhoto;
-        saveState(); applyVisualSettings(); renderSettingsDrawer();
-      };
-    } else if (ui.drawerTab === 'fonts') {
-      const allFonts = (window.BUILTIN_FONTS || []).concat(config.fonts.customFonts || []);
-      const opts = (sel) => allFonts.map(f => '<option value="' + escHtml(f.id) + '" ' + (sel === f.id ? 'selected' : '') + '>' + escHtml(f.name) + '</option>').join('');
-      bodyEl.innerHTML =
-        '<div class="setting-group">' +
-          '<h4><span>' + escHtml(t('tabFonts')) + '</span><button class="btn xs" id="resetFontsBtn">' + escHtml(t('resetSection')) + '</button></h4>' +
-          '<label>Body</label><select class="select-input" id="fBodySel">' + opts(config.fonts.body) + '</select>' +
-          '<label>Headings</label><select class="select-input" id="fHeadSel">' + opts(config.fonts.heading) + '</select>' +
-          '<label>Prompt</label><select class="select-input" id="fPromptSel">' + opts(config.fonts.prompt) + '</select>' +
-          '<button class="btn xs primary" id="upFontBtn">' + escHtml(t('uploadFont')) + '</button>' +
-          '<input type="file" id="fontFileIn" accept=".woff2,.woff,.ttf,.otf" hidden />' +
-        '</div>';
-      bodyEl.querySelector('#fBodySel').onchange = (e) => { config.fonts.body = e.target.value; saveState(); applyVisualSettings(); };
-      bodyEl.querySelector('#fHeadSel').onchange = (e) => { config.fonts.heading = e.target.value; saveState(); applyVisualSettings(); };
-      bodyEl.querySelector('#fPromptSel').onchange = (e) => { config.fonts.prompt = e.target.value; saveState(); applyVisualSettings(); };
-      bodyEl.querySelector('#upFontBtn').onclick = () => bodyEl.querySelector('#fontFileIn').click();
-      bodyEl.querySelector('#fontFileIn').onchange = (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
+    });
+    bodyEl.querySelectorAll('.sg-del-btn').forEach(btn => {
+      btn.onclick = () => deleteSubgroupWithUndo(btn.dataset.sgid);
+    });
+    bodyEl.querySelector('#saveGlobCfgBtn').onclick = () => { downloadFile('brandon-library-v3-config.json', JSON.stringify(config, null, 2)); showToast('Global config saved'); };
+    bodyEl.querySelector('#loadGlobCfgBtn').onclick = () => {
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+      inp.onchange = () => {
+        const f = inp.files && inp.files[0]; if (!f) return;
         const r = new FileReader();
         r.onload = () => {
-          const id = 'custom_' + Date.now();
-          config.fonts.customFonts.push({ id, name: f.name, dataUrl: r.result });
-          config.fonts.body = id;
-          saveState(); applyVisualSettings(); renderSettingsDrawer();
-          showToast('Font loaded: ' + f.name);
+          try {
+            config = Object.assign(makeDefaultConfig(), JSON.parse(r.result));
+            saveState(); applyVisualSettings(); renderHeader(); renderSidebar(); renderWorkspace(); renderSettingsDrawer();
+            showToast('Global config applied');
+          } catch (err) { showToast('JSON error: ' + err.message); }
         };
-        r.readAsDataURL(f);
+        r.readAsText(f);
       };
-      bodyEl.querySelector('#resetFontsBtn').onclick = () => { config.fonts = makeDefaultConfig().fonts; saveState(); applyVisualSettings(); renderSettingsDrawer(); };
-    } else if (ui.drawerTab === 'subgroups') {
-      bodyEl.innerHTML =
-        '<div class="setting-group">' +
-          '<h4><span>' + escHtml(t('tabSubgroups')) + '</span><button class="btn xs primary" id="addSgDrawerBtn">' + escHtml(t('newSubgroupBtn')) + '</button></h4>' +
-          config.subgroups.map(sg =>
-            '<div class="row-inline" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:6px">' +
-              '<strong>' + escHtml(subgroupName(sg)) + '</strong>' +
-              '<div class="row-inline">' +
-                '<button class="btn xs sg-ren-btn" data-sgid="' + escHtml(sg.id) + '">' + escHtml(t('rename')) + '</button>' +
-                '<button class="btn xs danger sg-del-btn" data-sgid="' + escHtml(sg.id) + '">' + escHtml(t('del')) + '</button>' +
-              '</div>' +
-            '</div>'
-          ).join('') +
-        '</div>';
-      bodyEl.querySelector('#addSgDrawerBtn').onclick = () => {
-        const name = prompt(t('newSubgroupPrompt'));
-        if (!name || !name.trim()) return;
-        config.subgroups.push({ id: 'sg_' + Date.now().toString(36), name: { ru: name.trim(), en: name.trim(), zh: name.trim() }, promptText: name.trim(), system: false });
-        saveState(); renderSidebar(); renderWorkspace(); renderSettingsDrawer();
-      };
-      bodyEl.querySelectorAll('.sg-ren-btn').forEach(btn => {
-        btn.onclick = () => {
-          const sg = config.subgroups.find(x => x.id === btn.dataset.sgid);
-          if (!sg) return;
-          const next = prompt(t('rename'), subgroupName(sg));
-          if (next && next.trim()) {
-            sg.name = { ru: next.trim(), en: next.trim(), zh: next.trim() };
-            saveState(); renderSidebar(); renderWorkspace(); renderSettingsDrawer();
-          }
-        };
-      });
-      bodyEl.querySelectorAll('.sg-del-btn').forEach(btn => {
-        btn.onclick = () => deleteSubgroupWithUndo(btn.dataset.sgid);
-      });
-    } else if (ui.drawerTab === 'config') {
-      bodyEl.innerHTML =
-        '<div class="setting-group">' +
-          '<h4><span>' + escHtml(t('tabConfig')) + '</span></h4>' +
-          '<button class="btn sm primary" id="saveGlobCfgBtn">' + escHtml(t('saveGlobalConfig')) + '</button>' +
-          '<button class="btn sm" id="loadGlobCfgBtn">' + escHtml(t('loadGlobalConfig')) + '</button>' +
-          '<button class="btn sm" id="exportHtmlCopyBtn">' + escHtml(t('exportHtmlBtn')) + '</button>' +
-          '<button class="btn sm danger" id="resetEverythingBtn">' + escHtml(t('resetAll')) + '</button>' +
-        '</div>';
-      bodyEl.querySelector('#saveGlobCfgBtn').onclick = () => {
-        downloadFile('brandon-library-v3-config.json', JSON.stringify(config, null, 2));
-        showToast('Global config saved');
-      };
-      bodyEl.querySelector('#loadGlobCfgBtn').onclick = () => {
-        const inp = document.createElement('input');
-        inp.type = 'file'; inp.accept = '.json,application/json';
-        inp.onchange = () => {
-          const f = inp.files && inp.files[0];
-          if (!f) return;
-          const r = new FileReader();
-          r.onload = () => {
-            try {
-              const parsed = JSON.parse(r.result);
-              config = Object.assign(makeDefaultConfig(), parsed);
-              saveState(); applyVisualSettings(); renderHeader(); renderSidebar(); renderWorkspace(); renderSettingsDrawer();
-              showToast('Global config applied');
-            } catch (err) { showToast('JSON error: ' + err.message); }
-          };
-          r.readAsText(f);
-        };
-        inp.click();
-      };
-      bodyEl.querySelector('#exportHtmlCopyBtn').onclick = exportBakedHtml;
-      bodyEl.querySelector('#resetEverythingBtn').onclick = () => {
-        if (!confirm(t('resetAll') + '?')) return;
-        config = makeDefaultConfig();
-        saveState(); applyVisualSettings(); renderHeader(); renderSidebar(); renderWorkspace(); renderSettingsDrawer();
-      };
-    }
+      inp.click();
+    };
+    bodyEl.querySelector('#exportHtmlCopyBtn').onclick = exportBakedHtml;
+    bodyEl.querySelector('#resetEverythingBtn').onclick = () => {
+      if (!confirm(t('resetAll') + '?')) return;
+      config = makeDefaultConfig();
+      saveState(); applyVisualSettings(); renderHeader(); renderSidebar(); renderWorkspace(); renderSettingsDrawer();
+    };
   }
 
   function deleteSubgroupWithUndo(sgId) {
@@ -2639,35 +3128,19 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     const sg = config.subgroups[idx];
     const sgTitle = subgroupName(sg);
     if (!confirm(t('deleteSubgroupConfirm', { name: sgTitle }))) return;
-
     const affectedIds = [];
-    characters.forEach(c => {
-      if (c.subgroup === sgId) {
-        affectedIds.push(c.id);
-        c.subgroup = UNGROUPED_ID;
-      }
-    });
+    characters.forEach(c => { if (c.subgroup === sgId) { affectedIds.push(c.id); c.subgroup = UNGROUPED_ID; } });
     config.subgroups.splice(idx, 1);
     if (ui.filterSubgroup === sgId) ui.filterSubgroup = 'all';
-
     ui.deletedSubgroupUndo = { sg, idx, affectedIds };
-    saveState();
-    renderSidebar();
-    renderWorkspace();
-    renderSettingsDrawer();
-
+    saveState(); renderSidebar(); renderWorkspace(); renderSettingsDrawer();
     showToast(t('subgroupDeletedUndo', { name: sgTitle }), t('undoDeleteSubgroup'), () => {
       if (!ui.deletedSubgroupUndo) return;
       const u = ui.deletedSubgroupUndo;
       config.subgroups.splice(u.idx, 0, u.sg);
-      characters.forEach(c => {
-        if (u.affectedIds.includes(c.id)) c.subgroup = u.sg.id;
-      });
+      characters.forEach(c => { if (u.affectedIds.includes(c.id)) c.subgroup = u.sg.id; });
       ui.deletedSubgroupUndo = null;
-      saveState();
-      renderSidebar();
-      renderWorkspace();
-      renderSettingsDrawer();
+      saveState(); renderSidebar(); renderWorkspace(); renderSettingsDrawer();
     });
   }
 
@@ -2681,157 +3154,6 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     showToast('Standalone HTML exported!');
   }
 
-  // Character Hub Modal (4 Export / Import / Add Workflows)
-  function renderHubModal() {
-    const modal = document.getElementById('hubModal');
-    if (!modal) return;
-    modal.classList.toggle('open', ui.hubOpen);
-    if (!ui.hubOpen) return;
-
-    document.getElementById('hubTitle').textContent = t('hubTitle');
-    document.getElementById('hubCloseBtn').textContent = t('close');
-
-    const tabsEl = document.getElementById('hubTabs');
-    const bodyEl = document.getElementById('hubBody');
-    const tabs = [
-      { id: 'lazy', label: t('wfLazy') },
-      { id: 'existing', label: t('wfEditExisting') },
-      { id: 'manual', label: t('wfManual') },
-      { id: 'selective', label: t('wfSelective') }
-    ];
-    tabsEl.innerHTML = tabs.map(tb =>
-      '<button class="btn sm ' + (ui.hubTab === tb.id ? 'active' : '') + '" data-htab="' + tb.id + '">' + escHtml(tb.label) + '</button>'
-    ).join('');
-    tabsEl.querySelectorAll('button').forEach(b => {
-      b.onclick = () => { ui.hubTab = b.dataset.htab; renderHubModal(); };
-    });
-
-    if (ui.hubTab === 'lazy') {
-      bodyEl.innerHTML =
-        '<p style="margin:0;color:var(--mut);font-size:13px">' + escHtml(t('lazyDesc')) + '</p>' +
-        '<textarea class="textarea-input" id="lazyRawInput" rows="6" placeholder="' + escHtml(t('lazyPromptPlaceholder')) + '"></textarea>' +
-        '<div class="row-inline">' +
-          '<button class="btn primary" id="dlLazyBtn">' + escHtml(t('downloadLazyJson')) + '</button>' +
-          '<button class="btn" id="cpLazyBtn">' + escHtml(t('copyLazyJson')) + '</button>' +
-        '</div>';
-      const buildLazyPayload = () => {
-        const raw = (bodyEl.querySelector('#lazyRawInput').value || '').trim();
-        const refChar = characters.find(c => !c.unsegmented) || characters[0];
-        const segSchema = (refChar && refChar.segments ? refChar.segments : []).map(s => ({ key: s.key, label: s.label, text: '', short: '', tags: '' }));
-        return {
-          llm_instructions: 'You are segmenting a character prompt for Brandon Library v3. Read "source_prompt" below and fill every matching field in "character_template" (text = full description, short = compact, tags = comma-separated tags). Keep "spicy" strictly empty "". Available subgroups: ' + config.subgroups.map(s => s.id + ' (' + subgroupName(s) + ')').join(', ') + '. Return ONLY valid JSON of the filled "character_template" object so the user can import it directly into Brandon Library v3.',
-          source_prompt: raw || '[MANUAL PLACEHOLDER: paste your raw character prompt here before sending to LLM]',
-          available_subgroups: config.subgroups.map(s => ({ id: s.id, name: subgroupName(s) })),
-          character_template: {
-            id: 'new_character_id',
-            name: '',
-            subgroup: config.subgroups[0] ? config.subgroups[0].id : UNGROUPED_ID,
-            world: '',
-            summary: '',
-            background: '',
-            background_short: '',
-            background_tags: '',
-            spicy: '',
-            unsegmented: false,
-            segments: segSchema
-          }
-        };
-      };
-      bodyEl.querySelector('#dlLazyBtn').onclick = () => {
-        downloadFile('brandon-v3-lazy-llm-template.json', JSON.stringify(buildLazyPayload(), null, 2));
-        showToast('LLM JSON template downloaded');
-      };
-      bodyEl.querySelector('#cpLazyBtn').onclick = () => {
-        const str = JSON.stringify(buildLazyPayload(), null, 2);
-        if (navigator.clipboard) navigator.clipboard.writeText(str).then(() => showToast(t('copied')));
-      };
-    } else if (ui.hubTab === 'existing') {
-      const opts = characters.map(c => '<option value="' + escHtml(c.id) + '" ' + (c.id === ui.activeCharId ? 'selected' : '') + '>' + escHtml(c.name) + '</option>').join('');
-      bodyEl.innerHTML =
-        '<label>' + escHtml(t('pickCharExport')) + '</label>' +
-        '<select class="select-input" id="existCharSel">' + opts + '</select>' +
-        '<button class="btn primary" id="dlExistCharBtn">' + escHtml(t('downloadCharJson')) + '</button>';
-      bodyEl.querySelector('#dlExistCharBtn').onclick = () => {
-        const cid = bodyEl.querySelector('#existCharSel').value;
-        const ch = characters.find(x => x.id === cid);
-        if (!ch) return;
-        downloadFile((ch.id || 'character') + '.json', JSON.stringify(ch, null, 2));
-        showToast('Exported ' + ch.name);
-      };
-    } else if (ui.hubTab === 'manual') {
-      const sgOpts = config.subgroups.map(sg => '<option value="' + escHtml(sg.id) + '">' + escHtml(subgroupName(sg)) + '</option>').join('') +
-        '<option value="' + UNGROUPED_ID + '">' + escHtml(t('ungrouped')) + '</option>';
-      bodyEl.innerHTML =
-        '<input class="text-input" id="manNameIn" placeholder="' + escHtml(t('manualName')) + '" />' +
-        '<select class="select-input" id="manSgSel">' + sgOpts + '</select>' +
-        '<input class="text-input" id="manSumIn" placeholder="' + escHtml(t('manualSummary')) + '" />' +
-        '<label class="row-inline" style="cursor:pointer"><input type="checkbox" id="manRawCb" /><span>' + escHtml(t('manualRawFlag')) + '</span></label>' +
-        '<textarea class="textarea-input" id="manRawText" rows="5" placeholder="' + escHtml(t('manualRawText')) + '"></textarea>' +
-        '<div class="row-inline">' +
-          '<button class="btn primary" id="manSaveBtn">' + escHtml(t('createManualSave')) + '</button>' +
-          '<button class="btn" id="manBlankBtn">' + escHtml(t('downloadBlankJson')) + '</button>' +
-        '</div>';
-      bodyEl.querySelector('#manSaveBtn').onclick = () => {
-        const name = (bodyEl.querySelector('#manNameIn').value || '').trim();
-        if (!name) return;
-        const isRaw = bodyEl.querySelector('#manRawCb').checked;
-        const refChar = characters.find(c => !c.unsegmented);
-        const segs = isRaw ? [] : (refChar ? refChar.segments.map(s => ({ key: s.key, label: s.label, text: '', short: '', tags: '', enabled: true })) : []);
-        const newC = normalizeChar({
-          id: 'char_' + Date.now().toString(36),
-          name,
-          subgroup: bodyEl.querySelector('#manSgSel').value,
-          summary: bodyEl.querySelector('#manSumIn').value.trim(),
-          unsegmented: isRaw,
-          rawPrompt: bodyEl.querySelector('#manRawText').value.trim(),
-          rawOriginalOnly: true,
-          segments: segs
-        });
-        characters.unshift(newC);
-        ui.activeCharId = newC.id;
-        ui.hubOpen = false;
-        saveState();
-        renderSidebar(); renderWorkspace(); renderHubModal();
-        showToast('Created ' + newC.name);
-      };
-      bodyEl.querySelector('#manBlankBtn').onclick = () => {
-        const refChar = characters.find(c => !c.unsegmented);
-        const blank = {
-          id: 'new_char',
-          name: '',
-          subgroup: config.subgroups[0] ? config.subgroups[0].id : UNGROUPED_ID,
-          world: '',
-          summary: '',
-          background: '',
-          spicy: '',
-          segments: (refChar ? refChar.segments : []).map(s => ({ key: s.key, label: s.label, text: '', short: '', tags: '' }))
-        };
-        downloadFile('brandon-v3-blank-character.json', JSON.stringify(blank, null, 2));
-      };
-    } else if (ui.hubTab === 'selective') {
-      bodyEl.innerHTML =
-        '<p style="margin:0;color:var(--mut);font-size:13px">' + escHtml(t('selectiveHint')) + '</p>' +
-        '<div style="max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:4px">' +
-          characters.map(c =>
-            '<label class="row-inline" style="cursor:pointer">' +
-              '<input type="checkbox" class="hub-sel-cb" data-cid="' + escHtml(c.id) + '" ' + (ui.selectedCharIds.has(c.id) ? 'checked' : '') + ' />' +
-              '<span>' + escHtml(c.name) + '</span>' +
-            '</label>'
-          ).join('') +
-        '</div>' +
-        '<button class="btn primary" id="hubExportSelBtn">' + escHtml(t('exportSelected')) + ' (' + ui.selectedCharIds.size + ')</button>';
-      bodyEl.querySelectorAll('.hub-sel-cb').forEach(cb => {
-        cb.onchange = () => {
-          if (cb.checked) ui.selectedCharIds.add(cb.dataset.cid);
-          else ui.selectedCharIds.delete(cb.dataset.cid);
-          bodyEl.querySelector('#hubExportSelBtn').textContent = t('exportSelected') + ' (' + ui.selectedCharIds.size + ')';
-          renderSidebar();
-        };
-      });
-      bodyEl.querySelector('#hubExportSelBtn').onclick = exportSelectedCharacters;
-    }
-  }
-
   function exportSelectedCharacters() {
     const picked = characters.filter(c => ui.selectedCharIds.has(c.id));
     if (!picked.length) { showToast(t('noSelection')); return; }
@@ -2839,13 +3161,11 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     showToast('Exported ' + picked.length + ' characters');
   }
 
-  // Import Characters JSON (replace or add)
   function importCharactersJson(mode) {
     const inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json';
     inp.onchange = () => {
-      const f = inp.files && inp.files[0];
-      if (!f) return;
+      const f = inp.files && inp.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = () => {
         try {
@@ -2855,16 +3175,13 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           else if (Array.isArray(parsed.characters)) arr = parsed.characters;
           else if (parsed.character_template && parsed.character_template.name) arr = [parsed.character_template];
           else if (parsed.name) arr = [parsed];
-          if (!arr.length) throw new Error('No characters found in JSON');
+          if (!arr.length) throw new Error('No characters found');
           const normed = arr.map(normalizeChar);
           if (mode === 'replace') characters = normed;
-          else {
-            normed.forEach(nc => {
-              const idx = characters.findIndex(x => x.id === nc.id);
-              if (idx >= 0) characters[idx] = nc;
-              else characters.unshift(nc);
-            });
-          }
+          else normed.forEach(nc => {
+            const idx = characters.findIndex(x => x.id === nc.id);
+            if (idx >= 0) characters[idx] = nc; else characters.unshift(nc);
+          });
           ui.activeCharId = characters[0] ? characters[0].id : null;
           saveState(); renderSidebar(); renderWorkspace();
           showToast('Imported ' + normed.length + ' character(s)');
@@ -2875,126 +3192,60 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     inp.click();
   }
 
-  // Draggable Master FAB (mouse & touch, remembers position)
-  function initDraggableFab() {
-    const fab = document.getElementById('fabEdit');
-    if (!fab) return;
-    if (config.fabPos && typeof config.fabPos.left === 'number') {
-      fab.style.left = config.fabPos.left + 'px';
-      fab.style.top = config.fabPos.top + 'px';
-      fab.style.right = 'auto';
-      fab.style.bottom = 'auto';
-    }
-    let dragging = false, moved = false, startX = 0, startY = 0, origL = 0, origT = 0;
-    fab.addEventListener('pointerdown', (e) => {
-      dragging = true; moved = false;
-      const rect = fab.getBoundingClientRect();
-      startX = e.clientX; startY = e.clientY;
-      origL = rect.left; origT = rect.top;
-      fab.setPointerCapture(e.pointerId);
-    });
-    fab.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - startX, dy = e.clientY - startY;
-      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
-      if (!moved) return;
-      const l = Math.max(8, Math.min(window.innerWidth - fab.offsetWidth - 8, origL + dx));
-      const tPos = Math.max(8, Math.min(window.innerHeight - fab.offsetHeight - 8, origT + dy));
-      fab.style.left = l + 'px'; fab.style.top = tPos + 'px';
-      fab.style.right = 'auto'; fab.style.bottom = 'auto';
-    });
-    fab.addEventListener('pointerup', (e) => {
-      if (!dragging) return;
-      dragging = false;
-      if (moved) {
-        const rect = fab.getBoundingClientRect();
-        config.fabPos = { left: Math.round(rect.left), top: Math.round(rect.top) };
-        saveState();
-      } else {
-        ui.editMode = !ui.editMode;
-        ui.drawerOpen = ui.editMode;
-        applyVisualSettings();
-        renderHeader();
-        renderWorkspace();
-        renderSettingsDrawer();
-      }
-    });
-  }
-
-  // Wire Global UI Events
   function initEvents() {
     document.querySelectorAll('.lang-switch button').forEach(btn => {
       btn.onclick = () => {
         config.lang = btn.dataset.lang;
         saveState();
-        renderHeader();
-        renderSidebar();
-        renderWorkspace();
-        renderSettingsDrawer();
-        renderHubModal();
+        renderHeader(); renderSidebar(); renderWorkspace(); renderSettingsDrawer();
       };
     });
-
-    const mobCb = document.getElementById('mobileAdaptCb');
-    if (mobCb) {
-      mobCb.onchange = () => {
-        config.displayMode = mobCb.checked ? 'mobile' : 'pc';
-        saveState();
-        applyVisualSettings();
-        renderSettingsDrawer();
-      };
-    }
-
-    const searchIn = document.getElementById('charSearch');
-    if (searchIn) {
-      searchIn.oninput = () => { ui.search = searchIn.value; renderSidebar(); };
-    }
-
+    document.getElementById('mobileAdaptCb').onchange = (e) => {
+      config.displayMode = e.target.checked ? 'mobile' : 'pc';
+      saveState(); applyVisualSettings(); renderSettingsDrawer();
+    };
+    document.getElementById('charSearch').oninput = (e) => { ui.search = e.target.value; renderSidebar(); };
     const menuBtn = document.getElementById('menuBtn');
     const scrim = document.getElementById('scrim');
     if (menuBtn && scrim) {
       menuBtn.onclick = () => { document.getElementById('sidebar').classList.toggle('open'); scrim.classList.toggle('open'); };
       scrim.onclick = () => { document.getElementById('sidebar').classList.remove('open'); scrim.classList.remove('open'); };
     }
-
-    document.getElementById('charHubBtn').onclick = () => { ui.hubOpen = true; renderHubModal(); };
-    document.getElementById('hubCloseBtn').onclick = () => { ui.hubOpen = false; renderHubModal(); };
+    document.getElementById('charHubBtn').onclick = () => focusCharHubBlock();
     document.getElementById('loadBtn').onclick = () => importCharactersJson('replace');
     document.getElementById('addBtn').onclick = () => importCharactersJson('add');
     document.getElementById('saveAllBtn').onclick = () => {
       downloadFile('brandon-library-v3.json', JSON.stringify({ meta: { version: 3, count: characters.length }, characters }, null, 2));
       showToast('Saved all ' + characters.length + ' characters');
     };
-    document.getElementById('openSettingsBtn').onclick = () => {
-      ui.drawerOpen = !ui.drawerOpen;
+    document.getElementById('editGridBtn').onclick = () => {
+      ui.editMode = !ui.editMode;
+      applyVisualSettings(); renderHeader(); renderWorkspace();
+    };
+    document.getElementById('globalGearBtn').onclick = () => {
+      if (ui.drawerOpen && ui.drawerScope === 'global') ui.drawerOpen = false;
+      else { ui.drawerScope = 'global'; ui.drawerOpen = true; }
       renderSettingsDrawer();
     };
-    document.getElementById('closeDrawerBtn').onclick = () => {
-      ui.drawerOpen = false;
-      renderSettingsDrawer();
-    };
-
-    // Rename app title in Edit Mode
+    document.getElementById('closeDrawerBtn').onclick = () => { ui.drawerOpen = false; renderSettingsDrawer(); };
     document.getElementById('editTitleBtn').onclick = () => {
       const next = prompt('Title:', config.customTitle || t('appTitle'));
       if (next != null) { config.customTitle = next.trim(); saveState(); renderHeader(); }
     };
   }
 
-  // Boot
   loadState();
   applyVisualSettings();
   initEvents();
-  initDraggableFab();
   renderHeader();
   renderSidebar();
   renderWorkspace();
   renderSettingsDrawer();
 
-  // Expose minimal debug hook for verification
   window.__BLV3__ = {
     getState: () => ({ config, characters, ui }),
-    buildFinalPrompt
+    buildFinalPrompt,
+    buildPromptFragments
   };
 })();
 
