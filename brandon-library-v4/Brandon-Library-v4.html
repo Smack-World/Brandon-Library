@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Brandon Library v4.2 — Offline Character Prompt Studio + Local LLM + Prompt Order</title>
+<title>Brandon Library v4.3 — Offline Character Prompt Studio + Segment Workbench + Local LLM</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23141520%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 font-size=%2716%27 fill=%27%23b9a7ff%27%3E✦%3C/text%3E%3C/svg%3E" />
 <style>
 /* Brandon Library v3 (Editable Edition) — Styles */
@@ -692,14 +692,33 @@ body.edit-mode .edit-only { display: inline-flex !important; }
   top: 70px; right: 12px; bottom: 16px;
   width: min(430px, calc(100vw - 24px));
   z-index: 95;
-  display: none;
+  display: flex;
   flex-direction: column;
   padding: 14px;
   gap: 10px;
   overflow: hidden;
-  background: var(--surface-solid);
+  background: rgba(18, 19, 28, 0.76);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  transform: translateX(calc(100% + 28px));
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: transform .24s cubic-bezier(.22, 1, .36, 1), opacity .2s ease, visibility .24s;
 }
-.settings-drawer.open { display: flex; }
+.settings-drawer.open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+body.light-theme .settings-drawer {
+  background: rgba(250, 250, 255, 0.8);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16);
+}
 .drawer-jump-bar {
   display: flex; gap: 4px; flex-wrap: wrap;
   padding-bottom: 6px;
@@ -1607,6 +1626,175 @@ body.mobile-adapt .mob-float-pill { display: flex !important; }
 .po-slot-num { font-size: 11px; color: var(--mut); font-weight: 700; min-width: 16px; }
 .po-slot-lbl { font-size: 12px; font-weight: 600; color: var(--tx); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .po-row-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+/* ===== Brandon Library v4.3 — Ergonomic Sticky Output, Seamless Segment Workbench, Compact Toggle, Logic Hints & Mirror Bar ===== */
+@media (min-width: 961px) {
+  body:not(.mobile-adapt) .workspace-grid.ergo-sticky-output .wb-block[data-block-id="character"] {
+    grid-column: 1 / span 7 !important;
+    grid-row: 1;
+  }
+  body:not(.mobile-adapt) .workspace-grid.ergo-sticky-output .wb-block[data-block-id="photoScene"] {
+    grid-column: 1 / span 7 !important;
+    grid-row: 2;
+  }
+  body:not(.mobile-adapt) .workspace-grid.ergo-sticky-output .wb-block[data-block-id="output"] {
+    grid-column: 8 / span 5 !important;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 12px;
+    align-self: start;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+  }
+}
+
+.wb-remix-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 11px; border-radius: 10px;
+  border: 1px solid rgba(185, 167, 255, 0.38); background: rgba(185, 167, 255, 0.11); font-size: 12px;
+}
+.wb-remix-badge { display: inline-flex; align-items: center; gap: 6px; color: var(--acc); font-weight: 600; }
+.wb-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px;
+  padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03);
+}
+.wb-col-switcher { display: inline-flex; align-items: center; gap: 4px; }
+@media (max-width: 767px) { .wb-col-switcher { display: none; } }
+body.mobile-adapt .wb-col-switcher { display: none; }
+
+.wb-add-form {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 8px 10px; border-radius: 10px;
+  border: 1px dashed rgba(185, 167, 255, 0.42); background: rgba(185, 167, 255, 0.07);
+}
+
+.wb-preview-wrap {
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.24);
+}
+.wb-preview-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--mut); }
+.wb-preview-box {
+  font-family: var(--font-prompt); font-size: 12px; line-height: 1.55;
+  max-height: 112px; overflow-y: auto; color: var(--fg); user-select: text; -webkit-user-select: text;
+}
+.wb-prev-seg {
+  display: inline; padding: 1px 4px; border-radius: 5px;
+  background: color-mix(in srgb, var(--seg-clr, #b9a7ff) 16%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--seg-clr, #b9a7ff) 55%, transparent);
+  cursor: pointer; transition: background .14s, box-shadow .14s;
+}
+.wb-prev-seg:hover, .wb-prev-seg.is-highlighted {
+  background: color-mix(in srgb, var(--seg-clr, #b9a7ff) 36%, transparent);
+  box-shadow: 0 0 0 1px var(--seg-clr, #b9a7ff);
+}
+.wb-prev-hit-pill {
+  font-size: 11px; color: var(--acc); background: rgba(185, 167, 255, 0.14);
+  border: 1px solid rgba(185, 167, 255, 0.35); border-radius: 999px; padding: 1px 8px;
+}
+
+.wb-kanban-frame {
+  max-height: 460px; overflow-y: auto; overflow-x: hidden; padding: 5px;
+  border-radius: 10px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.12);
+}
+.wb-kanban-grid {
+  display: grid; grid-template-columns: repeat(var(--wb-cols, 3), minmax(0, 1fr)); gap: 8px; align-items: start;
+}
+@media (max-width: 767px) { .wb-kanban-grid { grid-template-columns: 1fr !important; } }
+body.mobile-adapt .wb-kanban-grid { grid-template-columns: 1fr !important; }
+
+.wb-col {
+  display: flex; flex-direction: column; gap: 8px; min-height: 68px; padding: 3px;
+  border-radius: 9px; border: 1px dashed transparent; transition: border-color .15s, background .15s;
+}
+.wb-col.col-drag-over { border-color: rgba(111, 214, 196, 0.55); background: rgba(111, 214, 196, 0.06); }
+.wb-col-guide { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mut); opacity: 0.55; padding: 0 4px; user-select: none; }
+
+/* Seamless Single-Card Design (No Box-Inside-a-Box) */
+.seg-card {
+  position: relative; border-left: 3px solid var(--seg-clr, var(--acc));
+  transition: border-color .15s, box-shadow .15s, opacity .15s, background .15s;
+}
+.seg-card:focus-within {
+  border-color: color-mix(in srgb, var(--seg-clr, var(--acc)) 75%, white);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--seg-clr, var(--acc)) 45%, transparent);
+  background: rgba(255, 255, 255, 0.04);
+}
+.seg-card.is-preview-hit {
+  box-shadow: 0 0 0 2px var(--seg-clr, var(--acc)), 0 4px 16px rgba(185, 167, 255, 0.25);
+  background: rgba(185, 167, 255, 0.1);
+}
+.seg-card.is-locked-seg { border-color: rgba(232, 196, 122, 0.5); }
+.seg-card.seg-dragging { opacity: 0.42; }
+.seg-card.seg-drag-over { box-shadow: 0 -2px 0 var(--acc); }
+
+.seg-drag-grip { color: var(--mut); cursor: grab; user-select: none; font-size: 12px; padding: 0 2px; line-height: 1; }
+.seg-drag-grip:active { cursor: grabbing; }
+.seg-color-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--seg-clr, var(--acc)); }
+.seg-card .seg-card-top { flex-direction: column; align-items: stretch; gap: 4px; }
+.seg-card .seg-card-top > .row-inline { width: 100%; flex-wrap: nowrap; color: var(--fg); }
+.seg-card .seg-card-top label { flex: 1 1 auto; min-width: 0; color: var(--fg); }
+.seg-card-actions { display: flex; align-items: center; justify-content: flex-end; gap: 2px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 3px; }
+.seg-icon-btn {
+  width: 21px; height: 21px; padding: 0; border-radius: 6px; border: 1px solid transparent;
+  background: transparent; color: var(--mut); font-size: 11px;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.seg-icon-btn:hover { background: rgba(255, 255, 255, 0.09); color: var(--fg); border-color: var(--line); }
+.seg-icon-btn.active { color: var(--gold); background: rgba(232, 196, 122, 0.15); border-color: rgba(232, 196, 122, 0.4); }
+.seg-icon-btn.del:hover { color: #fff; background: var(--danger); border-color: var(--danger); }
+
+.seg-card textarea.seg-text-area {
+  background: transparent !important; border: none !important; border-radius: 0 !important;
+  padding: 2px 0 !important; outline: none !important; box-shadow: none !important;
+  overflow: hidden !important; resize: none !important; min-height: 36px; transition: height .12s ease;
+}
+.wb-kanban-frame.is-compact .seg-card { padding: 6px 8px; gap: 3px; }
+.wb-kanban-frame.is-compact .seg-card textarea.seg-text-area { font-size: 11.5px; line-height: 1.32; }
+
+.seg-picker-pop {
+  display: flex; flex-direction: column; gap: 4px; max-height: 150px; overflow-y: auto;
+  padding: 6px; border-radius: 8px; border: 1px solid var(--line); background: rgba(14, 15, 22, 0.96); font-size: 11.5px;
+}
+body.light-theme .seg-picker-pop { background: rgba(255, 255, 255, 0.98); }
+.seg-picker-opt {
+  text-align: left; padding: 4px 6px; border-radius: 6px; border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03); color: var(--fg); cursor: pointer; font-size: 11px; line-height: 1.3;
+}
+.seg-picker-opt:hover { border-color: var(--acc); background: rgba(185, 167, 255, 0.12); }
+
+.wb-empty-slots-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  padding: 6px 8px; border-radius: 9px; border: 1px dashed var(--line); background: rgba(255, 255, 255, 0.02); font-size: 11.5px;
+}
+.wb-slot-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--mut);
+  font-size: 11px; cursor: pointer; transition: border-color .14s, color .14s, background .14s;
+}
+.wb-slot-chip:hover { border-color: var(--acc); color: var(--fg); background: rgba(185, 167, 255, 0.12); }
+.wb-slot-chip .slot-rm-x { border: none; background: transparent; color: var(--mut); font-size: 11px; padding: 0 2px; cursor: pointer; line-height: 1; }
+.wb-slot-chip .slot-rm-x:hover { color: var(--danger); }
+
+.po-logic-hint {
+  display: flex; align-items: flex-start; gap: 7px; padding: 7px 10px; border-radius: 9px;
+  border: 1px solid rgba(111, 214, 196, 0.32); background: rgba(111, 214, 196, 0.08); font-size: 12px; line-height: 1.4; color: var(--fg);
+}
+.po-logic-badge { flex-shrink: 0; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: rgba(111, 214, 196, 0.2); color: #6fd6c4; }
+
+.ext-mirror-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 6px 9px;
+  border-radius: 9px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); font-size: 12px;
+}
+
+.reset-warn-box {
+  padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(255, 107, 125, 0.42);
+  background: rgba(255, 107, 125, 0.1); font-size: 13px; line-height: 1.5; color: var(--fg);
+}
+body.light-theme .wb-preview-wrap { background: rgba(0, 0, 0, 0.04); }
+body.light-theme .wb-kanban-frame { background: rgba(0, 0, 0, 0.025); }
+body.light-theme .seg-card:focus-within { background: rgba(185, 167, 255, 0.08); }
+body.light-theme .po-logic-badge { color: #0f766e; background: rgba(15, 118, 110, 0.12); }
+
 .po-controls-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1626,7 +1814,7 @@ body.mobile-adapt .mob-float-pill { display: flex !important; }
       <div class="brand-wrap">
         <button class="btn sm menu-btn-mobile" id="menuBtn">☰ Персонажи</button>
         <div class="brand-titles">
-          <h1><span id="appTitleText">Brandon Library v4.2</span><button class="btn xs edit-only" id="editTitleBtn" title="Rename">✎</button></h1>
+          <h1><span id="appTitleText">Brandon Library v4.3</span><button class="btn xs edit-only" id="editTitleBtn" title="Rename">✎</button></h1>
           <div class="subtitle" id="appSubtitleText">Редактируемая офлайн-библиотека персонажей и конструктор промтов</div>
         </div>
       </div>
@@ -1720,12 +1908,38 @@ body.mobile-adapt .mob-float-pill { display: flex !important; }
       </div>
     </div>
   </div>
+  <div class="bl-modal-backdrop" id="resetAllModal" role="dialog" aria-modal="true" aria-labelledby="resetAllModalTitle">
+    <div class="bl-modal-card" style="max-width:520px">
+      <div class="bl-modal-head">
+        <div>
+          <h3 id="resetAllModalTitle" style="margin:0;font-size:16px">⚠ Полный сброс библиотеки</h3>
+          <div style="font-size:12px;color:var(--mut)">Защита исследователя — проверьте перед сбросом</div>
+        </div>
+        <button class="btn sm" id="closeResetModalBtn" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="bl-modal-body" style="display:flex;flex-direction:column;gap:12px">
+        <div class="reset-warn-box">
+          <strong>Внимание:</strong> все настройки, цвета, пресеты порядка и раскладка блоков вернутся к стандартным, а <strong>все созданные вами после этого персонажи, подгруппы, сегменты и правки будут удалены</strong>.
+          <br><br>
+          Эталонный базовый список персонажей будет полностью восстановлен в исходном виде.
+        </div>
+        <div class="row-inline" style="justify-content:space-between;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,0.03)">
+          <span style="font-size:12px;color:var(--mut)">Совет: сохраните копию перед сбросом</span>
+          <button type="button" class="btn sm primary" id="resetModalBackupBtn">⬇ Сначала скачать резервную копию JSON</button>
+        </div>
+      </div>
+      <div class="bl-modal-foot">
+        <button type="button" class="btn" id="resetModalCancelBtn">Отмена</button>
+        <button type="button" class="btn danger" id="resetModalConfirmBtn">Да, сбросить всё</button>
+      </div>
+    </div>
+  </div>
   <div class="toast-stack" id="toastStack"></div>
 <script>
 /* Brandon Library v3 — RU / EN / 中文 UI Localization */
 window.I18N = {
   ru: {
-    appTitle: 'Brandon Library v4.2',
+    appTitle: 'Brandon Library v4.3',
     blockLlmStudio: '✦ Локальная LLM-студия',
     blockPromptSequence: 'Последовательность промптов',
     appSubtitle: 'Редактируемая офлайн-библиотека персонажей и конструктор промтов',
@@ -1880,7 +2094,7 @@ window.I18N = {
     noSelection: 'Сначала отметьте хотя бы одного персонажа галочкой.'
   },
   en: {
-    appTitle: 'Brandon Library v4.2',
+    appTitle: 'Brandon Library v4.3',
     blockLlmStudio: '✦ Local LLM Studio',
     blockPromptSequence: 'Prompt Sequence',
     appSubtitle: 'Editable offline character gallery & generator-agnostic prompt studio',
@@ -2033,7 +2247,7 @@ window.I18N = {
     noSelection: 'Select at least one character first.'
   },
   zh: {
-    appTitle: 'Brandon Library v4.2',
+    appTitle: 'Brandon Library v4.3',
     blockLlmStudio: '✦ 本地 LLM 工作室',
     blockPromptSequence: '提示词序列',
     appSubtitle: '可编辑离线角色库与通用提示词构建器',
@@ -2251,9 +2465,9 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
   const DEFAULT_BLOCKS = [
     { id: 'character', titleKey: 'blockCharacter', colSpan: 7, order: 0, hidden: false },
     { id: 'output', titleKey: 'blockOutput', colSpan: 5, order: 1, hidden: false },
-    { id: 'promptSequence', titleKey: 'blockPromptSequence', colSpan: 12, order: 2, hidden: false },
+    { id: 'photoScene', titleKey: 'blockPhotoScene', colSpan: 7, order: 2, hidden: false },
     { id: 'combos', titleKey: 'blockCombos', colSpan: 12, order: 3, hidden: false },
-    { id: 'photoScene', titleKey: 'blockPhotoScene', colSpan: 12, order: 4, hidden: false },
+    { id: 'promptSequence', titleKey: 'blockPromptSequence', colSpan: 12, order: 4, hidden: false },
     { id: 'llmStudio', titleKey: 'blockLlmStudio', colSpan: 12, order: 5, hidden: false },
     { id: 'charHub', titleKey: 'blockCharHub', colSpan: 12, order: 6, hidden: false }
   ];
@@ -2342,6 +2556,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       id: 'po-classic',
       name: 'Классический (по умолчанию)',
       desc: 'Стандартный порядок Brandon Library: персонаж и фон сначала, затем поза, ракурс и эмоция.',
+      logic: 'Универсальный баланс для большинства локальных и облачных текстовых генераторов: сначала кто и где, затем действие и детали кадра.',
       builtin: true,
       separator: 'auto',
       order: ['pre', 'character', 'background', 'pose', 'framing', 'emotion', 'post'],
@@ -2351,6 +2566,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       id: 'po-flux-qwen',
       name: 'Flux / Qwen / HiDream (Поза и кадр в начале)',
       desc: 'Задаёт композицию, ракурс и позу в первых словах промпта — современные DiT-модели точнее держат кадр и движение.',
+      logic: 'Текстовые модели с пониманием естественного языка (локальные и облачные): кадр и поза в начале не дают композиции «расплыться» под длинным описанием героя.',
       builtin: true,
       separator: ', ',
       order: ['pre', 'framing', 'pose', 'character', 'emotion', 'background', 'post'],
@@ -2360,6 +2576,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       id: 'po-sdxl-pony',
       name: 'SDXL / Pony / Illustrious (приоритет первых 75 токенов)',
       desc: 'Выносит тип кадра, ядро персонажа и позу в начало, чтобы ключевые признаки попали в первый токен-чанк CLIP.',
+      logic: 'Теговые и чекпоинт-модели с повышенным весом первых слов: главные якоря (план, ядро персонажа, поза) гарантированно попадают в начало.',
       builtin: true,
       separator: ', ',
       order: ['pre', 'framing', 'character', 'pose', 'emotion', 'background', 'post'],
@@ -2369,6 +2586,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       id: 'po-director',
       name: 'Режиссёрский (Сцена → Действие → Персонаж)',
       desc: 'Сначала камера и локация, затем действие и герой — удобно для атмосферных сюжетных сцен.',
+      logic: 'Акцент на кинематографичную камеру, свет и локацию: выбирайте, когда атмосфера и постановка кадра важнее мелких деталей одежды.',
       builtin: true,
       separator: '. ',
       order: ['pre', 'framing', 'background', 'pose', 'character', 'emotion', 'post'],
@@ -2378,6 +2596,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       id: 'po-video',
       name: 'Видео-генерация (Wan / LTX / MiniMax / Kling)',
       desc: 'Кинематографичный поток через точку: движение камеры и действие в начале, затем герой, эмоция и окружение.',
+      logic: 'Движение и динамика для видео-генераторов: камера и действие задаются первыми предложениями через точку, чтобы ролик сразу пошёл в нужное движение.',
       builtin: true,
       separator: '. ',
       order: ['pre', 'framing', 'pose', 'character', 'emotion', 'background', 'post'],
@@ -2559,7 +2778,13 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       externalSources: deepClone(DEFAULT_EXTERNAL_SOURCES),
       promptOrderPresets: deepClone(DEFAULT_PROMPT_ORDER_PRESETS),
       activePromptOrderId: 'po-classic',
-      promptOrderExpanded: false
+      promptOrderExpanded: false,
+      customSegmentSlots: [],
+      workbenchCols: 3,
+      workbenchLayout: {},
+      workbenchCardHeight: 0,
+      workbenchCompact: false,
+      extThumbMirror: 'anhao'
     };
   }
 
@@ -2657,7 +2882,12 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     extAngleSel: {},
     extShowAddForm: false,
     extEditSourceId: '',
-    activeExtPose: null
+    activeExtPose: null,
+    charRemix: {},
+    wbAddSlotOpen: false,
+    wbPickerSegKey: '',
+    wbHighlightKeys: new Set(),
+    extLocalPreviewMap: new Map()
   };
   const extCatalogCache = {};
 
@@ -2694,11 +2924,29 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
             config.promptOrderPresets = deepClone(DEFAULT_PROMPT_ORDER_PRESETS);
           } else {
             DEFAULT_PROMPT_ORDER_PRESETS.forEach(dp => {
-              if (!config.promptOrderPresets.some(x => x.id === dp.id)) config.promptOrderPresets.push(deepClone(dp));
+              const ex = config.promptOrderPresets.find(x => x.id === dp.id);
+              if (!ex) config.promptOrderPresets.push(deepClone(dp));
+              else if (!ex.logic && dp.logic) ex.logic = dp.logic;
             });
           }
           if (!config.activePromptOrderId || !config.promptOrderPresets.some(x => x.id === config.activePromptOrderId)) {
             config.activePromptOrderId = 'po-classic';
+          }
+          if (!Array.isArray(config.customSegmentSlots)) config.customSegmentSlots = [];
+          if (![2, 3, 4].includes(Number(config.workbenchCols))) config.workbenchCols = 3;
+          if (!config.workbenchLayout || typeof config.workbenchLayout !== 'object') config.workbenchLayout = {};
+          if (typeof config.workbenchCardHeight !== 'number') config.workbenchCardHeight = 0;
+          if (typeof config.workbenchCompact !== 'boolean') config.workbenchCompact = false;
+          if (!['anhao', 'jsdelivr', 'ghraw'].includes(config.extThumbMirror)) config.extThumbMirror = 'anhao';
+          if (Array.isArray(config.blocks)) {
+            const ord = config.blocks.slice().sort((a, b) => a.order - b.order);
+            const oldIds = 'character,output,promptSequence,combos,photoScene,llmStudio,charHub';
+            const oldSpans = '7,5,12,12,12,12,12';
+            if (ord.map(b => b.id).join(',') === oldIds && ord.map(b => Number(b.colSpan)).join(',') === oldSpans) {
+              const hiddenMap = {};
+              ord.forEach(b => { hiddenMap[b.id] = Boolean(b.hidden); });
+              config.blocks = deepClone(DEFAULT_BLOCKS).map(b => Object.assign(b, { hidden: Boolean(hiddenMap[b.id]) }));
+            }
           }
           else if (!config.externalSources.some(s => s.id === 'src-apg-live')) config.externalSources.unshift(deepClone(DEFAULT_EXTERNAL_SOURCES[0]));
           config.llm = Object.assign({ engine: 'ollama', baseUrl: 'http://localhost:11434/v1', apiKey: '', model: '', temperature: 0.7, maxTokens: 2048 }, config.llm || {});
@@ -2951,7 +3199,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       };
 
       const segParts = [];
-      (ch.segments || []).forEach(seg => {
+      getOrderedEffectiveSegments(ch).forEach(seg => {
         if (seg.enabled === false) return;
         if (seg.key === 'gender' && ch.subgroup === UNGROUPED_ID) return;
         let val = ui.promptMode === 'full' ? seg.text : (ui.promptMode === 'short' ? (seg.short || seg.text) : (seg.tags || seg.short || seg.text));
@@ -3598,6 +3846,13 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     if (!grid) return;
 
     const sortedBlocks = config.blocks.slice().sort((a, b) => a.order - b.order);
+    const visTop = sortedBlocks.filter(b => !b.hidden).slice(0, 3);
+    const useErgoSticky = !ui.editMode &&
+      visTop.length >= 3 &&
+      visTop[0].id === 'character' && Number(visTop[0].colSpan) === 7 &&
+      visTop[1].id === 'output' && Number(visTop[1].colSpan) === 5 &&
+      visTop[2].id === 'photoScene' && Number(visTop[2].colSpan) === 7;
+    grid.classList.toggle('ergo-sticky-output', useErgoSticky);
     grid.innerHTML = '';
 
     sortedBlocks.forEach(blk => {
@@ -4018,7 +4273,8 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       if (!name || !name.trim()) return;
       const id = 'sg_' + Date.now().toString(36);
       config.subgroups.push({ id, name: { ru: name.trim(), en: name.trim(), zh: name.trim() }, promptText: name.trim() });
-      ch.subgroup = id; saveState(); renderSidebar(); renderWorkspace();
+      saveState(); renderSidebar(); renderWorkspace();
+      showToast('Подгруппа «' + name.trim() + '» создана (персонаж остался на месте)');
     };
     top.querySelector('#delActiveCharBtn').onclick = () => {
       deleteCharactersWithUndo([ch.id], t('deleteSingleConfirm', { name: ch.name }));
@@ -4088,33 +4344,8 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       return;
     }
 
-    // Segmented editor grid (only render populated segments so optional manual characters stay clean!)
-    const segGrid = document.createElement('div');
-    segGrid.className = 'segments-grid';
-    const visibleSegs = (ch.segments || []).filter(s => (s.text && s.text.trim()) || (s.short && s.short.trim()) || (s.tags && s.tags.trim()));
-    (visibleSegs.length ? visibleSegs : (ch.segments || [])).forEach(seg => {
-      const card = document.createElement('div');
-      card.className = 'seg-card' + (seg.enabled === false ? ' disabled-seg' : '');
-      card.innerHTML =
-        '<div class="seg-card-top">' +
-          '<label><input type="checkbox" class="seg-en-cb" ' + (seg.enabled !== false ? 'checked' : '') + ' /><span>' + escHtml(seg.label || seg.key) + '</span></label>' +
-          '<span style="font-size:10px;color:var(--mut)">' + escHtml(seg.key) + '</span>' +
-        '</div>' +
-        '<textarea class="seg-text-area">' + escHtml(seg.text || '') + '</textarea>';
-      card.querySelector('.seg-en-cb').onchange = (e) => {
-        seg.enabled = e.target.checked;
-        card.classList.toggle('disabled-seg', !seg.enabled);
-        saveState();
-        updatePromptOutputOnly();
-      };
-      card.querySelector('.seg-text-area').oninput = (e) => {
-        seg.text = e.target.value;
-        saveState();
-        updatePromptOutputOnly();
-      };
-      segGrid.appendChild(card);
-    });
-    container.appendChild(segGrid);
+    // v4.3 Character Segment Workbench
+    renderCharacterWorkbench(container, ch);
 
     const nextBar = document.createElement('div');
     nextBar.className = 'next-step-bar';
@@ -4262,6 +4493,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           '<button class="btn xs wrap-add-btn">' + escHtml(t('addTpl')) + '</button>' +
           '<button class="btn xs wrap-save-btn">' + escHtml(t('saveTplJson')) + '</button>' +
           '<button class="btn xs wrap-load-btn">' + escHtml(t('loadTplJson')) + '</button>' +
+          '<button class="btn xs wrap-reset-btn" title="Сбросить эту секцию обёрток к заводским">↺ Сброс</button>' +
         '</div>' +
       '</div>' +
       '<div class="wrapper-list">' +
@@ -4294,10 +4526,29 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         e.stopPropagation();
         const w = items.find(x => x.id === btn.dataset.delWid);
         if (!w || !confirm(t('deleteItemConfirm', { name: w.label }))) return;
+        const prevList = deepClone(items);
         config.templates[groupKey] = assignSequentialCodes(items.filter(x => x.id !== w.id));
         saveState(); renderWorkspace();
+        showToast('Обёртка «' + w.label + '» удалена', 'Отменить', () => {
+          config.templates[groupKey] = prevList;
+          saveState(); renderWorkspace();
+        }, 5000);
       };
     });
+    const wrapResetBtn = box.querySelector('.wrap-reset-btn');
+    if (wrapResetBtn) {
+      wrapResetBtn.onclick = () => {
+        if (!confirm('Сбросить список обёрток «' + heading + '» к стандартному?')) return;
+        const prevList = deepClone(config.templates[groupKey] || []);
+        const initT = makeInitialTemplates();
+        config.templates[groupKey] = deepClone(initT[groupKey] || []);
+        saveState(); renderWorkspace();
+        showToast('Секция «' + heading + '» сброшена', 'Отменить', () => {
+          config.templates[groupKey] = prevList;
+          saveState(); renderWorkspace();
+        }, 5000);
+      };
+    }
     box.querySelector('.wrap-add-btn').onclick = () => {
       ui.openAddForm = groupKey;
       renderWorkspace();
@@ -4596,6 +4847,8 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         card.querySelector('.tpl-del-btn').onclick = (e) => {
           e.stopPropagation();
           if (!confirm(t('deleteItemConfirm', { name: item.label }))) return;
+          const prevList = deepClone(items);
+          const prevActive = activeId;
           config.templates[groupKey] = assignSequentialCodes(items.filter(x => x.id !== item.id));
           if (activeId === item.id) {
             if (groupKey === 'poses') ui.activePoseId = '';
@@ -4603,6 +4856,13 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
             else ui.activeEmotionId = '';
           }
           saveState(); renderWorkspace();
+          showToast('Пресет «' + item.label + '» удалён', 'Отменить', () => {
+            config.templates[groupKey] = prevList;
+            if (groupKey === 'poses') ui.activePoseId = prevActive;
+            else if (groupKey === 'framings') ui.activeFramingId = prevActive;
+            else ui.activeEmotionId = prevActive;
+            saveState(); renderWorkspace();
+          }, 5000);
         };
         card.onclick = () => setActive(item.id);
         grid.appendChild(card);
@@ -4989,13 +5249,18 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         ).join('') +
       '</div>' +
 
-      // 6. Global Config & HTML Export
+      // 6. Global Config, Researcher Safety Resets & HTML Export
       '<div class="setting-group" id="sec-config">' +
         '<h4><span>' + escHtml(t('tabConfig')) + '</span></h4>' +
         '<button class="btn sm primary" id="saveGlobCfgBtn">' + escHtml(t('saveGlobalConfig')) + '</button>' +
         '<button class="btn sm" id="loadGlobCfgBtn">' + escHtml(t('loadGlobalConfig')) + '</button>' +
         '<button class="btn sm" id="exportHtmlCopyBtn">' + escHtml(t('exportHtmlBtn')) + '</button>' +
-        '<button class="btn sm danger" id="resetEverythingBtn">' + escHtml(t('resetAll')) + '</button>' +
+        '<div style="border-top:1px solid var(--line);margin:4px 0;padding-top:8px;display:flex;flex-direction:column;gap:6px">' +
+          '<div style="font-size:11.5px;color:var(--mut);font-weight:600">Точечное восстановление (без потери остального):</div>' +
+          '<button class="btn sm" id="restoreBaselineCharsBtn">↺ Восстановить базовых персонажей</button>' +
+          '<button class="btn sm" id="resetWorkbenchConfigBtn">↺ Сбросить слоты и раскладку сегментов</button>' +
+          '<button class="btn sm danger" id="resetEverythingBtn">' + escHtml(t('resetAll')) + '</button>' +
+        '</div>' +
       '</div>';
 
     // Bind global settings handlers
@@ -5091,10 +5356,45 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       inp.click();
     };
     bodyEl.querySelector('#exportHtmlCopyBtn').onclick = exportBakedHtml;
+    bodyEl.querySelector('#restoreBaselineCharsBtn').onclick = () => {
+      const prevChars = deepClone(characters);
+      const baseline = (window.INITIAL_CHARACTERS || []).map(normalizeChar);
+      const baseIds = new Set(baseline.map(c => c.id));
+      const userOnly = characters.filter(c => !baseIds.has(c.id));
+      characters = baseline.concat(userOnly);
+      if (!characters.some(c => c.id === ui.activeCharId)) ui.activeCharId = characters[0] ? characters[0].id : null;
+      saveState(); renderSidebar(); renderWorkspace();
+      showToast('Эталонные персонажи восстановлены (ваши сохранены)', 'Отменить', () => {
+        characters = prevChars;
+        saveState(); renderSidebar(); renderWorkspace();
+      }, 6000);
+    };
+    bodyEl.querySelector('#resetWorkbenchConfigBtn').onclick = () => {
+      if (!confirm('Сбросить пользовательские слоты сегментов и раскладку столбцов?')) return;
+      const prev = {
+        slots: deepClone(config.customSegmentSlots || []),
+        cols: config.workbenchCols,
+        layout: deepClone(config.workbenchLayout || {}),
+        h: config.workbenchCardHeight,
+        compact: config.workbenchCompact
+      };
+      config.customSegmentSlots = [];
+      config.workbenchCols = 3;
+      config.workbenchLayout = {};
+      config.workbenchCardHeight = 0;
+      config.workbenchCompact = false;
+      saveState(); renderWorkspace();
+      showToast('Слоты и раскладка сегментов сброшены', 'Отменить', () => {
+        config.customSegmentSlots = prev.slots;
+        config.workbenchCols = prev.cols;
+        config.workbenchLayout = prev.layout;
+        config.workbenchCardHeight = prev.h;
+        config.workbenchCompact = prev.compact;
+        saveState(); renderWorkspace();
+      }, 6000);
+    };
     bodyEl.querySelector('#resetEverythingBtn').onclick = () => {
-      if (!confirm(t('resetAll') + '?')) return;
-      config = makeDefaultConfig();
-      saveState(); applyVisualSettings(); renderHeader(); renderSidebar(); renderWorkspace(); renderSettingsDrawer();
+      openResetAllModal();
     };
   }
 
@@ -5420,6 +5720,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         del.textContent = '🗑';
         del.onclick = (e) => {
           e.stopPropagation();
+          if (!confirm('Точно удалить пак «' + pack.name + '»?')) return;
           const idx = config.posePacks.findIndex(x => x.id === pack.id);
           if (idx < 0) return;
           const removed = config.posePacks.splice(idx, 1)[0];
@@ -5952,6 +6253,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       };
       card.querySelector('.sp-del-btn').onclick = (e) => {
         e.stopPropagation();
+        if (!confirm('Точно удалить системный промпт «' + sp.title + '»?')) return;
         const removed = config.systemPrompts.splice(idx, 1)[0];
         const prevActive = config.activeSystemPromptId;
         if (config.activeSystemPromptId === removed.id) {
@@ -6202,7 +6504,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     if (!ch) return '';
     if (ch.unsegmented) return (ch.rawPrompt || '').trim();
     const parts = [];
-    (ch.segments || []).forEach(seg => {
+    getOrderedEffectiveSegments(ch).forEach(seg => {
       if (seg.enabled === false) return;
       if (seg.key === 'gender' && ch.subgroup === UNGROUPED_ID) return;
       let val = ui.promptMode === 'full' ? seg.text : (ui.promptMode === 'short' ? (seg.short || seg.text) : (seg.tags || seg.short || seg.text));
@@ -6278,7 +6580,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     const pre = ui.preEnabled ? (config.templates.preWrappers || []).find(x => x.id === ui.activePreId) : null;
     const post = ui.postEnabled ? (config.templates.postWrappers || []).find(x => x.id === ui.activePostId) : null;
     const activeSegs = ch && !ch.unsegmented
-      ? deepClone((ch.segments || []).filter(s => s.enabled !== false && ((s.text && s.text.trim()) || (s.short && s.short.trim()) || (s.tags && s.tags.trim()))))
+      ? deepClone(getOrderedEffectiveSegments(ch).filter(s => s.enabled !== false && ((s.text && s.text.trim()) || (s.short && s.short.trim()) || (s.tags && s.tags.trim()))))
       : [];
     return {
       id: 'seq_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5),
@@ -6665,6 +6967,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     const delPBtn = bar.querySelector('#seqDelPresetBtn');
     if (delPBtn && activePreset) {
       delPBtn.onclick = () => {
+        if (!confirm('Точно удалить пресет последовательности «' + activePreset.name + '»?')) return;
         const idx = config.sequencePresets.findIndex(p => p.id === activePreset.id);
         if (idx < 0) return;
         const removed = config.sequencePresets.splice(idx, 1)[0];
@@ -6777,6 +7080,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       head.querySelector('.seq-dn-btn').onclick = (e) => { e.stopPropagation(); moveSequenceCard(idx, idx + 1); };
       head.querySelector('.seq-del-btn').onclick = (e) => {
         e.stopPropagation();
+        if (!confirm('Точно удалить карточку #' + (idx + 1) + ' из последовательности?')) return;
         const removed = config.promptSequence.splice(idx, 1)[0];
         if (ui.activeSeqCardId === removed.id) ui.activeSeqCardId = config.promptSequence[0] ? config.promptSequence[0].id : '';
         if (ui.openSeqChip && ui.openSeqChip.cardId === removed.id) ui.openSeqChip = null;
@@ -7288,6 +7592,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         delBtn.id = 'extDelSourceBtn';
         delBtn.textContent = '🗑 Удалить';
         delBtn.onclick = () => {
+          if (!confirm('Точно удалить внешний источник «' + activeSrc.name + '»?')) return;
           const idx = config.externalSources.findIndex(x => x.id === activeSrc.id);
           if (idx < 0) return;
           const removed = config.externalSources.splice(idx, 1)[0];
@@ -7304,6 +7609,62 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       }
     }
     wrap.appendChild(srcBar);
+
+    // 1b. v4.3 Preview Mirror Switcher & Local Preview Folder Picker
+    const mirBar = document.createElement('div');
+    mirBar.className = 'ext-mirror-bar';
+    const localCnt = ui.extLocalPreviewMap ? ui.extLocalPreviewMap.size : 0;
+    mirBar.innerHTML =
+      '<span style="color:var(--mut)">Зеркало превью:</span>' +
+      '<select class="select-input" id="extMirrorSel" style="width:auto;padding:3px 7px;font-size:12px">' +
+        '<option value="anhao"' + (config.extThumbMirror === 'anhao' ? ' selected' : '') + '>anhao.app (оригинал)</option>' +
+        '<option value="jsdelivr"' + (config.extThumbMirror === 'jsdelivr' ? ' selected' : '') + '>jsDelivr CDN</option>' +
+        '<option value="ghraw"' + (config.extThumbMirror === 'ghraw' ? ' selected' : '') + '>GitHub Raw</option>' +
+      '</select>' +
+      '<button type="button" class="btn xs" id="extLocalFolderBtn">📁 Локальная папка превью</button>' +
+      '<input type="file" id="extLocalFolderInput" webkitdirectory multiple accept="image/*" hidden />' +
+      (localCnt > 0
+        ? '<span class="badge" style="color:var(--acc)" id="extLocalCountBadge">✓ Локальных превью: ' + localCnt + '</span><button type="button" class="btn xs" id="extLocalClearBtn" title="Очистить локальные превью">✕</button>'
+        : '<span style="font-size:11px;color:var(--mut)">Можно выбрать папку с превью для офлайн-просмотра</span>');
+    mirBar.querySelector('#extMirrorSel').onchange = (e) => {
+      config.extThumbMirror = e.target.value;
+      saveState();
+      renderWorkspace();
+      showToast('Зеркало превью переключено: ' + e.target.options[e.target.selectedIndex].text);
+    };
+    const folInp = mirBar.querySelector('#extLocalFolderInput');
+    mirBar.querySelector('#extLocalFolderBtn').onclick = () => folInp.click();
+    folInp.onchange = () => {
+      const files = Array.from(folInp.files || []);
+      if (!files.length) return;
+      if (ui.extLocalPreviewMap) {
+        ui.extLocalPreviewMap.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+        ui.extLocalPreviewMap.clear();
+      } else {
+        ui.extLocalPreviewMap = new Map();
+      }
+      let added = 0;
+      files.forEach(f => {
+        if (!f || !f.name) return;
+        const base = f.name.split('/').pop().split('\\').pop().toLowerCase();
+        if (/\.(webp|png|jpe?g|gif|avif|svg)$/i.test(base)) {
+          ui.extLocalPreviewMap.set(base, URL.createObjectURL(f));
+          added++;
+        }
+      });
+      renderWorkspace();
+      showToast('Подключено локальных превью: ' + added);
+    };
+    const clrLoc = mirBar.querySelector('#extLocalClearBtn');
+    if (clrLoc) {
+      clrLoc.onclick = () => {
+        ui.extLocalPreviewMap.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+        ui.extLocalPreviewMap.clear();
+        renderWorkspace();
+        showToast('Локальная папка превью отключена');
+      };
+    }
+    wrap.appendChild(mirBar);
 
     // 2. Inline Add / Edit Source Form
     if (ui.extShowAddForm || ui.extEditSourceId) {
@@ -7458,7 +7819,10 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       return;
     }
     if (state.status === 'loading') {
-      wrap.innerHTML += '<div class="seq-empty">Загрузка данных каталога по сети...</div>';
+      const ld = document.createElement('div');
+      ld.className = 'seq-empty';
+      ld.textContent = 'Загрузка данных каталога по сети...';
+      wrap.appendChild(ld);
       container.appendChild(wrap);
       return;
     }
@@ -7556,7 +7920,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           card.className = 'ext-card' + (isAct ? ' active' : '');
           card.innerHTML =
             '<div class="ext-thumb-box">' +
-              (pt.preview ? '<img loading="lazy" decoding="async" src="' + escHtml(pt.preview) + '" alt="' + escHtml(pt.title) + '" />' : '<span>✦</span>') +
+              (pt.preview ? '<img loading="lazy" decoding="async" src="' + escHtml(resolveExtPreviewUrl(pt.preview)) + '" alt="' + escHtml(pt.title) + '" />' : '<span>✦</span>') +
             '</div>' +
             '<div class="ext-card-body">' +
               '<div class="ext-card-title">' + escHtml(pt.title) + '</div>' +
@@ -7625,7 +7989,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       card.dataset.extGroupId = group.id;
       card.innerHTML =
         '<div class="ext-thumb-box">' +
-          (curAng.preview ? '<img loading="lazy" decoding="async" src="' + escHtml(curAng.preview) + '" alt="' + escHtml(group.title) + '" />' : '<span style="opacity:.5">✦</span>') +
+          (curAng.preview ? '<img loading="lazy" decoding="async" src="' + escHtml(resolveExtPreviewUrl(curAng.preview)) + '" alt="' + escHtml(group.title) + '" />' : '<span style="opacity:.5">✦</span>') +
         '</div>' +
         '<div class="ext-card-body">' +
           '<div class="ext-card-title">' + escHtml(group.title) + '</div>' +
@@ -7647,7 +8011,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           ui.extAngleSel[group.id] = btn.dataset.ang;
           const nextA = angles.find(a => a.id === btn.dataset.ang) || curAng;
           const img = card.querySelector('.ext-thumb-box img');
-          if (img && nextA.preview) img.src = nextA.preview;
+          if (img && nextA.preview) img.src = resolveExtPreviewUrl(nextA.preview);
           const prEl = card.querySelector('.ext-card-prompt');
           if (prEl) prEl.textContent = nextA.text;
           card.querySelectorAll('.ext-angle-pill').forEach(x => x.classList.toggle('active', x.dataset.ang === nextA.id));
@@ -7723,6 +8087,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       b.className = 'btn xs ' + (pr.id === preset.id ? 'active' : '');
       b.dataset.poPreset = pr.id;
       b.textContent = pr.name;
+      if (pr.logic) b.title = pr.logic;
       b.onclick = () => {
         config.activePromptOrderId = pr.id;
         saveState();
@@ -7738,6 +8103,12 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       d.textContent = preset.desc;
       body.appendChild(d);
     }
+    const logicText = preset.logic || (DEFAULT_PROMPT_ORDER_PRESETS.find(x => x.id === preset.id)?.logic) || 'Пользовательский порядок сборки: настройте последовательность блоков под вашу модель.';
+    const lg = document.createElement('div');
+    lg.className = 'po-logic-hint';
+    lg.id = 'poLogicHint';
+    lg.innerHTML = '<span class="po-logic-badge">Логика</span><span>' + escHtml(logicText) + '</span>';
+    body.appendChild(lg);
 
     // 2. Separator selector
     const sepRow = document.createElement('div');
@@ -7871,6 +8242,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     const delBtn = ctrl.querySelector('#poDelBtn');
     if (delBtn && !preset.builtin) {
       delBtn.onclick = () => {
+        if (!confirm('Точно удалить пресет порядка «' + preset.name + '»?')) return;
         const idx = config.promptOrderPresets.findIndex(p => p.id === preset.id);
         if (idx < 0) return;
         const removed = config.promptOrderPresets.splice(idx, 1)[0];
@@ -7888,6 +8260,690 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     body.appendChild(ctrl);
     panel.appendChild(body);
     container.appendChild(panel);
+  }
+
+
+  // =========================================================================
+  // Brandon Library v4.3 — Character Segment Workbench, Mirror Resolver, Reset Modal & Drawer UX
+  // =========================================================================
+
+  const WB_SEG_PALETTE = [
+    '#7dd3fc', '#b9a7ff', '#6fd6c4', '#f472b6', '#fcd34d',
+    '#34d399', '#fb923c', '#c084fc', '#60a5fa', '#f87171',
+    '#a3e635', '#2dd4bf', '#e879f9', '#fbbf24'
+  ];
+
+  function getSegmentColor(segKey) {
+    let h = 0;
+    const s = String(segKey || 'seg');
+    for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+    return WB_SEG_PALETTE[Math.abs(h) % WB_SEG_PALETTE.length];
+  }
+
+  function defaultColumnForSegKey(key, numCols) {
+    const k = String(key || '').toLowerCase();
+    const topKeys = new Set(['name', 'gender', 'age', 'height', 'build', 'head', 'face', 'eyes', 'hair', 'skin', 'neck']);
+    const midKeys = new Set(['torso', 'arms', 'hands', 'clothing', 'accessories', 'back']);
+    if (numCols === 2) return topKeys.has(k) ? 0 : 1;
+    if (numCols === 3) return topKeys.has(k) ? 0 : (midKeys.has(k) ? 1 : 2);
+    if (['name', 'gender', 'age', 'height', 'build'].includes(k)) return 0;
+    if (['head', 'face', 'eyes', 'hair', 'skin', 'neck'].includes(k)) return 1;
+    if (midKeys.has(k)) return 2;
+    return 3;
+  }
+
+  function resolveExtPreviewUrl(rawUrl) {
+    const url = String(rawUrl || '').trim();
+    if (!url) return '';
+    if (url.startsWith('data:') || url.startsWith('blob:')) return url;
+    if (ui.extLocalPreviewMap && ui.extLocalPreviewMap.size > 0) {
+      const cleanPath = url.split('?')[0].split('#')[0];
+      const base = cleanPath.split('/').pop().toLowerCase();
+      if (base && ui.extLocalPreviewMap.has(base)) return ui.extLocalPreviewMap.get(base);
+    }
+    const m = url.match(/https?:\/\/ai-pose-gallery\.anhao\.app\/(?:thumbs\/)?(.+)$/i) ||
+              url.match(/https?:\/\/cdn\.jsdelivr\.net\/gh\/anhao\/ai-pose-gallery-zh@main\/thumbs\/(.+)$/i) ||
+              url.match(/https?:\/\/raw\.githubusercontent\.com\/anhao\/ai-pose-gallery-zh\/main\/thumbs\/(.+)$/i);
+    if (m && m[1]) {
+      const rel = m[1].replace(/^thumbs\//i, '');
+      const mir = config.extThumbMirror || 'anhao';
+      if (mir === 'jsdelivr') return 'https://cdn.jsdelivr.net/gh/anhao/ai-pose-gallery-zh@main/thumbs/' + rel;
+      if (mir === 'ghraw') return 'https://raw.githubusercontent.com/anhao/ai-pose-gallery-zh/main/thumbs/' + rel;
+      return 'https://ai-pose-gallery.anhao.app/thumbs/' + rel;
+    }
+    return url;
+  }
+
+  function ensureCharRemix(ch) {
+    if (!ch) return null;
+    if (!ui.charRemix[ch.id]) {
+      ui.charRemix[ch.id] = {
+        segments: deepClone(ch.segments || []).map(s => Object.assign({ locked: false }, s)),
+        dirty: false
+      };
+    }
+    return ui.charRemix[ch.id];
+  }
+
+  function getWorkbenchLayout(charId, activeSegs, numCols) {
+    if (!config.workbenchLayout) config.workbenchLayout = {};
+    let lay = config.workbenchLayout[charId];
+    if (!lay || typeof lay !== 'object') {
+      lay = { colMap: {}, order: [] };
+      config.workbenchLayout[charId] = lay;
+    }
+    if (!lay.colMap) lay.colMap = {};
+    if (!Array.isArray(lay.order)) lay.order = [];
+    const keySet = new Set(activeSegs.map(s => s.key));
+    lay.order = lay.order.filter(k => keySet.has(k));
+    activeSegs.forEach(s => {
+      if (!lay.order.includes(s.key)) lay.order.push(s.key);
+      if (typeof lay.colMap[s.key] !== 'number' || lay.colMap[s.key] < 0) {
+        lay.colMap[s.key] = defaultColumnForSegKey(s.key, numCols);
+      }
+    });
+    return lay;
+  }
+
+  function getOrderedEffectiveSegments(ch) {
+    if (!ch) return [];
+    const rawSegs = (ui.charRemix[ch.id] && Array.isArray(ui.charRemix[ch.id].segments))
+      ? ui.charRemix[ch.id].segments
+      : (ch.segments || []);
+    const numCols = [2, 3, 4].includes(Number(config.workbenchCols)) ? Number(config.workbenchCols) : 3;
+    const lay = config.workbenchLayout && config.workbenchLayout[ch.id];
+    if (!lay || !lay.colMap || !Array.isArray(lay.order)) return rawSegs;
+    const cols = Array.from({ length: numCols }, () => []);
+    const byKey = new Map(rawSegs.map(s => [s.key, s]));
+    const placed = new Set();
+    lay.order.forEach(k => {
+      const s = byKey.get(k);
+      if (!s) return;
+      const c = Math.max(0, Math.min(numCols - 1, Number(lay.colMap[k] || 0)));
+      cols[c].push(s);
+      placed.add(k);
+    });
+    rawSegs.forEach(s => {
+      if (!placed.has(s.key)) {
+        const c = Math.max(0, Math.min(numCols - 1, defaultColumnForSegKey(s.key, numCols)));
+        cols[c].push(s);
+      }
+    });
+    return cols.flat();
+  }
+
+  function syncWorkbenchCardHeights(frameEl) {
+    if (!frameEl) return;
+    const areas = Array.from(frameEl.querySelectorAll('textarea.seg-text-area'));
+    if (!areas.length) return;
+    if (config.workbenchCompact) {
+      frameEl.classList.add('is-compact');
+      areas.forEach(ta => { ta.style.height = '38px'; });
+      return;
+    }
+    frameEl.classList.remove('is-compact');
+    areas.forEach(ta => { ta.style.height = 'auto'; });
+    let maxNatural = 54;
+    areas.forEach(ta => {
+      if (ta.scrollHeight > maxNatural) maxNatural = ta.scrollHeight;
+    });
+    const manualMin = Number(config.workbenchCardHeight || 0);
+    const targetH = Math.max(54, manualMin, maxNatural + 2);
+    areas.forEach(ta => { ta.style.height = targetH + 'px'; });
+  }
+
+  function renderWorkbenchPreviewContent(previewBox, ch) {
+    if (!previewBox || !ch) return;
+    const ordered = getOrderedEffectiveSegments(ch);
+    const active = ordered.filter(seg => {
+      if (seg.enabled === false) return false;
+      if (seg.key === 'gender' && ch.subgroup === UNGROUPED_ID) return false;
+      const val = (seg.text || '').replace(/\*\*/g, '').trim();
+      return Boolean(val);
+    });
+    if (!active.length) {
+      previewBox.innerHTML = '<span style="color:var(--mut)">Нет активных заполненных сегментов.</span>';
+      return;
+    }
+    const sep = ui.promptMode === 'tags' ? ', ' : ' ';
+    previewBox.innerHTML = active.map((seg, i) => {
+      const clr = getSegmentColor(seg.key);
+      const val = (seg.text || '').replace(/\*\*/g, '').trim();
+      const hi = ui.wbHighlightKeys && ui.wbHighlightKeys.has(seg.key) ? ' is-highlighted' : '';
+      return '<span class="wb-prev-seg' + hi + '" data-seg-key="' + escHtml(seg.key) + '" style="--seg-clr:' + clr + '" title="' + escHtml(seg.label || seg.key) + '">' + escHtml(val) + '</span>' +
+        (i < active.length - 1 ? '<span style="opacity:.45">' + escHtml(sep) + '</span>' : '');
+    }).join('');
+  }
+
+  function getVisibleWorkbenchSegments(ch, remix) {
+    const segs = remix ? remix.segments : (ch.segments || []);
+    const populated = segs.filter(s => s._opened || (s.text && s.text.trim()) || (s.short && s.short.trim()) || (s.tags && s.tags.trim()));
+    return populated.length ? populated : segs;
+  }
+
+  function renderCharacterWorkbench(container, ch) {
+    const remix = ensureCharRemix(ch);
+    const numCols = [2, 3, 4].includes(Number(config.workbenchCols)) ? Number(config.workbenchCols) : 3;
+
+    if (remix.dirty) {
+      const banner = document.createElement('div');
+      banner.className = 'wb-remix-banner';
+      banner.id = 'wbRemixBanner';
+      banner.innerHTML =
+        '<span class="wb-remix-badge">✦ Одноразовая правка (оригинал «' + escHtml(ch.name) + '» не изменён)</span>' +
+        '<div class="row-inline">' +
+          '<button type="button" class="btn xs" id="wbResetToOrigBtn">↺ К оригиналу</button>' +
+          '<button type="button" class="btn xs primary" id="wbSaveAsNewBtn">💾 Сохранить как нового персонажа</button>' +
+        '</div>';
+      banner.querySelector('#wbResetToOrigBtn').onclick = () => {
+        delete ui.charRemix[ch.id];
+        ui.wbPickerSegKey = '';
+        ui.wbHighlightKeys.clear();
+        renderWorkspace();
+        showToast('Возвращён оригинал персонажа «' + ch.name + '»');
+      };
+      banner.querySelector('#wbSaveAsNewBtn').onclick = () => {
+        const nextName = prompt('Название нового персонажа:', ch.name + ' (вариант)');
+        if (!nextName || !nextName.trim()) return;
+        const cloned = normalizeChar({
+          id: 'char_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5),
+          name: nextName.trim(),
+          subgroup: ch.subgroup,
+          world: ch.world || '',
+          summary: ch.summary || '',
+          background: ch.background || '',
+          background_short: ch.background_short || '',
+          background_tags: ch.background_tags || '',
+          spicy: '',
+          unsegmented: false,
+          segments: getOrderedEffectiveSegments(ch).map(s => ({
+            key: s.key, label: s.label, text: s.text || '', short: s.short || '', tags: s.tags || '', enabled: s.enabled !== false
+          }))
+        });
+        characters.unshift(cloned);
+        delete ui.charRemix[ch.id];
+        ui.activeCharId = cloned.id;
+        saveState();
+        renderSidebar();
+        renderWorkspace();
+        showToast('Сохранён новый персонаж «' + cloned.name + '» (оригинал не тронут)');
+      };
+      container.appendChild(banner);
+    }
+
+    const tb = document.createElement('div');
+    tb.className = 'wb-toolbar';
+    tb.innerHTML =
+      '<div class="row-inline">' +
+        '<button type="button" class="btn xs primary" id="wbAddSegBtn">+ Добавить сегмент</button>' +
+        '<button type="button" class="btn xs" id="wbRandomAllBtn" title="Случайно подобрать варианты от других персонажей для всех незалоченных сегментов">🎲 Смешать незалоченные</button>' +
+      '</div>' +
+      '<div class="row-inline">' +
+        '<button type="button" class="btn xs' + (config.workbenchCompact ? ' active' : '') + '" id="wbCompactToggleBtn" title="Переключить режим: Ровно (под текст) / Компакт (~2 строки, больше карточек на экран)">' +
+          (config.workbenchCompact ? '⊟ Компакт' : '⊞ Ровно') +
+        '</button>' +
+        '<div class="wb-col-switcher">' +
+          '<span style="font-size:11px;color:var(--mut)">Столбцы:</span>' +
+          [2, 3, 4].map(n => '<button type="button" class="btn xs' + (numCols === n ? ' active' : '') + '" data-wb-cols="' + n + '">' + n + '</button>').join('') +
+        '</div>' +
+        '<label class="row-inline" style="font-size:11px;color:var(--mut);gap:4px" title="Единая высота карточек в сетке (0 = авто по самой высокой)">' +
+          '<span>Высота:</span>' +
+          '<input type="range" id="wbHeightRange" min="0" max="240" step="10" value="' + (config.workbenchCardHeight || 0) + '" style="width:58px" />' +
+        '</label>' +
+        '<button type="button" class="btn xs" id="wbResetLayoutBtn" title="Сбросить раскладку столбцов и высоту">↺ Раскладка</button>' +
+      '</div>';
+
+    tb.querySelector('#wbAddSegBtn').onclick = () => { ui.wbAddSlotOpen = !ui.wbAddSlotOpen; renderWorkspace(); };
+    tb.querySelector('#wbRandomAllBtn').onclick = () => {
+      let changed = 0;
+      const visible = getVisibleWorkbenchSegments(ch, remix);
+      visible.forEach(seg => {
+        if (seg.locked || seg.enabled === false) return;
+        const pool = collectSegmentTemplates(seg.key).filter(p => p.text !== (seg.text || '').trim());
+        if (pool.length) { seg.text = pool[Math.floor(Math.random() * pool.length)].text; changed++; }
+      });
+      if (changed > 0) { remix.dirty = true; renderWorkspace(); showToast('Случайно перемешано сегментов: ' + changed + ' (оригинал не изменён)'); }
+      else showToast('Нет незалоченных сегментов с альтернативами в базе');
+    };
+    tb.querySelector('#wbCompactToggleBtn').onclick = () => { config.workbenchCompact = !config.workbenchCompact; saveState(); renderWorkspace(); };
+    tb.querySelectorAll('[data-wb-cols]').forEach(btn => {
+      btn.onclick = () => { config.workbenchCols = Number(btn.dataset.wbCols) || 3; saveState(); renderWorkspace(); };
+    });
+    tb.querySelector('#wbResetLayoutBtn').onclick = () => {
+      if (config.workbenchLayout) delete config.workbenchLayout[ch.id];
+      config.workbenchCardHeight = 0;
+      config.workbenchCompact = false;
+      saveState(); renderWorkspace(); showToast('Раскладка столбцов и высота сброшены');
+    };
+    container.appendChild(tb);
+
+    if (ui.wbAddSlotOpen) {
+      const addForm = document.createElement('div');
+      addForm.className = 'wb-add-form';
+      addForm.id = 'wbAddSegForm';
+      addForm.innerHTML =
+        '<input type="text" class="text-input" id="wbNewSlotName" style="flex:1 1 150px;font-size:12px" placeholder="Название слота (напр. Фон, Татуировки, Аура)..." />' +
+        '<input type="text" class="text-input" id="wbNewSlotText" style="flex:2 1 220px;font-size:12px" placeholder="Текст для текущего персонажа (необязательно)..." />' +
+        '<button type="button" class="btn xs primary" id="wbNewSlotSaveBtn">Добавить</button>' +
+        '<button type="button" class="btn xs" id="wbNewSlotCancelBtn">Отмена</button>' +
+        '<div style="width:100%;font-size:11px;color:var(--mut)">Новый слот появится сквозным у всех персонажей (пустым и не мешая промпту, пока не заполнен).</div>';
+
+      const submitSlot = () => {
+        const label = (addForm.querySelector('#wbNewSlotName').value || '').trim();
+        const initText = (addForm.querySelector('#wbNewSlotText').value || '').trim();
+        if (!label) { showToast('Введите название сегмента'); return; }
+        const slug = 'slot_' + label.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '_').replace(/^_+|_+$/g, '').slice(0, 24) + '_' + Date.now().toString(36).slice(-3);
+        let existingSlot = (config.customSegmentSlots || []).find(s => s.label.toLowerCase() === label.toLowerCase());
+        if (!existingSlot) {
+          existingSlot = { key: slug, label };
+          if (!Array.isArray(config.customSegmentSlots)) config.customSegmentSlots = [];
+          config.customSegmentSlots.push(existingSlot);
+          saveState();
+        }
+        let seg = remix.segments.find(s => s.key === existingSlot.key);
+        if (!seg) {
+          seg = { key: existingSlot.key, label: existingSlot.label, text: initText, short: '', tags: '', enabled: true, locked: false, _opened: true };
+          remix.segments.push(seg);
+        } else {
+          seg._opened = true; seg.enabled = true; if (initText) seg.text = initText;
+        }
+        remix.dirty = true;
+        ui.wbAddSlotOpen = false;
+        renderWorkspace();
+        showToast('Сквозной слот «' + existingSlot.label + '» добавлен');
+      };
+      addForm.querySelector('#wbNewSlotSaveBtn').onclick = submitSlot;
+      addForm.querySelector('#wbNewSlotCancelBtn').onclick = () => { ui.wbAddSlotOpen = false; renderWorkspace(); };
+      addForm.querySelector('#wbNewSlotName').onkeydown = (e) => { if (e.key === 'Enter') submitSlot(); };
+      container.appendChild(addForm);
+    }
+
+    const prevWrap = document.createElement('div');
+    prevWrap.className = 'wb-preview-wrap';
+    prevWrap.innerHTML =
+      '<div class="wb-preview-head">' +
+        '<span>👁 <strong>Предпросмотр персонажа</strong> — кликните или выделите любой текст, чтобы подсветить нужные сегменты</span>' +
+        '<span class="wb-prev-hit-pill" id="wbPrevHitPill" style="display:none"></span>' +
+      '</div>' +
+      '<div class="wb-preview-box" id="wbPreviewBox"></div>';
+    const previewBox = prevWrap.querySelector('#wbPreviewBox');
+    const hitPill = prevWrap.querySelector('#wbPrevHitPill');
+    renderWorkbenchPreviewContent(previewBox, ch);
+    container.appendChild(prevWrap);
+
+    const visibleSegs = getVisibleWorkbenchSegments(ch, remix);
+    const lay = getWorkbenchLayout(ch.id, visibleSegs, numCols);
+
+    const frame = document.createElement('div');
+    frame.className = 'wb-kanban-frame' + (config.workbenchCompact ? ' is-compact' : '');
+    frame.id = 'wbKanbanFrame';
+
+    const kGrid = document.createElement('div');
+    kGrid.className = 'wb-kanban-grid';
+    kGrid.style.setProperty('--wb-cols', String(numCols));
+    kGrid.dataset.cols = String(numCols);
+
+    const colBuckets = Array.from({ length: numCols }, () => []);
+    const segByKey = new Map(visibleSegs.map(s => [s.key, s]));
+    const placed = new Set();
+    lay.order.forEach(k => {
+      const s = segByKey.get(k);
+      if (!s) return;
+      const c = Math.max(0, Math.min(numCols - 1, Number(lay.colMap[k] || 0)));
+      colBuckets[c].push(s);
+      placed.add(k);
+    });
+    visibleSegs.forEach(s => {
+      if (!placed.has(s.key)) {
+        const c = Math.max(0, Math.min(numCols - 1, defaultColumnForSegKey(s.key, numCols)));
+        colBuckets[c].push(s);
+      }
+    });
+
+    let dragSegKey = '';
+    const applyCardHighlights = (keysSet, labelText) => {
+      ui.wbHighlightKeys = new Set(keysSet);
+      frame.querySelectorAll('.seg-card').forEach(el => {
+        el.classList.toggle('is-preview-hit', ui.wbHighlightKeys.has(el.dataset.segKey));
+      });
+      previewBox.querySelectorAll('.wb-prev-seg').forEach(sp => {
+        sp.classList.toggle('is-highlighted', ui.wbHighlightKeys.has(sp.dataset.segKey));
+      });
+      if (hitPill) {
+        if (labelText) { hitPill.textContent = labelText; hitPill.style.display = 'inline-flex'; }
+        else { hitPill.style.display = 'none'; }
+      }
+    };
+
+    const commitKanbanMove = (srcKey, targetCol, beforeKey) => {
+      if (!srcKey) return;
+      lay.colMap[srcKey] = targetCol;
+      lay.order = lay.order.filter(k => k !== srcKey);
+      if (beforeKey && lay.order.includes(beforeKey)) lay.order.splice(lay.order.indexOf(beforeKey), 0, srcKey);
+      else lay.order.push(srcKey);
+      saveState(); renderWorkspace();
+    };
+
+    const colHints = numCols === 2
+      ? ['Столбец 1 · Верх', 'Столбец 2 · Основное и детали']
+      : (numCols === 3
+        ? ['Столбец 1 · Верх', 'Столбец 2 · Середина', 'Столбец 3 · Низ и детали']
+        : ['Столбец 1', 'Столбец 2', 'Столбец 3', 'Столбец 4']);
+
+    colBuckets.forEach((colSegs, colIdx) => {
+      const colEl = document.createElement('div');
+      colEl.className = 'wb-col';
+      colEl.dataset.colIdx = String(colIdx);
+      colEl.innerHTML = '<div class="wb-col-guide">' + escHtml(colHints[colIdx] || ('Столбец ' + (colIdx + 1))) + '</div>';
+
+      colEl.ondragover = (e) => { e.preventDefault(); colEl.classList.add('col-drag-over'); };
+      colEl.ondragleave = (e) => { if (!colEl.contains(e.relatedTarget)) colEl.classList.remove('col-drag-over'); };
+      colEl.ondrop = (e) => {
+        e.preventDefault(); colEl.classList.remove('col-drag-over');
+        const key = dragSegKey || e.dataTransfer.getData('text/plain');
+        if (key && !e.target.closest('.seg-card')) commitKanbanMove(key, colIdx, null);
+      };
+
+      colSegs.forEach(seg => {
+        const clr = getSegmentColor(seg.key);
+        const pool = collectSegmentTemplates(seg.key);
+        const card = document.createElement('div');
+        card.className = 'seg-card' +
+          (seg.enabled === false ? ' disabled-seg' : '') +
+          (seg.locked ? ' is-locked-seg' : '') +
+          (ui.wbHighlightKeys.has(seg.key) ? ' is-preview-hit' : '');
+        card.dataset.segKey = seg.key;
+        card.style.setProperty('--seg-clr', clr);
+        card.draggable = true;
+
+        card.innerHTML =
+          '<div class="seg-card-top">' +
+            '<div class="row-inline" style="gap:4px;min-width:0;flex:1">' +
+              '<span class="seg-drag-grip" title="Перетащить вверх/вниз или в другой столбец">⋮⋮</span>' +
+              '<label style="min-width:0;overflow:hidden"><input type="checkbox" class="seg-en-cb" ' + (seg.enabled !== false ? 'checked' : '') + ' />' +
+                '<span class="seg-color-dot"></span>' +
+                '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + escHtml(seg.label || seg.key) + '</span>' +
+              '</label>' +
+            '</div>' +
+            '<div class="seg-card-actions">' +
+              '<button type="button" class="seg-icon-btn seg-prev-btn" title="Предыдущий вариант из библиотеки">◀</button>' +
+              '<button type="button" class="seg-icon-btn seg-next-btn" title="Следующий вариант из библиотеки">▶</button>' +
+              '<button type="button" class="seg-icon-btn seg-pick-btn" title="Выбрать вариант из списка (' + pool.length + ')">▾</button>' +
+              '<button type="button" class="seg-icon-btn seg-rand-btn" title="Случайный вариант для этого сегмента">🎲</button>' +
+              '<button type="button" class="seg-icon-btn seg-lock-btn' + (seg.locked ? ' active' : '') + '" title="' + (seg.locked ? 'Открепить сегмент' : 'Закрепить от случайного микса') + '">' + (seg.locked ? '🔒' : '🔓') + '</button>' +
+              '<button type="button" class="seg-icon-btn del seg-del-btn" title="Удалить сегмент">×</button>' +
+            '</div>' +
+          '</div>' +
+          '<textarea class="seg-text-area" placeholder="Опишите сегмент...">' + escHtml(seg.text || '') + '</textarea>';
+
+        card.ondragstart = (e) => {
+          if (e.target && e.target.tagName === 'TEXTAREA') { e.preventDefault(); return; }
+          dragSegKey = seg.key; card.classList.add('seg-dragging');
+          e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', seg.key);
+        };
+        card.ondragend = () => {
+          dragSegKey = ''; card.classList.remove('seg-dragging');
+          frame.querySelectorAll('.seg-drag-over,.col-drag-over').forEach(el => el.classList.remove('seg-drag-over', 'col-drag-over'));
+        };
+        card.ondragover = (e) => { e.preventDefault(); if (dragSegKey && dragSegKey !== seg.key) card.classList.add('seg-drag-over'); };
+        card.ondragleave = () => card.classList.remove('seg-drag-over');
+        card.ondrop = (e) => {
+          e.preventDefault(); e.stopPropagation(); card.classList.remove('seg-drag-over');
+          const key = dragSegKey || e.dataTransfer.getData('text/plain');
+          if (key && key !== seg.key) commitKanbanMove(key, colIdx, seg.key);
+        };
+
+        const highlightThis = () => {
+          previewBox.querySelectorAll('.wb-prev-seg').forEach(sp => {
+            sp.classList.toggle('is-highlighted', sp.dataset.segKey === seg.key);
+          });
+        };
+        card.onmouseenter = highlightThis;
+        card.onmouseleave = () => {
+          previewBox.querySelectorAll('.wb-prev-seg').forEach(sp => {
+            sp.classList.toggle('is-highlighted', ui.wbHighlightKeys.has(sp.dataset.segKey));
+          });
+        };
+
+        card.querySelector('.seg-en-cb').onchange = (e) => { seg.enabled = e.target.checked; remix.dirty = true; renderWorkspace(); };
+
+        const ta = card.querySelector('.seg-text-area');
+        ta.onfocus = highlightThis;
+        ta.oninput = (e) => {
+          seg.text = e.target.value;
+          const wasDirty = remix.dirty;
+          remix.dirty = true;
+          renderWorkbenchPreviewContent(previewBox, ch);
+          highlightThis();
+          updatePromptOutputOnly();
+          syncWorkbenchCardHeights(frame);
+          if (!wasDirty && !document.getElementById('wbRemixBanner')) {
+            const pos = ta.selectionStart;
+            renderWorkspace();
+            const nextTa = document.querySelector('.seg-card[data-seg-key="' + seg.key + '"] .seg-text-area');
+            if (nextTa) { nextTa.focus(); try { nextTa.setSelectionRange(pos, pos); } catch (_) {} }
+          }
+        };
+
+        const cyclePool = (delta) => {
+          if (!pool.length) { showToast('В базе пока нет других вариантов для «' + (seg.label || seg.key) + '»'); return; }
+          const curTxt = (seg.text || '').trim();
+          const curIdx = pool.findIndex(p => p.text === curTxt);
+          const nextIdx = curIdx < 0 ? 0 : (curIdx + delta + pool.length) % pool.length;
+          seg.text = pool[nextIdx].text; remix.dirty = true; renderWorkspace();
+        };
+        card.querySelector('.seg-prev-btn').onclick = () => cyclePool(-1);
+        card.querySelector('.seg-next-btn').onclick = () => cyclePool(1);
+        card.querySelector('.seg-pick-btn').onclick = () => { ui.wbPickerSegKey = (ui.wbPickerSegKey === seg.key ? '' : seg.key); renderWorkspace(); };
+        card.querySelector('.seg-rand-btn').onclick = () => {
+          const alts = pool.filter(p => p.text !== (seg.text || '').trim());
+          if (!alts.length) { showToast('Нет других вариантов для «' + (seg.label || seg.key) + '»'); return; }
+          seg.text = alts[Math.floor(Math.random() * alts.length)].text; remix.dirty = true; renderWorkspace();
+        };
+        card.querySelector('.seg-lock-btn').onclick = () => { seg.locked = !seg.locked; renderWorkspace(); };
+        card.querySelector('.seg-del-btn').onclick = () => {
+          if (!confirm('Точно удалить сегмент «' + (seg.label || seg.key) + '» из текущей сборки?')) return;
+          const idx = remix.segments.findIndex(s => s.key === seg.key);
+          if (idx < 0) return;
+          const removed = deepClone(remix.segments[idx]);
+          remix.segments.splice(idx, 1); remix.dirty = true; renderWorkspace();
+          showToast('Сегмент «' + (removed.label || removed.key) + '» убран', 'Отменить', () => {
+            remix.segments.splice(Math.min(idx, remix.segments.length), 0, removed);
+            renderWorkspace();
+          }, 5000);
+        };
+
+        if (ui.wbPickerSegKey === seg.key) {
+          const pop = document.createElement('div');
+          pop.className = 'seg-picker-pop';
+          if (!pool.length) {
+            pop.innerHTML = '<div style="color:var(--mut);padding:4px">Нет готовых вариантов в других персонажах</div>';
+          } else {
+            pool.forEach(opt => {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'seg-picker-opt';
+              b.innerHTML = '<strong style="color:var(--acc)">' + escHtml(opt.source) + ':</strong> ' + escHtml(opt.text.slice(0, 120)) + (opt.text.length > 120 ? '…' : '');
+              b.onclick = () => { seg.text = opt.text; remix.dirty = true; ui.wbPickerSegKey = ''; renderWorkspace(); };
+              pop.appendChild(b);
+            });
+          }
+          card.appendChild(pop);
+        }
+
+        colEl.appendChild(card);
+      });
+
+      kGrid.appendChild(colEl);
+    });
+
+    frame.appendChild(kGrid);
+    container.appendChild(frame);
+
+    const hRange = tb.querySelector('#wbHeightRange');
+    if (hRange) {
+      hRange.oninput = (e) => {
+        config.workbenchCardHeight = Number(e.target.value) || 0;
+        if (config.workbenchCompact && config.workbenchCardHeight > 0) config.workbenchCompact = false;
+        syncWorkbenchCardHeights(frame);
+      };
+      hRange.onchange = () => saveState();
+    }
+
+    previewBox.onclick = (e) => {
+      const sel = window.getSelection();
+      if (sel && sel.toString().trim().length > 0) return;
+      const sp = e.target.closest('.wb-prev-seg');
+      if (!sp) return;
+      const key = sp.dataset.segKey;
+      const segObj = visibleSegs.find(s => s.key === key);
+      applyCardHighlights([key], 'Сегмент: ' + (segObj ? (segObj.label || segObj.key) : key));
+      const targetCard = frame.querySelector('.seg-card[data-seg-key="' + key + '"]');
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        const ta = targetCard.querySelector('.seg-text-area');
+        if (ta) ta.focus();
+      }
+    };
+
+    previewBox.onmouseup = () => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) return;
+      const selText = sel.toString().trim();
+      if (!selText) return;
+      const hits = new Set();
+      try {
+        const range = sel.getRangeAt(0);
+        previewBox.querySelectorAll('.wb-prev-seg').forEach(sp => { if (range.intersectsNode(sp)) hits.add(sp.dataset.segKey); });
+      } catch (_) {}
+      const qLower = selText.toLowerCase();
+      visibleSegs.forEach(s => { if ((s.text || '').toLowerCase().includes(qLower)) hits.add(s.key); });
+      if (hits.size > 0) {
+        const names = Array.from(hits).map(k => { const s = visibleSegs.find(x => x.key === k); return s ? (s.label || s.key) : k; });
+        applyCardHighlights(hits, 'Найдено в сегментах: ' + names.join(', '));
+        const firstCard = frame.querySelector('.seg-card[data-seg-key="' + Array.from(hits)[0] + '"]');
+        if (firstCard) firstCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
+
+    const shownKeys = new Set(visibleSegs.map(s => s.key));
+    const allSlotDefs = [];
+    const seenDef = new Set();
+    (config.customSegmentSlots || []).forEach(sl => {
+      if (!seenDef.has(sl.key)) { seenDef.add(sl.key); allSlotDefs.push({ key: sl.key, label: sl.label, isCustom: true }); }
+    });
+    CHARACTER_SEGMENT_DEFS.forEach(sl => {
+      if (!seenDef.has(sl.key)) { seenDef.add(sl.key); allSlotDefs.push({ key: sl.key, label: sl.label, isCustom: false }); }
+    });
+    const emptyChips = allSlotDefs.filter(d => !shownKeys.has(d.key));
+    if (emptyChips.length) {
+      const bar = document.createElement('div');
+      bar.className = 'wb-empty-slots-bar';
+      bar.id = 'wbEmptySlotsBar';
+      bar.innerHTML = '<span style="color:var(--mut);font-size:11px">Пустые слоты:</span>';
+      emptyChips.forEach(slot => {
+        const chip = document.createElement('span');
+        chip.className = 'wb-slot-chip';
+        chip.dataset.slotKey = slot.key;
+        chip.innerHTML = '<span>+ ' + escHtml(slot.label) + '</span>' +
+          (slot.isCustom ? '<button type="button" class="slot-rm-x" title="Удалить сквозной слот у всех персонажей">×</button>' : '');
+        chip.onclick = (e) => {
+          if (e.target.closest('.slot-rm-x')) return;
+          let seg = remix.segments.find(s => s.key === slot.key);
+          if (!seg) {
+            seg = { key: slot.key, label: slot.label, text: '', short: '', tags: '', enabled: true, locked: false, _opened: true };
+            remix.segments.push(seg);
+          } else { seg._opened = true; seg.enabled = true; }
+          remix.dirty = true; renderWorkspace();
+          const ta = document.querySelector('.seg-card[data-seg-key="' + slot.key + '"] .seg-text-area');
+          if (ta) ta.focus();
+        };
+        const rm = chip.querySelector('.slot-rm-x');
+        if (rm) {
+          rm.onclick = (e) => {
+            e.stopPropagation();
+            if (!confirm('Точно удалить сквозной слот «' + slot.label + '» из списка слотов?')) return;
+            const prevSlots = deepClone(config.customSegmentSlots || []);
+            config.customSegmentSlots = (config.customSegmentSlots || []).filter(s => s.key !== slot.key);
+            saveState(); renderWorkspace();
+            showToast('Слот «' + slot.label + '» удалён', 'Отменить', () => {
+              config.customSegmentSlots = prevSlots; saveState(); renderWorkspace();
+            }, 5000);
+          };
+        }
+        bar.appendChild(chip);
+      });
+      container.appendChild(bar);
+    }
+
+    requestAnimationFrame(() => syncWorkbenchCardHeights(frame));
+  }
+
+  function openResetAllModal() {
+    const m = document.getElementById('resetAllModal');
+    if (m) m.classList.add('open');
+  }
+
+  function closeResetAllModal() {
+    const m = document.getElementById('resetAllModal');
+    if (m) m.classList.remove('open');
+  }
+
+  function bindResetAllModalAndDrawerUX() {
+    const modal = document.getElementById('resetAllModal');
+    if (modal) {
+      const closeBtn = document.getElementById('closeResetModalBtn');
+      const cancelBtn = document.getElementById('resetModalCancelBtn');
+      const backupBtn = document.getElementById('resetModalBackupBtn');
+      const confirmBtn = document.getElementById('resetModalConfirmBtn');
+      if (closeBtn) closeBtn.onclick = closeResetAllModal;
+      if (cancelBtn) cancelBtn.onclick = closeResetAllModal;
+      modal.onclick = (e) => { if (e.target === modal) closeResetAllModal(); };
+      if (backupBtn) {
+        backupBtn.onclick = () => {
+          downloadFile('brandon-library-v4-full-backup.json', JSON.stringify({ meta: { version: 4, type: 'full-backup', exportedAt: new Date().toISOString() }, config, characters }, null, 2));
+          showToast('Резервная копия JSON сохранена!');
+        };
+      }
+      if (confirmBtn) {
+        confirmBtn.onclick = () => {
+          config = makeDefaultConfig();
+          characters = (window.INITIAL_CHARACTERS || []).map(normalizeChar);
+          ui.charRemix = {};
+          ui.activeCharId = characters[0] ? characters[0].id : null;
+          ui.activePoseId = '';
+          ui.activeFramingId = '';
+          ui.activeEmotionId = '';
+          ui.activeExtPose = null;
+          ui.wbHighlightKeys.clear();
+          saveState();
+          applyVisualSettings();
+          renderHeader();
+          renderSidebar();
+          renderWorkspace();
+          renderSettingsDrawer();
+          closeResetAllModal();
+          showToast('Библиотека сброшена к эталонному состоянию по умолчанию');
+        };
+      }
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      if (!ui.drawerOpen) return;
+      const drawer = document.getElementById('settingsDrawer');
+      if (!drawer) return;
+      if (drawer.contains(e.target)) return;
+      if (e.target.closest && (e.target.closest('#globalGearBtn') || e.target.closest('.mini-gear-btn') || e.target.closest('#resetAllModal'))) return;
+      ui.drawerOpen = false;
+      renderSettingsDrawer();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const rm = document.getElementById('resetAllModal');
+      if (rm && rm.classList.contains('open')) { closeResetAllModal(); return; }
+      if (ui.drawerOpen) { ui.drawerOpen = false; renderSettingsDrawer(); }
+    });
   }
 
   function initEvents() {
@@ -7947,6 +9003,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
   loadState();
   applyVisualSettings();
   initEvents();
+  bindResetAllModalAndDrawerUX();
   renderHeader();
   renderSidebar();
   renderWorkspace();
