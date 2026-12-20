@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Brandon Library v4 — Offline Character Prompt Studio + Local LLM</title>
+<title>Brandon Library v4.1 — Offline Character Prompt Studio + Local LLM + External Catalogs</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23141520%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 font-size=%2716%27 fill=%27%23b9a7ff%27%3E✦%3C/text%3E%3C/svg%3E" />
 <style>
 /* Brandon Library v3 (Editable Edition) — Styles */
@@ -1395,6 +1395,128 @@ body.mobile-adapt .mob-float-pill { display: flex !important; }
 .man-seg-item-head label { font-size: 12px; font-weight: 600; color: var(--tx); }
 .seg-tpl-pick { max-width: 100%; font-size: 11.5px !important; padding: 4px 6px !important; }
 
+
+/* ===== Brandon Library v4.1 — Universal Pagination & External Catalogs ===== */
+.tpl-search-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+  margin-bottom: 6px;
+}
+.tpl-pagination-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(0,0,0,.22);
+  font-size: 12px;
+}
+.tpl-page-jump {
+  width: 56px !important; padding: 3px 6px !important; text-align: center; font-size: 12px !important;
+}
+.ext-cat-wrap {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.ext-src-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: rgba(0,0,0,.22);
+}
+.ext-attr-banner {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(111,214,196,.32);
+  background: rgba(111,214,196,.07);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--tx);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+.ext-attr-banner a { color: #6fd6c4; text-decoration: underline; }
+.ext-src-form {
+  padding: 11px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(185,167,255,.38);
+  background: rgba(16,17,28,.9);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ext-filters-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+}
+.ext-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+@media (max-width: 600px) {
+  .ext-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+.ext-card {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.035);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: border-color .16s, transform .15s, background .16s;
+  cursor: pointer;
+}
+.ext-card:hover { border-color: rgba(255,255,255,.28); transform: translateY(-1px); }
+.ext-card.active { border-color: var(--accent); background: rgba(185,167,255,.12); box-shadow: 0 0 0 1px rgba(185,167,255,.35); }
+.ext-thumb-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: rgba(0,0,0,.35);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.ext-thumb-box img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.ext-card-body {
+  padding: 8px 9px;
+  display: flex; flex-direction: column; gap: 6px;
+  flex: 1;
+}
+.ext-card-title {
+  font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--tx);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ext-card-prompt {
+  font-size: 10.5px; color: var(--mut); line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ext-angle-row {
+  display: flex; flex-wrap: wrap; gap: 4px;
+}
+.ext-angle-pill {
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.05);
+  color: var(--mut);
+  cursor: pointer;
+}
+.ext-angle-pill:hover { border-color: rgba(255,255,255,.3); color: var(--tx); }
+.ext-angle-pill.active {
+  border-color: var(--accent);
+  background: rgba(185,167,255,.22);
+  color: #f3e8ff;
+  font-weight: 650;
+}
+.ext-card-actions {
+  display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 2px;
+}
+.ext-active-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; border-radius: 10px;
+  border: 1px solid rgba(185,167,255,.42);
+  background: rgba(185,167,255,.12);
+  font-size: 12px;
+}
+
 </style>
 </head>
 <body class="pc-mode">
@@ -1405,7 +1527,7 @@ body.mobile-adapt .mob-float-pill { display: flex !important; }
       <div class="brand-wrap">
         <button class="btn sm menu-btn-mobile" id="menuBtn">☰ Персонажи</button>
         <div class="brand-titles">
-          <h1><span id="appTitleText">Brandon Library v4</span><button class="btn xs edit-only" id="editTitleBtn" title="Rename">✎</button></h1>
+          <h1><span id="appTitleText">Brandon Library v4.1</span><button class="btn xs edit-only" id="editTitleBtn" title="Rename">✎</button></h1>
           <div class="subtitle" id="appSubtitleText">Редактируемая офлайн-библиотека персонажей и конструктор промтов</div>
         </div>
       </div>
@@ -1504,7 +1626,7 @@ body.mobile-adapt .mob-float-pill { display: flex !important; }
 /* Brandon Library v3 — RU / EN / 中文 UI Localization */
 window.I18N = {
   ru: {
-    appTitle: 'Brandon Library v4',
+    appTitle: 'Brandon Library v4.1',
     blockLlmStudio: '✦ Локальная LLM-студия',
     blockPromptSequence: 'Последовательность промптов',
     appSubtitle: 'Редактируемая офлайн-библиотека персонажей и конструктор промтов',
@@ -1659,7 +1781,7 @@ window.I18N = {
     noSelection: 'Сначала отметьте хотя бы одного персонажа галочкой.'
   },
   en: {
-    appTitle: 'Brandon Library v4',
+    appTitle: 'Brandon Library v4.1',
     blockLlmStudio: '✦ Local LLM Studio',
     blockPromptSequence: 'Prompt Sequence',
     appSubtitle: 'Editable offline character gallery & generator-agnostic prompt studio',
@@ -1812,7 +1934,7 @@ window.I18N = {
     noSelection: 'Select at least one character first.'
   },
   zh: {
-    appTitle: 'Brandon Library v4',
+    appTitle: 'Brandon Library v4.1',
     blockLlmStudio: '✦ 本地 LLM 工作室',
     blockPromptSequence: '提示词序列',
     appSubtitle: '可编辑离线角色库与通用提示词构建器',
@@ -2106,6 +2228,25 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     }
   ];
 
+  const DEFAULT_EXTERNAL_SOURCES = [
+    {
+      id: 'src-apg-live',
+      name: 'AI Pose Gallery',
+      author: 'ギア (@giaaibusi) & Anhao (@anhao_ai)',
+      siteUrl: 'https://ai-pose-gallery.anhao.app/',
+      repoUrl: 'https://github.com/anhao/ai-pose-gallery-zh',
+      licenseNote: 'MIT (код и переводы), CC0 (портреты), личное обучение (позы). Данные загружаются напрямую по сети и не хранятся в репозитории.',
+      type: 'apg-live',
+      builtin: true,
+      hidden: false,
+      poseUrl: 'https://raw.githubusercontent.com/anhao/ai-pose-gallery-zh/main/data/pose-zh.json',
+      portraitUrl: 'https://raw.githubusercontent.com/anhao/ai-pose-gallery-zh/main/data/portrait-zh.json',
+      enPosesUrl: 'https://raw.githubusercontent.com/anhao/ai-pose-gallery-zh/main/data/i18n/en/poses.json',
+      enTermsUrl: 'https://raw.githubusercontent.com/anhao/ai-pose-gallery-zh/main/data/i18n/en/terms.json',
+      thumbBase: 'https://ai-pose-gallery.anhao.app/'
+    }
+  ];
+
   const DEFAULT_POSE_PACKS = [
     {
       id: 'pack-demo-5',
@@ -2256,7 +2397,9 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       promptSequence: [],
       sequencePresets: [],
       activeSeqPresetId: '',
-      customSegmentTemplates: {}
+      customSegmentTemplates: {},
+      tplPageSize: 0,
+      externalSources: deepClone(DEFAULT_EXTERNAL_SOURCES)
     };
   }
 
@@ -2339,8 +2482,24 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     activeSeqCardId: '',
     openSeqChip: null,
     seqBatchField: 'character',
-    seqBatchVal: ''
+    seqBatchVal: '',
+    tplPage: { poses: 1, framings: 1, emotions: 1 },
+    tplSearch: { poses: '', framings: '', emotions: '' },
+    activeExtSourceId: 'src-apg-live',
+    extSubMode: 'poses',
+    extSfwOnly: true,
+    extSystemFilter: 'all',
+    extCatFilter: 'all',
+    extZoneFilter: 'all',
+    extHairFilter: 'all',
+    extSearch: '',
+    extPage: 1,
+    extAngleSel: {},
+    extShowAddForm: false,
+    extEditSourceId: '',
+    activeExtPose: null
   };
+  const extCatalogCache = {};
 
   function loadState() {
     try {
@@ -2370,6 +2529,8 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           if (!Array.isArray(config.sequencePresets)) config.sequencePresets = [];
           if (typeof config.activeSeqPresetId !== 'string') config.activeSeqPresetId = '';
           if (!config.customSegmentTemplates || typeof config.customSegmentTemplates !== 'object') config.customSegmentTemplates = {};
+          if (!Array.isArray(config.externalSources) || !config.externalSources.length) config.externalSources = deepClone(DEFAULT_EXTERNAL_SOURCES);
+          else if (!config.externalSources.some(s => s.id === 'src-apg-live')) config.externalSources.unshift(deepClone(DEFAULT_EXTERNAL_SOURCES[0]));
           config.llm = Object.assign({ engine: 'ollama', baseUrl: 'http://localhost:11434/v1', apiKey: '', model: '', temperature: 0.7, maxTokens: 2048 }, config.llm || {});
         }
         if (Array.isArray(parsed.characters) && parsed.characters.length) {
@@ -2622,7 +2783,13 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     if (segParts.length) pushFrag('character', segParts.join(sep));
 
     const packItem = getActivePackItem();
-    if (packItem) {
+    if (ui.activeExtPose && ui.activeExtPose.pose) {
+      pushFrag('poses', ui.activeExtPose.pose);
+      if (ui.activeExtPose.angle) pushFrag('framings', ui.activeExtPose.angle);
+      const emExt = config.templates.emotions.find(e => e.id === ui.activeEmotionId);
+      if (emExt) pushFrag('emotions', ui.promptMode === 'tags' ? (emExt.tags || emExt.text) : (ui.promptMode === 'short' ? (emExt.short || emExt.text) : emExt.text));
+      else if (ui.neutralFill) pushFrag('emotions', neutralDefaults.emotion);
+    } else if (packItem) {
       if (packItem.pose) pushFrag('poses', packItem.pose);
       else if (ui.neutralFill) pushFrag('poses', neutralDefaults.pose);
       if (packItem.angle) pushFrag('framings', packItem.angle);
@@ -2826,7 +2993,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     html += '<button class="btn xs subcat-add">' + escHtml(t('subcatAdd')) + '</button>';
     bar.innerHTML = html;
     bar.querySelectorAll('.subcat-chip').forEach(b => {
-      b.onclick = () => { ui.subcatFilter[sec] = b.dataset.subcat; renderWorkspace(); };
+      b.onclick = () => { ui.subcatFilter[sec] = b.dataset.subcat; if (ui.tplPage) ui.tplPage[sec] = 1; renderWorkspace(); };
     });
     bar.querySelector('.subcat-add').onclick = () => {
       const name = (prompt(t('subcatNamePrompt')) || '').trim();
@@ -4060,7 +4227,8 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       { id: 'all', label: t('subAllScene') },
       { id: 'poses', label: t('subPoses') },
       { id: 'framings', label: t('subFramings') },
-      { id: 'emotions', label: t('subEmotions') }
+      { id: 'emotions', label: t('subEmotions') },
+      { id: 'external', label: '🌐 Внешние каталоги' }
     ];
     tabsBar.innerHTML = subDefs.map(s =>
       '<button class="btn sm ' + (ui.sceneTab === s.id ? 'active' : '') + '" data-stab="' + s.id + '">' + escHtml(s.label) + '</button>'
@@ -4074,6 +4242,10 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     });
     container.appendChild(tabsBar);
 
+    if (ui.sceneTab === 'external') {
+      renderExternalCatalogsTab(container);
+      return;
+    }
     const groupsToShow = ui.sceneTab === 'all' ? ['poses', 'framings', 'emotions'] : [ui.sceneTab];
     groupsToShow.forEach(groupKey => {
       const titleKey = groupKey === 'poses' ? 'subPoses' : (groupKey === 'framings' ? 'subFramings' : 'subEmotions');
@@ -4089,6 +4261,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         ui.activeComboId = '';
         ui.activePackId = '';
         ui.activePackItemIdx = -1;
+        if (groupKey === 'poses') ui.activeExtPose = null;
         let nowActive = '';
         if (groupKey === 'poses') { ui.activePoseId = (ui.activePoseId === id ? '' : id); nowActive = ui.activePoseId; }
         else if (groupKey === 'framings') { ui.activeFramingId = (ui.activeFramingId === id ? '' : id); nowActive = ui.activeFramingId; }
@@ -4162,10 +4335,46 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       panel.appendChild(buildSubcatBar(groupKey, items));
       panel.appendChild(upBar);
 
-      // Cards grid with Reset Preview (↺) & Delete (🗑) on each card
+      // v4.1: Search + Universal Pagination for template subgroups
+      const filteredSub = filterBySubcat(groupKey, items);
+      const qStr = (ui.tplSearch[groupKey] || '').trim().toLowerCase();
+      const filteredAll = qStr
+        ? filteredSub.filter(it => ((it.label || '') + ' ' + (it.text || '') + ' ' + (it.tags || '')).toLowerCase().includes(qStr))
+        : filteredSub;
+      const pageSize = getEffectivePageSize();
+      const totalItems = filteredAll.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+      let curPage = Math.max(1, Math.min(totalPages, ui.tplPage[groupKey] || 1));
+      ui.tplPage[groupKey] = curPage;
+      const pageSlice = filteredAll.slice((curPage - 1) * pageSize, curPage * pageSize);
+
+      if (filteredSub.length > 6 || qStr) {
+        const sBar = document.createElement('div');
+        sBar.className = 'tpl-search-bar';
+        sBar.innerHTML =
+          '<input type="search" class="text-input tpl-q-in" style="flex:1 1 180px" placeholder="Поиск (' + filteredSub.length + ')..." value="' + escHtml(ui.tplSearch[groupKey] || '') + '" />' +
+          '<select class="select-input tpl-ps-sel" style="width:auto;padding:4px 7px;font-size:12px" title="Карточек на странице">' +
+            [8, 12, 16, 24].map(n => '<option value="' + n + '"' + (pageSize === n ? ' selected' : '') + '>' + n + ' / стр.</option>').join('') +
+          '</select>';
+        sBar.querySelector('.tpl-q-in').oninput = (e) => {
+          ui.tplSearch[groupKey] = e.target.value;
+          ui.tplPage[groupKey] = 1;
+          renderWorkspace();
+          const el = document.querySelector('.scene-sub-panel[data-scene-subgroup="' + groupKey + '"] .tpl-q-in');
+          if (el) { el.focus(); el.selectionStart = el.selectionEnd = el.value.length; }
+        };
+        sBar.querySelector('.tpl-ps-sel').onchange = (e) => {
+          config.tplPageSize = parseInt(e.target.value, 10) || 12;
+          ui.tplPage[groupKey] = 1;
+          saveState(); renderWorkspace();
+        };
+        panel.appendChild(sBar);
+      }
+
+      // Cards grid with Reset Preview (↺) & Delete (🗑) on each card (paginated!)
       const grid = document.createElement('div');
       grid.className = 'tpl-grid';
-      filterBySubcat(groupKey, items).forEach(item => {
+      pageSlice.forEach(item => {
         const card = document.createElement('div');
         card.className = 'tpl-card' + (item.id === activeId ? ' active' : '');
         card.dataset.tplCode = item.code;
@@ -4173,7 +4382,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
 
         let thumbHtml = '';
         if (item.preview) {
-          thumbHtml = '<img src="' + item.preview + '" alt="' + escHtml(item.label) + '" style="object-fit:' + escHtml(item.fit || 'cover') + '" />';
+          thumbHtml = '<img loading="lazy" decoding="async" src="' + item.preview + '" alt="' + escHtml(item.label) + '" style="object-fit:' + escHtml(item.fit || 'cover') + '" />';
         } else if (item.stick && typeof window.poseSvg === 'function') {
           thumbHtml = window.poseSvg(item.stick, 72, 'picon');
         } else {
@@ -4213,6 +4422,12 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         grid.appendChild(card);
       });
       panel.appendChild(grid);
+      if (totalPages > 1) {
+        panel.appendChild(buildPaginationBar(curPage, totalPages, totalItems, (nextP) => {
+          ui.tplPage[groupKey] = nextP;
+          renderWorkspace();
+        }, 'tpl-' + groupKey));
+      }
       panel.appendChild(buildPresetEditor(groupKey));
       container.appendChild(panel);
     });
@@ -4376,12 +4591,27 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           const parsed = JSON.parse(r.result);
           const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
           if (!arr) throw new Error('Invalid template JSON');
-          config.templates[groupKey] = assignSequentialCodes(arr.map((x, i) => ({
-            id: x.id || (groupKey + '_' + (i + 1)),
-            label: x.label || x.name || ('Item ' + (i + 1)),
-            text: x.text || x.prompt || '',
+          const mapped = arr.map((x, i) => ({
+            id: x.id || (groupKey + '_imp_' + Date.now().toString(36) + '_' + (i + 1)),
+            label: x.label || x.name || x.title || ('Item ' + (i + 1)),
+            text: x.text || x.prompt || x.pose || '',
             short: x.short || '', tags: x.tags || '', stick: x.stick || null, preview: x.preview || '', fit: x.fit || 'cover', subcat: x.subcat || ''
-          })));
+          }));
+          const doReplace = config.templates[groupKey].length > 0 && confirm('Импорт ' + mapped.length + ' элементов:\nНажмите «Отмена» — ДОПОЛНИТЬ текущие (рекомендуется, свои сохранятся).\nНажмите «ОК» — ЗАМЕНИТЬ весь список.');
+          if (doReplace) {
+            config.templates[groupKey] = assignSequentialCodes(mapped);
+          } else {
+            const existing = config.templates[groupKey] || [];
+            const seenTexts = new Set(existing.map(it => String(it.text || '').trim().toLowerCase()));
+            const seenIds = new Set(existing.map(it => it.id));
+            const toAdd = mapped.filter(it => {
+              const tKey = String(it.text || '').trim().toLowerCase();
+              if (seenIds.has(it.id) || (tKey && seenTexts.has(tKey))) return false;
+              seenIds.add(it.id); if (tKey) seenTexts.add(tKey);
+              return true;
+            });
+            config.templates[groupKey] = assignSequentialCodes(existing.concat(toAdd));
+          }
           if (SUBCAT_SECTIONS.includes(groupKey)) {
             if (!Array.isArray(parsed)) {
               // accept subcategories list or name-keyed map
@@ -5842,7 +6072,12 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     const ch = getActiveChar();
     const packItem = getActivePackItem();
     let poseObj = null, framingObj = null, emotionObj = null;
-    if (packItem) {
+    if (ui.activeExtPose && ui.activeExtPose.pose) {
+      poseObj = { id: ui.activeExtPose.id || 'ext_pose', label: ui.activeExtPose.label || 'Внешняя поза', subcat: '', text: ui.activeExtPose.pose };
+      if (ui.activeExtPose.angle) framingObj = { id: 'ext_ang', label: ui.activeExtPose.angleLabel || 'Ракурс', subcat: 'angles', text: ui.activeExtPose.angle };
+      const eExt = (config.templates.emotions || []).find(x => x.id === ui.activeEmotionId);
+      if (eExt) emotionObj = { id: eExt.id, label: eExt.label, subcat: eExt.subcat || '', text: eExt.text };
+    } else if (packItem) {
       if (packItem.pose) poseObj = { id: 'pack_pose', label: packItem.label || 'Поза из пака', subcat: 'pg_lora_train', text: packItem.pose };
       if (packItem.angle) framingObj = { id: 'pack_ang', label: packItem.label || 'Ракурс из пака', subcat: 'angles', text: packItem.angle };
       if (packItem.emotion) emotionObj = { id: 'pack_emo', label: packItem.label || 'Эмоция из пака', subcat: 'calm', text: packItem.emotion };
@@ -6556,6 +6791,693 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
 
     modal.classList.add('open');
     setTimeout(() => { const n = body.querySelector('#mCharName'); if (n) n.focus(); }, 60);
+  }
+
+
+  // =========================================================================
+  // Brandon Library v4.1 — Universal Pagination & External Catalogs Engine
+  // =========================================================================
+
+  function getEffectivePageSize() {
+    if (config.tplPageSize && [8, 12, 16, 24].includes(Number(config.tplPageSize))) return Number(config.tplPageSize);
+    return (typeof window !== 'undefined' && window.innerWidth <= 768) ? 8 : 12;
+  }
+
+  function buildPaginationBar(curPage, totalPages, totalItems, onPageChange, testIdPrefix) {
+    const bar = document.createElement('div');
+    bar.className = 'tpl-pagination-bar';
+    if (testIdPrefix) bar.dataset.pagId = testIdPrefix;
+    bar.innerHTML =
+      '<div class="row-inline">' +
+        '<button class="btn xs pag-prev-btn"' + (curPage <= 1 ? ' disabled' : '') + '>← Пред.</button>' +
+        '<span class="pag-info">Стр. <strong>' + curPage + '</strong> / ' + totalPages + ' (Всего: ' + totalItems + ')</span>' +
+        '<button class="btn xs pag-next-btn"' + (curPage >= totalPages ? ' disabled' : '') + '>След. →</button>' +
+      '</div>' +
+      '<div class="row-inline">' +
+        '<span style="font-size:11px;color:var(--mut)">Перейти:</span>' +
+        '<input type="number" class="text-input tpl-page-jump" min="1" max="' + totalPages + '" value="' + curPage + '" />' +
+      '</div>';
+    bar.querySelector('.pag-prev-btn').onclick = () => { if (curPage > 1) onPageChange(curPage - 1); };
+    bar.querySelector('.pag-next-btn').onclick = () => { if (curPage < totalPages) onPageChange(curPage + 1); };
+    const jump = bar.querySelector('.tpl-page-jump');
+    jump.onchange = () => {
+      const v = Math.max(1, Math.min(totalPages, parseInt(jump.value, 10) || 1));
+      if (v !== curPage) onPageChange(v);
+    };
+    return bar;
+  }
+
+  const APG_ANGLE_META = {
+    front: { short: 'Front', en: 'front view, eye-level camera' },
+    diag:  { short: '3/4',   en: 'three-quarter diagonal angle' },
+    side:  { short: 'Side',  en: 'side profile angle' },
+    high:  { short: 'High',  en: 'high-angle shot from above' },
+    low:   { short: 'Low',   en: 'low-angle shot from below' }
+  };
+  const APG_ANGLE_ORDER = ['front', 'diag', 'side', 'high', 'low'];
+  const APG_SYSTEM_LABELS = {
+    '全身单人・标准系': 'Полный рост · Стандарт (SFW)',
+    '上半身单人': 'По пояс / Портрет (SFW)',
+    '全身单人・性感系': 'Полный рост · Гламур',
+    '双人缠绵': 'Парные сцены'
+  };
+  const APG_SFW_SYSTEMS = new Set(['全身单人・标准系', '上半身单人']);
+  const APG_HAIR_LABELS = {
+    '短发': 'Короткие',
+    '中发': 'Средние',
+    '中长发': 'Ниже плеч',
+    '长发': 'Длинные'
+  };
+  const APG_ZONE_LABELS = {
+    '正脸参考': 'Лицо анфас',
+    '造型氛围': 'Образ и атмосфера'
+  };
+
+  function parseApgLiveData(posesRaw, portraitsRaw, enPoses, enTerms, thumbBase) {
+    const base = String(thumbBase || 'https://ai-pose-gallery.anhao.app/').replace(/\/+$/, '') + '/';
+    const groupMap = new Map();
+    (posesRaw || []).forEach(row => {
+      const idStr = String(row.id || '');
+      const us = idStr.lastIndexOf('_');
+      const gid = us > 0 ? idStr.slice(0, us) : idStr;
+      const angKey = us > 0 ? idStr.slice(us + 1) : 'front';
+      const enDesc = (enPoses && enPoses[gid]) || row['姿势名称'] || gid;
+      const catRaw = row['分类'] || '';
+      const catEn = (enTerms && enTerms[catRaw]) || catRaw;
+      const sysRaw = row['体系'] || '';
+      const meta = APG_ANGLE_META[angKey] || { short: angKey, en: angKey + ' angle' };
+      const thumb = row['缩略图'] ? (row['缩略图'].startsWith('http') ? row['缩略图'] : base + row['缩略图'].replace(/^\/+/, '')) : '';
+      const angEntry = {
+        id: angKey,
+        label: meta.short,
+        anglePrompt: meta.en,
+        text: enDesc + ', ' + meta.en,
+        preview: thumb
+      };
+      if (!groupMap.has(gid)) {
+        groupMap.set(gid, {
+          id: gid,
+          code: row['姿势编号'] || gid,
+          title: (row['姿势编号'] ? row['姿势编号'] + ' · ' : '') + enDesc,
+          basePrompt: enDesc,
+          system: sysRaw,
+          sfw: APG_SFW_SYSTEMS.has(sysRaw),
+          category: catEn || 'Pose',
+          searchHay: (idStr + ' ' + enDesc + ' ' + catEn + ' ' + (row['检索'] || '')).toLowerCase(),
+          angles: [angEntry]
+        });
+      } else {
+        groupMap.get(gid).angles.push(angEntry);
+      }
+    });
+    const poseGroups = Array.from(groupMap.values()).map(g => {
+      g.angles.sort((a, b) => {
+        const ia = APG_ANGLE_ORDER.indexOf(a.id);
+        const ib = APG_ANGLE_ORDER.indexOf(b.id);
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      });
+      return g;
+    });
+
+    const portraits = (portraitsRaw || []).map(row => {
+      const styleZh = row['发型名称'] || row['标题'] || row.id;
+      const styleEn = (enTerms && (enTerms[row['标题']] || enTerms[styleZh])) || styleZh;
+      const hairZh = row['发长'] || '';
+      const hairEn = (enTerms && enTerms[hairZh]) || hairZh;
+      const zoneZh = row['分区'] || '';
+      const thumb = row['缩略图'] ? (row['缩略图'].startsWith('http') ? row['缩略图'] : base + row['缩略图'].replace(/^\/+/, '')) : '';
+      return {
+        id: String(row.id || ''),
+        title: styleEn,
+        zone: zoneZh,
+        hair: hairZh,
+        prompt: (zoneZh === '正脸参考' ? 'Close-up front portrait reference, ' : 'Editorial portrait atmosphere, ') + styleEn + (hairEn ? ', ' + hairEn : ''),
+        preview: thumb,
+        searchHay: (String(row.id || '') + ' ' + styleEn + ' ' + styleZh + ' ' + hairZh + ' ' + zoneZh).toLowerCase()
+      };
+    });
+
+    return { kind: 'apg', poseGroups, portraits };
+  }
+
+  // Smart Universal Parser for any custom URL or local JSON catalog!
+  function parseExternalCatalogData(raw, source) {
+    if (!raw) throw new Error('Пустой JSON');
+    // Case 1: Raw AI Pose Gallery pose-zh.json array
+    if (Array.isArray(raw) && raw.length && raw[0]['姿势编号'] && raw[0]['体系']) {
+      return parseApgLiveData(raw, [], {}, {}, source.thumbBase || 'https://ai-pose-gallery.anhao.app/');
+    }
+    // Case 2: Raw AI Pose Gallery portrait-zh.json array
+    if (Array.isArray(raw) && raw.length && raw[0]['分区'] && raw[0]['发长']) {
+      return parseApgLiveData([], raw, {}, {}, source.thumbBase || 'https://ai-pose-gallery.anhao.app/');
+    }
+    // Case 3: Brandon Library pack / external-reference-pack / template-subgroup / simple array
+    const list = Array.isArray(raw) ? raw : (Array.isArray(raw.items) ? raw.items : (Array.isArray(raw.poses) ? raw.poses : null));
+    if (!list || !list.length) throw new Error('Не найден массив элементов (items / poses)');
+
+    const items = list.map((it, idx) => {
+      const title = String(it.title || it.label || it.name || ('Поза #' + (idx + 1))).trim();
+      const basePrompt = String(it.pose || it.text || it.prompt || title).trim();
+      const category = String(it.category || it.group || it.subcat || 'Каталог').trim();
+      const preview = String(it.preview || '').trim();
+      let angles = [];
+      if (Array.isArray(it.angles) && it.angles.length) {
+        angles = it.angles.map((a, ai) => {
+          const aid = String(a.id || a.angle || ('ang_' + ai));
+          const shortLbl = APG_ANGLE_META[a.angle]?.short || a.angle || a.label || ('#' + (ai + 1));
+          return {
+            id: aid,
+            label: shortLbl,
+            anglePrompt: String(a.angleEn || a.angle || '').trim(),
+            text: String(a.prompt || a.text || (basePrompt + (a.angleEn ? ', ' + a.angleEn : ''))).trim(),
+            preview: String(a.preview || preview || '').trim()
+          };
+        });
+      } else {
+        angles = [{
+          id: 'default',
+          label: 'Default',
+          anglePrompt: String(it.angle || '').trim(),
+          text: basePrompt,
+          preview
+        }];
+      }
+      return {
+        id: String(it.id || ('ext_' + idx)),
+        title,
+        basePrompt,
+        category,
+        sfw: true,
+        system: category,
+        searchHay: (title + ' ' + basePrompt + ' ' + category).toLowerCase(),
+        angles
+      };
+    });
+    return { kind: 'generic', items };
+  }
+
+  async function loadExternalSourceData(source, forceReload) {
+    if (!source) return;
+    const cached = extCatalogCache[source.id];
+    if (cached && cached.status === 'ready' && !forceReload) return;
+    if (source.type === 'local' && source.localData) {
+      try {
+        const parsed = parseExternalCatalogData(source.localData, source);
+        extCatalogCache[source.id] = { status: 'ready', data: parsed };
+      } catch (e) {
+        extCatalogCache[source.id] = { status: 'error', error: e.message };
+      }
+      renderWorkspace();
+      return;
+    }
+    extCatalogCache[source.id] = { status: 'loading' };
+    renderWorkspace();
+    try {
+      if (source.type === 'apg-live') {
+        const [rPose, rPort, rEnP, rEnT] = await Promise.all([
+          fetch(source.poseUrl).then(r => { if (!r.ok) throw new Error('pose HTTP ' + r.status); return r.json(); }),
+          fetch(source.portraitUrl).then(r => { if (!r.ok) throw new Error('portrait HTTP ' + r.status); return r.json(); }),
+          fetch(source.enPosesUrl).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+          fetch(source.enTermsUrl).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+        ]);
+        const parsed = parseApgLiveData(rPose, rPort, rEnP, rEnT, source.thumbBase);
+        extCatalogCache[source.id] = { status: 'ready', data: parsed };
+      } else {
+        const res = await fetch(source.jsonUrl);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const raw = await res.json();
+        const parsed = parseExternalCatalogData(raw, source);
+        extCatalogCache[source.id] = { status: 'ready', data: parsed };
+      }
+    } catch (err) {
+      extCatalogCache[source.id] = { status: 'error', error: err.message || 'Ошибка загрузки сети / CORS' };
+    }
+    renderWorkspace();
+  }
+
+  function applyExternalItemToPrompt(itemObj) {
+    ui.activeExtPose = itemObj;
+    ui.activePackId = '';
+    ui.activePackItemIdx = -1;
+    ui.activePoseId = '';
+    ui.activeComboId = '';
+    renderWorkspace();
+    showToast('Применено в промпт: ' + (itemObj.label || 'Внешняя поза'));
+  }
+
+  function saveExternalPoseToMyPoses(label, text, previewUrl) {
+    const added = addItemToLibraryTemplate('poses', label, text, '');
+    if (added && previewUrl && !added.preview) added.preview = previewUrl;
+    saveState();
+    showToast('Добавлено в «Мои позы»: ' + (added ? added.label : label));
+  }
+
+  function renderExternalCatalogsTab(container) {
+    const wrap = document.createElement('div');
+    wrap.className = 'ext-cat-wrap';
+    wrap.id = 'externalCatalogsPanel';
+
+    const visibleSources = (config.externalSources || []).filter(s => !s.hidden);
+    if (!visibleSources.some(s => s.id === ui.activeExtSourceId) && visibleSources.length) {
+      ui.activeExtSourceId = visibleSources[0].id;
+    }
+    const activeSrc = visibleSources.find(s => s.id === ui.activeExtSourceId) || visibleSources[0] || null;
+
+    // 1. Source Switcher & Manager Header Bar
+    const srcBar = document.createElement('div');
+    srcBar.className = 'ext-src-bar';
+    srcBar.innerHTML = '<span style="font-size:12px;color:var(--mut)">Источник:</span>';
+
+    visibleSources.forEach(src => {
+      const pill = document.createElement('button');
+      pill.className = 'pack-pill' + (activeSrc && activeSrc.id === src.id ? ' active' : '');
+      pill.dataset.extSrcId = src.id;
+      pill.textContent = src.name;
+      pill.onclick = () => {
+        ui.activeExtSourceId = src.id;
+        ui.extPage = 1;
+        ui.extSearch = '';
+        ui.extEditSourceId = '';
+        renderWorkspace();
+      };
+      srcBar.appendChild(pill);
+    });
+
+    const addBtn = document.createElement('button');
+    addBtn.className = 'btn xs primary';
+    addBtn.id = 'extAddSourceBtn';
+    addBtn.textContent = '+ Добавить источник';
+    addBtn.onclick = () => {
+      ui.extShowAddForm = !ui.extShowAddForm;
+      ui.extEditSourceId = '';
+      renderWorkspace();
+    };
+    srcBar.appendChild(addBtn);
+
+    if (activeSrc) {
+      const editBtn = document.createElement('button');
+      editBtn.className = 'btn xs';
+      editBtn.id = 'extEditSourceBtn';
+      editBtn.textContent = '✎ Редактировать';
+      editBtn.onclick = () => {
+        ui.extEditSourceId = (ui.extEditSourceId === activeSrc.id ? '' : activeSrc.id);
+        ui.extShowAddForm = false;
+        renderWorkspace();
+      };
+      srcBar.appendChild(editBtn);
+
+      if (!activeSrc.builtin) {
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn xs danger';
+        delBtn.id = 'extDelSourceBtn';
+        delBtn.textContent = '🗑 Удалить';
+        delBtn.onclick = () => {
+          const idx = config.externalSources.findIndex(x => x.id === activeSrc.id);
+          if (idx < 0) return;
+          const removed = config.externalSources.splice(idx, 1)[0];
+          delete extCatalogCache[removed.id];
+          ui.activeExtSourceId = config.externalSources[0]?.id || '';
+          saveState(); renderWorkspace();
+          showToast('Источник «' + removed.name + '» удалён', 'Отменить', () => {
+            config.externalSources.splice(idx, 0, removed);
+            ui.activeExtSourceId = removed.id;
+            saveState(); renderWorkspace();
+          }, 5000);
+        };
+        srcBar.appendChild(delBtn);
+      }
+    }
+    wrap.appendChild(srcBar);
+
+    // 2. Inline Add / Edit Source Form
+    if (ui.extShowAddForm || ui.extEditSourceId) {
+      const editing = ui.extEditSourceId ? config.externalSources.find(x => x.id === ui.extEditSourceId) : null;
+      const form = document.createElement('div');
+      form.className = 'ext-src-form';
+      form.id = 'extSourceForm';
+      const initType = editing ? editing.type : 'url';
+      form.innerHTML =
+        '<strong style="font-size:13px">' + (editing ? ('Редактировать источник: ' + escHtml(editing.name)) : 'Добавить новый внешний каталог') + '</strong>' +
+        '<div class="row-inline">' +
+          '<input type="text" class="text-input" id="extFName" style="flex:1 1 180px" placeholder="Название каталога" value="' + escHtml(editing ? editing.name : '') + '" />' +
+          '<input type="text" class="text-input" id="extFAuthor" style="flex:1 1 160px" placeholder="Автор (опционально)" value="' + escHtml(editing ? (editing.author || '') : '') + '" />' +
+          '<input type="text" class="text-input" id="extFSite" style="flex:1 1 180px" placeholder="Ссылка на автора / сайт (опц.)" value="' + escHtml(editing ? (editing.siteUrl || '') : '') + '" />' +
+        '</div>' +
+        (editing && editing.type === 'apg-live'
+          ? '<div class="row-inline"><input type="text" class="text-input" id="extFPoseUrl" style="flex:1 1 240px" placeholder="pose-zh.json URL" value="' + escHtml(editing.poseUrl || '') + '" />' +
+            '<input type="text" class="text-input" id="extFPortUrl" style="flex:1 1 240px" placeholder="portrait-zh.json URL" value="' + escHtml(editing.portraitUrl || '') + '" /></div>'
+          : '<div class="row-inline">' +
+              '<select class="select-input" id="extFType" style="width:auto">' +
+                '<option value="url"' + (initType === 'url' ? ' selected' : '') + '>URL JSON (GitHub Raw / сайт)</option>' +
+                '<option value="local"' + (initType === 'local' ? ' selected' : '') + '>Локальный JSON-файл</option>' +
+              '</select>' +
+              '<input type="text" class="text-input" id="extFJsonUrl" style="flex:1 1 240px;' + (initType === 'local' ? 'display:none' : '') + '" placeholder="https://.../catalog.json" value="' + escHtml(editing ? (editing.jsonUrl || '') : '') + '" />' +
+              '<input type="file" id="extFLocalFile" accept=".json,application/json" style="' + (initType === 'local' ? '' : 'display:none') + '" />' +
+            '</div>'
+        ) +
+        '<div class="row-inline">' +
+          '<button class="btn sm primary" id="extFSaveBtn">Сохранить источник</button>' +
+          (editing && editing.builtin ? '<button class="btn sm" id="extFResetBtn">Сбросить URL по умолчанию</button>' : '') +
+          '<button class="btn sm" id="extFCancelBtn">Отмена</button>' +
+        '</div>';
+
+      const typeSel = form.querySelector('#extFType');
+      let loadedLocalJson = editing && editing.localData ? editing.localData : null;
+      if (typeSel) {
+        typeSel.onchange = () => {
+          const isLoc = typeSel.value === 'local';
+          form.querySelector('#extFJsonUrl').style.display = isLoc ? 'none' : '';
+          form.querySelector('#extFLocalFile').style.display = isLoc ? '' : 'none';
+        };
+      }
+      const locIn = form.querySelector('#extFLocalFile');
+      if (locIn) {
+        locIn.onchange = () => {
+          const f = locIn.files && locIn.files[0]; if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              loadedLocalJson = JSON.parse(r.result);
+              if (!form.querySelector('#extFName').value.trim()) {
+                form.querySelector('#extFName').value = (loadedLocalJson.name || f.name.replace(/\.json$/i, ''));
+              }
+              showToast('Файл прочитан: ' + f.name);
+            } catch (err) { showToast('Ошибка JSON: ' + err.message); }
+          };
+          r.readAsText(f);
+        };
+      }
+      form.querySelector('#extFCancelBtn').onclick = () => { ui.extShowAddForm = false; ui.extEditSourceId = ''; renderWorkspace(); };
+      const resetB = form.querySelector('#extFResetBtn');
+      if (resetB && editing) {
+        resetB.onclick = () => {
+          Object.assign(editing, deepClone(DEFAULT_EXTERNAL_SOURCES[0]));
+          delete extCatalogCache[editing.id];
+          ui.extEditSourceId = '';
+          saveState(); renderWorkspace();
+          showToast('URL источника сброшены к оригинальным');
+        };
+      }
+      form.querySelector('#extFSaveBtn').onclick = () => {
+        const name = (form.querySelector('#extFName').value || '').trim();
+        if (!name) { showToast('Укажите название источника'); return; }
+        const author = (form.querySelector('#extFAuthor').value || '').trim();
+        const siteUrl = (form.querySelector('#extFSite').value || '').trim();
+        if (editing) {
+          editing.name = name; editing.author = author; editing.siteUrl = siteUrl;
+          if (editing.type === 'apg-live') {
+            editing.poseUrl = form.querySelector('#extFPoseUrl').value.trim();
+            editing.portraitUrl = form.querySelector('#extFPortUrl').value.trim();
+          } else {
+            editing.type = form.querySelector('#extFType').value;
+            editing.jsonUrl = form.querySelector('#extFJsonUrl').value.trim();
+            if (loadedLocalJson) editing.localData = loadedLocalJson;
+          }
+          delete extCatalogCache[editing.id];
+          ui.extEditSourceId = '';
+          saveState(); renderWorkspace();
+          loadExternalSourceData(editing, true);
+        } else {
+          const fType = form.querySelector('#extFType').value;
+          const jUrl = form.querySelector('#extFJsonUrl').value.trim();
+          if (fType === 'url' && !jUrl) { showToast('Укажите JSON URL'); return; }
+          if (fType === 'local' && !loadedLocalJson) { showToast('Выберите локальный .json файл'); return; }
+          const newSrc = {
+            id: 'extsrc_' + Date.now().toString(36),
+            name, author, siteUrl,
+            type: fType,
+            builtin: false,
+            hidden: false,
+            jsonUrl: jUrl,
+            localData: fType === 'local' ? loadedLocalJson : null
+          };
+          config.externalSources.push(newSrc);
+          ui.activeExtSourceId = newSrc.id;
+          ui.extShowAddForm = false;
+          ui.extPage = 1;
+          saveState(); renderWorkspace();
+          loadExternalSourceData(newSrc, true);
+        }
+      };
+      wrap.appendChild(form);
+    }
+
+    if (!activeSrc) { container.appendChild(wrap); return; }
+
+    // 3. Attribution Banner (credits original authors & links, zero third-party data in repo!)
+    const attr = document.createElement('div');
+    attr.className = 'ext-attr-banner';
+    attr.innerHTML =
+      '<div><strong>' + escHtml(activeSrc.name) + '</strong>' +
+        (activeSrc.author ? ' · Авторы: <span>' + escHtml(activeSrc.author) + '</span>' : '') +
+        (activeSrc.siteUrl ? ' · <a href="' + escHtml(activeSrc.siteUrl) + '" target="_blank" rel="noopener">' + escHtml(activeSrc.siteUrl.replace(/^https?:\/\//, '')) + '</a>' : '') +
+        (activeSrc.repoUrl ? ' · <a href="' + escHtml(activeSrc.repoUrl) + '" target="_blank" rel="noopener">GitHub</a>' : '') +
+        (activeSrc.licenseNote ? '<div style="font-size:11px;color:var(--mut);margin-top:2px">' + escHtml(activeSrc.licenseNote) + '</div>' : '') +
+      '</div>' +
+      '<button class="btn xs" id="extReloadSrcBtn">↻ Обновить</button>';
+    attr.querySelector('#extReloadSrcBtn').onclick = () => loadExternalSourceData(activeSrc, true);
+    wrap.appendChild(attr);
+
+    // Active External Pose indicator bar
+    if (ui.activeExtPose) {
+      const actBar = document.createElement('div');
+      actBar.className = 'ext-active-bar';
+      actBar.innerHTML =
+        '<span>✓ Активна внешняя поза: <strong>' + escHtml(ui.activeExtPose.label) + '</strong>' +
+          (ui.activeExtPose.angleLabel ? ' (' + escHtml(ui.activeExtPose.angleLabel) + ')' : '') + '</span>' +
+        '<button class="btn xs" id="clearExtPoseBtn">Сбросить</button>';
+      actBar.querySelector('#clearExtPoseBtn').onclick = () => { ui.activeExtPose = null; renderWorkspace(); };
+      wrap.appendChild(actBar);
+    }
+
+    // 4. Trigger lazy live load if not yet cached
+    const state = extCatalogCache[activeSrc.id];
+    if (!state) {
+      const loadBox = document.createElement('div');
+      loadBox.className = 'seq-empty';
+      loadBox.innerHTML = 'Загрузка каталога <strong>' + escHtml(activeSrc.name) + '</strong>...';
+      wrap.appendChild(loadBox);
+      container.appendChild(wrap);
+      loadExternalSourceData(activeSrc, false);
+      return;
+    }
+    if (state.status === 'loading') {
+      wrap.innerHTML += '<div class="seq-empty">Загрузка данных каталога по сети...</div>';
+      container.appendChild(wrap);
+      return;
+    }
+    if (state.status === 'error') {
+      const errBox = document.createElement('div');
+      errBox.className = 'llm-cors-box';
+      errBox.innerHTML = '<strong>Не удалось загрузить каталог:</strong> ' + escHtml(state.error) + ' <button class="btn xs" style="margin-left:8px" id="extRetryBtn">Повторить</button>';
+      errBox.querySelector('#extRetryBtn').onclick = () => loadExternalSourceData(activeSrc, true);
+      wrap.appendChild(errBox);
+      container.appendChild(wrap);
+      return;
+    }
+
+    const catData = state.data;
+    const pageSize = getEffectivePageSize();
+
+    // ---- Mode A: AI Pose Gallery (288 Pose Groups + 1,499 Portraits) ----
+    if (catData.kind === 'apg') {
+      const modeRow = document.createElement('div');
+      modeRow.className = 'ext-filters-bar';
+      modeRow.innerHTML =
+        '<button class="btn sm ' + (ui.extSubMode === 'poses' ? 'active' : '') + '" data-emode="poses">Позы (' + catData.poseGroups.length + ' групп)</button>' +
+        '<button class="btn sm ' + (ui.extSubMode === 'portraits' ? 'active' : '') + '" data-emode="portraits">Портреты (' + catData.portraits.length + ')</button>' +
+        '<input type="search" class="text-input" id="extSearchIn" style="flex:1 1 180px" placeholder="Поиск по каталогу..." value="' + escHtml(ui.extSearch) + '" />' +
+        '<select class="select-input" id="extPageSizeSel" style="width:auto;padding:4px 7px;font-size:12px">' +
+          [8, 12, 16, 24].map(n => '<option value="' + n + '"' + (pageSize === n ? ' selected' : '') + '>' + n + ' / стр.</option>').join('') +
+        '</select>';
+      modeRow.querySelectorAll('[data-emode]').forEach(b => {
+        b.onclick = () => { ui.extSubMode = b.dataset.emode; ui.extPage = 1; ui.extSearch = ''; renderWorkspace(); };
+      });
+      modeRow.querySelector('#extSearchIn').oninput = (e) => {
+        ui.extSearch = e.target.value; ui.extPage = 1; renderWorkspace();
+        const el = document.getElementById('extSearchIn'); if (el) { el.focus(); el.selectionStart = el.selectionEnd = el.value.length; }
+      };
+      modeRow.querySelector('#extPageSizeSel').onchange = (e) => {
+        config.tplPageSize = parseInt(e.target.value, 10) || 12; ui.extPage = 1; saveState(); renderWorkspace();
+      };
+      wrap.appendChild(modeRow);
+
+      if (ui.extSubMode === 'poses') {
+        const fRow = document.createElement('div');
+        fRow.className = 'ext-filters-bar';
+        const sysList = Array.from(new Set(catData.poseGroups.filter(g => !ui.extSfwOnly || g.sfw).map(g => g.system))).filter(Boolean);
+        fRow.innerHTML =
+          '<label class="row-inline" style="cursor:pointer;font-size:12px"><input type="checkbox" id="extSfwCb"' + (ui.extSfwOnly ? ' checked' : '') + ' /><span>Только стандартные (SFW)</span></label>' +
+          '<select class="select-input" id="extSysSel" style="width:auto;font-size:12px">' +
+            '<option value="all">Все системы</option>' +
+            sysList.map(s => '<option value="' + escHtml(s) + '"' + (ui.extSystemFilter === s ? ' selected' : '') + '>' + escHtml(APG_SYSTEM_LABELS[s] || s) + '</option>').join('') +
+          '</select>';
+        fRow.querySelector('#extSfwCb').onchange = (e) => { ui.extSfwOnly = e.target.checked; ui.extSystemFilter = 'all'; ui.extPage = 1; renderWorkspace(); };
+        fRow.querySelector('#extSysSel').onchange = (e) => { ui.extSystemFilter = e.target.value; ui.extPage = 1; renderWorkspace(); };
+        wrap.appendChild(fRow);
+
+        const q = ui.extSearch.trim().toLowerCase();
+        const filtered = catData.poseGroups.filter(g => {
+          if (ui.extSfwOnly && !g.sfw) return false;
+          if (ui.extSystemFilter !== 'all' && g.system !== ui.extSystemFilter) return false;
+          if (q && !g.searchHay.includes(q)) return false;
+          return true;
+        });
+        renderPaginatedExternalPoseGrid(wrap, filtered, activeSrc.name, pageSize);
+      } else {
+        const fRow = document.createElement('div');
+        fRow.className = 'ext-filters-bar';
+        fRow.innerHTML =
+          '<select class="select-input" id="extZoneSel" style="width:auto;font-size:12px">' +
+            '<option value="all">Все зоны</option>' +
+            Object.keys(APG_ZONE_LABELS).map(z => '<option value="' + escHtml(z) + '"' + (ui.extZoneFilter === z ? ' selected' : '') + '>' + escHtml(APG_ZONE_LABELS[z]) + '</option>').join('') +
+          '</select>' +
+          '<select class="select-input" id="extHairSel" style="width:auto;font-size:12px">' +
+            '<option value="all">Любая длина волос</option>' +
+            Object.keys(APG_HAIR_LABELS).map(h => '<option value="' + escHtml(h) + '"' + (ui.extHairFilter === h ? ' selected' : '') + '>' + escHtml(APG_HAIR_LABELS[h]) + '</option>').join('') +
+          '</select>';
+        fRow.querySelector('#extZoneSel').onchange = (e) => { ui.extZoneFilter = e.target.value; ui.extPage = 1; renderWorkspace(); };
+        fRow.querySelector('#extHairSel').onchange = (e) => { ui.extHairFilter = e.target.value; ui.extPage = 1; renderWorkspace(); };
+        wrap.appendChild(fRow);
+
+        const q = ui.extSearch.trim().toLowerCase();
+        const filtered = catData.portraits.filter(pt => {
+          if (ui.extZoneFilter !== 'all' && pt.zone !== ui.extZoneFilter) return false;
+          if (ui.extHairFilter !== 'all' && pt.hair !== ui.extHairFilter) return false;
+          if (q && !pt.searchHay.includes(q)) return false;
+          return true;
+        });
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        ui.extPage = Math.max(1, Math.min(totalPages, ui.extPage || 1));
+        const slice = filtered.slice((ui.extPage - 1) * pageSize, ui.extPage * pageSize);
+
+        const grid = document.createElement('div');
+        grid.className = 'ext-grid';
+        slice.forEach(pt => {
+          const isAct = ui.activeExtPose && ui.activeExtPose.id === pt.id;
+          const card = document.createElement('div');
+          card.className = 'ext-card' + (isAct ? ' active' : '');
+          card.innerHTML =
+            '<div class="ext-thumb-box">' +
+              (pt.preview ? '<img loading="lazy" decoding="async" src="' + escHtml(pt.preview) + '" alt="' + escHtml(pt.title) + '" />' : '<span>✦</span>') +
+            '</div>' +
+            '<div class="ext-card-body">' +
+              '<div class="ext-card-title">' + escHtml(pt.title) + '</div>' +
+              '<div class="ext-card-prompt">' + escHtml(pt.prompt) + '</div>' +
+              '<div class="ext-card-actions">' +
+                '<button class="btn xs primary ext-apply-btn">Применить</button>' +
+                '<button class="btn xs ext-save-my-btn">+ В мои позы</button>' +
+              '</div>' +
+            '</div>';
+          card.onclick = () => applyExternalItemToPrompt({ id: pt.id, label: pt.title, pose: pt.prompt, angle: '', angleLabel: '', sourceName: activeSrc.name });
+          card.querySelector('.ext-save-my-btn').onclick = (e) => { e.stopPropagation(); saveExternalPoseToMyPoses(pt.title, pt.prompt, pt.preview); };
+          grid.appendChild(card);
+        });
+        wrap.appendChild(grid);
+        if (totalPages > 1) {
+          wrap.appendChild(buildPaginationBar(ui.extPage, totalPages, total, (p) => { ui.extPage = p; renderWorkspace(); }, 'ext-portraits'));
+        }
+      }
+    } else {
+      // ---- Mode B: Generic / Custom External Catalog (URL or Local JSON) ----
+      const searchRow = document.createElement('div');
+      searchRow.className = 'ext-filters-bar';
+      searchRow.innerHTML =
+        '<input type="search" class="text-input" id="extSearchIn" style="flex:1 1 200px" placeholder="Поиск (' + catData.items.length + ')..." value="' + escHtml(ui.extSearch) + '" />' +
+        '<select class="select-input" id="extPageSizeSel" style="width:auto;padding:4px 7px;font-size:12px">' +
+          [8, 12, 16, 24].map(n => '<option value="' + n + '"' + (pageSize === n ? ' selected' : '') + '>' + n + ' / стр.</option>').join('') +
+        '</select>';
+      searchRow.querySelector('#extSearchIn').oninput = (e) => {
+        ui.extSearch = e.target.value; ui.extPage = 1; renderWorkspace();
+        const el = document.getElementById('extSearchIn'); if (el) { el.focus(); el.selectionStart = el.selectionEnd = el.value.length; }
+      };
+      searchRow.querySelector('#extPageSizeSel').onchange = (e) => {
+        config.tplPageSize = parseInt(e.target.value, 10) || 12; ui.extPage = 1; saveState(); renderWorkspace();
+      };
+      wrap.appendChild(searchRow);
+
+      const q = ui.extSearch.trim().toLowerCase();
+      const filtered = q ? catData.items.filter(it => it.searchHay.includes(q)) : catData.items;
+      renderPaginatedExternalPoseGrid(wrap, filtered, activeSrc.name, pageSize);
+    }
+
+    container.appendChild(wrap);
+  }
+
+  function renderPaginatedExternalPoseGrid(wrap, items, sourceName, pageSize) {
+    const total = items.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    ui.extPage = Math.max(1, Math.min(totalPages, ui.extPage || 1));
+    const slice = items.slice((ui.extPage - 1) * pageSize, ui.extPage * pageSize);
+
+    if (!slice.length) {
+      wrap.innerHTML += '<div class="seq-empty">Ничего не найдено по текущему фильтру.</div>';
+      return;
+    }
+
+    const grid = document.createElement('div');
+    grid.className = 'ext-grid';
+    slice.forEach(group => {
+      const angles = group.angles || [];
+      const curAngId = ui.extAngleSel[group.id] || (angles[0] ? angles[0].id : '');
+      const curAng = angles.find(a => a.id === curAngId) || angles[0] || { id: 'default', label: '', anglePrompt: '', text: group.basePrompt, preview: '' };
+      const isAct = ui.activeExtPose && ui.activeExtPose.id === group.id;
+
+      const card = document.createElement('div');
+      card.className = 'ext-card' + (isAct ? ' active' : '');
+      card.dataset.extGroupId = group.id;
+      card.innerHTML =
+        '<div class="ext-thumb-box">' +
+          (curAng.preview ? '<img loading="lazy" decoding="async" src="' + escHtml(curAng.preview) + '" alt="' + escHtml(group.title) + '" />' : '<span style="opacity:.5">✦</span>') +
+        '</div>' +
+        '<div class="ext-card-body">' +
+          '<div class="ext-card-title">' + escHtml(group.title) + '</div>' +
+          (angles.length > 1
+            ? '<div class="ext-angle-row">' +
+                angles.map(a => '<button class="ext-angle-pill' + (a.id === curAng.id ? ' active' : '') + '" data-ang="' + escHtml(a.id) + '">' + escHtml(a.label) + '</button>').join('') +
+              '</div>'
+            : '') +
+          '<div class="ext-card-prompt">' + escHtml(curAng.text) + '</div>' +
+          '<div class="ext-card-actions">' +
+            '<button class="btn xs primary ext-apply-btn">Применить</button>' +
+            '<button class="btn xs ext-save-my-btn">+ В мои позы</button>' +
+          '</div>' +
+        '</div>';
+
+      card.querySelectorAll('.ext-angle-pill').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          ui.extAngleSel[group.id] = btn.dataset.ang;
+          const nextA = angles.find(a => a.id === btn.dataset.ang) || curAng;
+          const img = card.querySelector('.ext-thumb-box img');
+          if (img && nextA.preview) img.src = nextA.preview;
+          const prEl = card.querySelector('.ext-card-prompt');
+          if (prEl) prEl.textContent = nextA.text;
+          card.querySelectorAll('.ext-angle-pill').forEach(x => x.classList.toggle('active', x.dataset.ang === nextA.id));
+          if (ui.activeExtPose && ui.activeExtPose.id === group.id) {
+            applyExternalItemToPrompt({ id: group.id, label: group.title, pose: group.basePrompt, angle: nextA.anglePrompt, angleLabel: nextA.label, sourceName });
+          }
+        };
+      });
+      card.onclick = () => {
+        const selId = ui.extAngleSel[group.id] || curAng.id;
+        const a = angles.find(x => x.id === selId) || curAng;
+        applyExternalItemToPrompt({ id: group.id, label: group.title, pose: group.basePrompt, angle: a.anglePrompt, angleLabel: a.label, sourceName });
+      };
+      card.querySelector('.ext-save-my-btn').onclick = (e) => {
+        e.stopPropagation();
+        const selId = ui.extAngleSel[group.id] || curAng.id;
+        const a = angles.find(x => x.id === selId) || curAng;
+        saveExternalPoseToMyPoses(group.title + (a.label ? ' · ' + a.label : ''), a.text, a.preview);
+      };
+      grid.appendChild(card);
+    });
+    wrap.appendChild(grid);
+
+    if (totalPages > 1) {
+      wrap.appendChild(buildPaginationBar(ui.extPage, totalPages, total, (p) => { ui.extPage = p; renderWorkspace(); }, 'ext-poses'));
+    }
   }
 
   function initEvents() {
