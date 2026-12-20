@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Brandon Library v4.1 — Offline Character Prompt Studio + Local LLM + External Catalogs</title>
+<title>Brandon Library v4.2 — Offline Character Prompt Studio + Local LLM + Prompt Order</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23141520%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 font-size=%2716%27 fill=%27%23b9a7ff%27%3E✦%3C/text%3E%3C/svg%3E" />
 <style>
 /* Brandon Library v3 (Editable Edition) — Styles */
@@ -1517,6 +1517,105 @@ body.mobile-adapt .mob-float-pill { display: flex !important; }
   font-size: 12px;
 }
 
+
+/* ===== Brandon Library v4.2 — Collapsible Prompt Assembly Order & Model Presets ===== */
+.po-panel {
+  border: 1px solid rgba(185,167,255,.28);
+  background: rgba(185,167,255,.045);
+  border-radius: calc(var(--radius) - 2px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.po-toggle-bar {
+  width: 100%;
+  border: none;
+  background: rgba(255,255,255,.03);
+  color: var(--tx);
+  padding: 9px 11px;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background .16s;
+}
+.po-toggle-bar:hover { background: rgba(185,167,255,.11); }
+.po-active-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 99px;
+  border: 1px solid rgba(185,167,255,.42);
+  background: rgba(185,167,255,.16);
+  color: #e9d5ff;
+}
+.po-body {
+  padding: 10px 11px 11px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.po-preset-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.po-desc {
+  font-size: 11.5px;
+  color: var(--mut);
+  line-height: 1.4;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(0,0,0,.22);
+  border: 1px solid var(--line);
+}
+.po-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.po-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.035);
+  transition: border-color .15s, background .15s, opacity .15s;
+}
+.po-row:hover { border-color: rgba(255,255,255,.24); }
+.po-row.is-off { opacity: .48; }
+.po-row.dragging { opacity: .4; }
+.po-row.drag-over { border-color: #6fd6c4; box-shadow: 0 -2px 0 #6fd6c4; }
+.po-row-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+.po-drag-grip { color: var(--mut); cursor: grab; user-select: none; font-size: 13px; }
+.po-slot-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.po-slot-num { font-size: 11px; color: var(--mut); font-weight: 700; min-width: 16px; }
+.po-slot-lbl { font-size: 12px; font-weight: 600; color: var(--tx); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.po-row-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.po-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+
 </style>
 </head>
 <body class="pc-mode">
@@ -1527,7 +1626,7 @@ body.mobile-adapt .mob-float-pill { display: flex !important; }
       <div class="brand-wrap">
         <button class="btn sm menu-btn-mobile" id="menuBtn">☰ Персонажи</button>
         <div class="brand-titles">
-          <h1><span id="appTitleText">Brandon Library v4.1</span><button class="btn xs edit-only" id="editTitleBtn" title="Rename">✎</button></h1>
+          <h1><span id="appTitleText">Brandon Library v4.2</span><button class="btn xs edit-only" id="editTitleBtn" title="Rename">✎</button></h1>
           <div class="subtitle" id="appSubtitleText">Редактируемая офлайн-библиотека персонажей и конструктор промтов</div>
         </div>
       </div>
@@ -1626,7 +1725,7 @@ body.mobile-adapt .mob-float-pill { display: flex !important; }
 /* Brandon Library v3 — RU / EN / 中文 UI Localization */
 window.I18N = {
   ru: {
-    appTitle: 'Brandon Library v4.1',
+    appTitle: 'Brandon Library v4.2',
     blockLlmStudio: '✦ Локальная LLM-студия',
     blockPromptSequence: 'Последовательность промптов',
     appSubtitle: 'Редактируемая офлайн-библиотека персонажей и конструктор промтов',
@@ -1781,7 +1880,7 @@ window.I18N = {
     noSelection: 'Сначала отметьте хотя бы одного персонажа галочкой.'
   },
   en: {
-    appTitle: 'Brandon Library v4.1',
+    appTitle: 'Brandon Library v4.2',
     blockLlmStudio: '✦ Local LLM Studio',
     blockPromptSequence: 'Prompt Sequence',
     appSubtitle: 'Editable offline character gallery & generator-agnostic prompt studio',
@@ -1934,7 +2033,7 @@ window.I18N = {
     noSelection: 'Select at least one character first.'
   },
   zh: {
-    appTitle: 'Brandon Library v4.1',
+    appTitle: 'Brandon Library v4.2',
     blockLlmStudio: '✦ 本地 LLM 工作室',
     blockPromptSequence: '提示词序列',
     appSubtitle: '可编辑离线角色库与通用提示词构建器',
@@ -2228,6 +2327,64 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     }
   ];
 
+  const PROMPT_ORDER_SLOTS = [
+    { key: 'pre',        label: 'Пре-обёртка (Pre-wrapper)',         colorGroup: 'preWrappers' },
+    { key: 'framing',    label: 'План и ракурс (Framing / Camera)',  colorGroup: 'framings' },
+    { key: 'pose',       label: 'Поза (вкл. Внешний каталог)',       colorGroup: 'poses' },
+    { key: 'emotion',    label: 'Эмоция и взгляд',                   colorGroup: 'emotions' },
+    { key: 'character',  label: 'Персонаж (сегменты / описание)',    colorGroup: 'character' },
+    { key: 'background', label: 'Фон / Локация',                     colorGroup: 'raw' },
+    { key: 'post',       label: 'Пост-обёртка / Стиль и свет',       colorGroup: 'postWrappers' }
+  ];
+
+  const DEFAULT_PROMPT_ORDER_PRESETS = [
+    {
+      id: 'po-classic',
+      name: 'Классический (по умолчанию)',
+      desc: 'Стандартный порядок Brandon Library: персонаж и фон сначала, затем поза, ракурс и эмоция.',
+      builtin: true,
+      separator: 'auto',
+      order: ['pre', 'character', 'background', 'pose', 'framing', 'emotion', 'post'],
+      enabled: { pre: true, character: true, background: true, pose: true, framing: true, emotion: true, post: true }
+    },
+    {
+      id: 'po-flux-qwen',
+      name: 'Flux / Qwen / HiDream (Поза и кадр в начале)',
+      desc: 'Задаёт композицию, ракурс и позу в первых словах промпта — современные DiT-модели точнее держат кадр и движение.',
+      builtin: true,
+      separator: ', ',
+      order: ['pre', 'framing', 'pose', 'character', 'emotion', 'background', 'post'],
+      enabled: { pre: true, framing: true, pose: true, character: true, emotion: true, background: true, post: true }
+    },
+    {
+      id: 'po-sdxl-pony',
+      name: 'SDXL / Pony / Illustrious (приоритет первых 75 токенов)',
+      desc: 'Выносит тип кадра, ядро персонажа и позу в начало, чтобы ключевые признаки попали в первый токен-чанк CLIP.',
+      builtin: true,
+      separator: ', ',
+      order: ['pre', 'framing', 'character', 'pose', 'emotion', 'background', 'post'],
+      enabled: { pre: true, framing: true, character: true, pose: true, emotion: true, background: true, post: true }
+    },
+    {
+      id: 'po-director',
+      name: 'Режиссёрский (Сцена → Действие → Персонаж)',
+      desc: 'Сначала камера и локация, затем действие и герой — удобно для атмосферных сюжетных сцен.',
+      builtin: true,
+      separator: '. ',
+      order: ['pre', 'framing', 'background', 'pose', 'character', 'emotion', 'post'],
+      enabled: { pre: true, framing: true, background: true, pose: true, character: true, emotion: true, post: true }
+    },
+    {
+      id: 'po-video',
+      name: 'Видео-генерация (Wan / LTX / MiniMax / Kling)',
+      desc: 'Кинематографичный поток через точку: движение камеры и действие в начале, затем герой, эмоция и окружение.',
+      builtin: true,
+      separator: '. ',
+      order: ['pre', 'framing', 'pose', 'character', 'emotion', 'background', 'post'],
+      enabled: { pre: true, framing: true, pose: true, character: true, emotion: true, background: true, post: true }
+    }
+  ];
+
   const DEFAULT_EXTERNAL_SOURCES = [
     {
       id: 'src-apg-live',
@@ -2399,7 +2556,10 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       activeSeqPresetId: '',
       customSegmentTemplates: {},
       tplPageSize: 0,
-      externalSources: deepClone(DEFAULT_EXTERNAL_SOURCES)
+      externalSources: deepClone(DEFAULT_EXTERNAL_SOURCES),
+      promptOrderPresets: deepClone(DEFAULT_PROMPT_ORDER_PRESETS),
+      activePromptOrderId: 'po-classic',
+      promptOrderExpanded: false
     };
   }
 
@@ -2530,6 +2690,16 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           if (typeof config.activeSeqPresetId !== 'string') config.activeSeqPresetId = '';
           if (!config.customSegmentTemplates || typeof config.customSegmentTemplates !== 'object') config.customSegmentTemplates = {};
           if (!Array.isArray(config.externalSources) || !config.externalSources.length) config.externalSources = deepClone(DEFAULT_EXTERNAL_SOURCES);
+          if (!Array.isArray(config.promptOrderPresets) || !config.promptOrderPresets.length) {
+            config.promptOrderPresets = deepClone(DEFAULT_PROMPT_ORDER_PRESETS);
+          } else {
+            DEFAULT_PROMPT_ORDER_PRESETS.forEach(dp => {
+              if (!config.promptOrderPresets.some(x => x.id === dp.id)) config.promptOrderPresets.push(deepClone(dp));
+            });
+          }
+          if (!config.activePromptOrderId || !config.promptOrderPresets.some(x => x.id === config.activePromptOrderId)) {
+            config.activePromptOrderId = 'po-classic';
+          }
           else if (!config.externalSources.some(s => s.id === 'src-apg-live')) config.externalSources.unshift(deepClone(DEFAULT_EXTERNAL_SOURCES[0]));
           config.llm = Object.assign({ engine: 'ollama', baseUrl: 'http://localhost:11434/v1', apiKey: '', model: '', temperature: 0.7, maxTokens: 2048 }, config.llm || {});
         }
@@ -2713,121 +2883,134 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     if (promptF) root.style.setProperty('--font-prompt', promptF);
   }
 
-  // Prompt Assembly returning structured colored fragments (and clean plain text)
+  function getActivePromptOrderPreset() {
+    const list = (config.promptOrderPresets && config.promptOrderPresets.length) ? config.promptOrderPresets : DEFAULT_PROMPT_ORDER_PRESETS;
+    return list.find(p => p.id === config.activePromptOrderId) || list[0];
+  }
+
+  function resolvePromptJoiner(preset) {
+    const sep = preset && preset.separator ? preset.separator : 'auto';
+    if (sep === 'auto') return ui.promptMode === 'tags' ? ', ' : ' ';
+    return sep;
+  }
+
+  // Prompt Assembly returning structured colored fragments ordered by active Prompt Order preset
   function buildPromptFragments() {
     const ch = getActiveChar();
     if (!ch) return [];
-    const frags = [];
-    const pushFrag = (group, text) => {
+    const preset = getActivePromptOrderPreset();
+    const order = (preset && Array.isArray(preset.order) && preset.order.length) ? preset.order : DEFAULT_PROMPT_ORDER_PRESETS[0].order;
+    const enabled = (preset && preset.enabled) ? preset.enabled : {};
+    const slots = {};
+    const setSlot = (slotKey, group, text) => {
       const clean = (text || '').replace(/\*\*/g, '').trim();
-      if (clean) frags.push({ group, text: clean, color: getGroupColor(group) });
+      if (clean) slots[slotKey] = { group, text: clean, color: getGroupColor(group) };
     };
 
     if (ch.unsegmented) {
       if (!ch.rawAllowModify) {
-        pushFrag('raw', ch.rawPrompt || '');
-        return frags;
+        const clean = (ch.rawPrompt || '').replace(/\*\*/g, '').trim();
+        return clean ? [{ group: 'raw', text: clean, color: getGroupColor('raw') }] : [];
       }
       if (ui.preEnabled && isGroupActiveForCurrentChar('preWrappers')) {
         const pre = config.templates.preWrappers.find(w => w.id === ui.activePreId);
-        if (pre) pushFrag('preWrappers', pre.text);
+        if (pre) setSlot('pre', 'preWrappers', pre.text);
       }
-      pushFrag('raw', ch.rawPrompt || '');
+      setSlot('character', 'raw', ch.rawPrompt || '');
       const packItemRaw = getActivePackItem();
       if (isGroupActiveForCurrentChar('poses')) {
-        if (packItemRaw && packItemRaw.pose) pushFrag('poses', packItemRaw.pose);
-        else { const pose = config.templates.poses.find(p => p.id === ui.activePoseId); if (pose) pushFrag('poses', pose.text); }
+        if (ui.activeExtPose && ui.activeExtPose.pose) setSlot('pose', 'poses', ui.activeExtPose.pose);
+        else if (packItemRaw && packItemRaw.pose) setSlot('pose', 'poses', packItemRaw.pose);
+        else { const pose = config.templates.poses.find(p => p.id === ui.activePoseId); if (pose) setSlot('pose', 'poses', pose.text); }
       }
       if (isGroupActiveForCurrentChar('framings')) {
-        if (packItemRaw && packItemRaw.angle) pushFrag('framings', packItemRaw.angle);
-        else { const fr = config.templates.framings.find(f => f.id === ui.activeFramingId); if (fr) pushFrag('framings', fr.text); }
+        if (ui.activeExtPose && ui.activeExtPose.angle) setSlot('framing', 'framings', ui.activeExtPose.angle);
+        else if (packItemRaw && packItemRaw.angle) setSlot('framing', 'framings', packItemRaw.angle);
+        else { const fr = config.templates.framings.find(f => f.id === ui.activeFramingId); if (fr) setSlot('framing', 'framings', fr.text); }
       }
       if (isGroupActiveForCurrentChar('emotions')) {
-        if (packItemRaw && packItemRaw.emotion) pushFrag('emotions', packItemRaw.emotion);
-        else { const em = config.templates.emotions.find(e => e.id === ui.activeEmotionId); if (em) pushFrag('emotions', em.text); }
+        if (packItemRaw && packItemRaw.emotion) setSlot('emotion', 'emotions', packItemRaw.emotion);
+        else { const em = config.templates.emotions.find(e => e.id === ui.activeEmotionId); if (em) setSlot('emotion', 'emotions', em.text); }
       }
       if (ui.postEnabled && isGroupActiveForCurrentChar('postWrappers')) {
         const post = config.templates.postWrappers.find(w => w.id === ui.activePostId);
-        if (post) pushFrag('postWrappers', post.text);
+        if (post) setSlot('post', 'postWrappers', post.text);
       }
-      return frags;
-    }
-
-    // Standard segmented character
-    if (ui.preEnabled) {
-      const pre = config.templates.preWrappers.find(w => w.id === ui.activePreId);
-      if (pre) pushFrag('preWrappers', pre.text);
-    }
-
-    const neutralDefaults = {
-      pose: 'Natural relaxed standing pose.',
-      framing: 'Medium full shot, eye-level camera.',
-      emotion: 'Calm natural expression.',
-      background: 'Clean neutral studio background, soft diffused lighting.'
-    };
-
-    const segParts = [];
-    (ch.segments || []).forEach(seg => {
-      if (seg.enabled === false) return;
-      if (seg.key === 'gender' && ch.subgroup === UNGROUPED_ID) return;
-      let val = ui.promptMode === 'full' ? seg.text : (ui.promptMode === 'short' ? (seg.short || seg.text) : (seg.tags || seg.short || seg.text));
-      val = (val || '').replace(/\*\*/g, '').trim();
-      if (!val && ui.skipEmpty) return;
-      if (val) segParts.push(val);
-    });
-    const bgVal = ui.promptMode === 'tags' ? (ch.background_tags || ch.background) : (ui.promptMode === 'short' ? (ch.background_short || ch.background) : ch.background);
-    if (bgVal && bgVal.trim()) segParts.push(bgVal.trim());
-    else if (ui.neutralFill) segParts.push(neutralDefaults.background);
-
-    const sep = ui.promptMode === 'tags' ? ', ' : ' ';
-    if (segParts.length) pushFrag('character', segParts.join(sep));
-
-    const packItem = getActivePackItem();
-    if (ui.activeExtPose && ui.activeExtPose.pose) {
-      pushFrag('poses', ui.activeExtPose.pose);
-      if (ui.activeExtPose.angle) pushFrag('framings', ui.activeExtPose.angle);
-      const emExt = config.templates.emotions.find(e => e.id === ui.activeEmotionId);
-      if (emExt) pushFrag('emotions', ui.promptMode === 'tags' ? (emExt.tags || emExt.text) : (ui.promptMode === 'short' ? (emExt.short || emExt.text) : emExt.text));
-      else if (ui.neutralFill) pushFrag('emotions', neutralDefaults.emotion);
-    } else if (packItem) {
-      if (packItem.pose) pushFrag('poses', packItem.pose);
-      else if (ui.neutralFill) pushFrag('poses', neutralDefaults.pose);
-      if (packItem.angle) pushFrag('framings', packItem.angle);
-      else if (ui.neutralFill) pushFrag('framings', neutralDefaults.framing);
-      if (packItem.emotion) pushFrag('emotions', packItem.emotion);
-      else if (ui.neutralFill) pushFrag('emotions', neutralDefaults.emotion);
     } else {
-      const pose = config.templates.poses.find(p => p.id === ui.activePoseId);
-      if (pose) {
-        pushFrag('poses', ui.promptMode === 'tags' ? (pose.tags || pose.text) : (ui.promptMode === 'short' ? (pose.short || pose.text) : pose.text));
-      } else if (ui.neutralFill) {
-        pushFrag('poses', neutralDefaults.pose);
+      // Standard segmented character
+      if (ui.preEnabled) {
+        const pre = config.templates.preWrappers.find(w => w.id === ui.activePreId);
+        if (pre) setSlot('pre', 'preWrappers', pre.text);
       }
 
-      const fr = config.templates.framings.find(f => f.id === ui.activeFramingId);
-      if (fr) {
-        pushFrag('framings', ui.promptMode === 'tags' ? (fr.tags || fr.text) : (ui.promptMode === 'short' ? (fr.short || fr.text) : fr.text));
-      } else if (ui.neutralFill) {
-        pushFrag('framings', neutralDefaults.framing);
+      const neutralDefaults = {
+        pose: 'Natural relaxed standing pose.',
+        framing: 'Medium full shot, eye-level camera.',
+        emotion: 'Calm natural expression.',
+        background: 'Clean neutral studio background, soft diffused lighting.'
+      };
+
+      const segParts = [];
+      (ch.segments || []).forEach(seg => {
+        if (seg.enabled === false) return;
+        if (seg.key === 'gender' && ch.subgroup === UNGROUPED_ID) return;
+        let val = ui.promptMode === 'full' ? seg.text : (ui.promptMode === 'short' ? (seg.short || seg.text) : (seg.tags || seg.short || seg.text));
+        val = (val || '').replace(/\*\*/g, '').trim();
+        if (!val && ui.skipEmpty) return;
+        if (val) segParts.push(val);
+      });
+      const sepSeg = ui.promptMode === 'tags' ? ', ' : ' ';
+      if (segParts.length) setSlot('character', 'character', segParts.join(sepSeg));
+
+      const bgVal = ui.promptMode === 'tags' ? (ch.background_tags || ch.background) : (ui.promptMode === 'short' ? (ch.background_short || ch.background) : ch.background);
+      if (bgVal && bgVal.trim()) setSlot('background', 'raw', bgVal.trim());
+      else if (ui.neutralFill) setSlot('background', 'raw', neutralDefaults.background);
+
+      const packItem = getActivePackItem();
+      if (ui.activeExtPose && ui.activeExtPose.pose) {
+        setSlot('pose', 'poses', ui.activeExtPose.pose);
+        if (ui.activeExtPose.angle) setSlot('framing', 'framings', ui.activeExtPose.angle);
+        const emExt = config.templates.emotions.find(e => e.id === ui.activeEmotionId);
+        if (emExt) setSlot('emotion', 'emotions', ui.promptMode === 'tags' ? (emExt.tags || emExt.text) : (ui.promptMode === 'short' ? (emExt.short || emExt.text) : emExt.text));
+        else if (ui.neutralFill) setSlot('emotion', 'emotions', neutralDefaults.emotion);
+      } else if (packItem) {
+        if (packItem.pose) setSlot('pose', 'poses', packItem.pose);
+        else if (ui.neutralFill) setSlot('pose', 'poses', neutralDefaults.pose);
+        if (packItem.angle) setSlot('framing', 'framings', packItem.angle);
+        else if (ui.neutralFill) setSlot('framing', 'framings', neutralDefaults.framing);
+        if (packItem.emotion) setSlot('emotion', 'emotions', packItem.emotion);
+        else if (ui.neutralFill) setSlot('emotion', 'emotions', neutralDefaults.emotion);
+      } else {
+        const pose = config.templates.poses.find(p => p.id === ui.activePoseId);
+        if (pose) setSlot('pose', 'poses', ui.promptMode === 'tags' ? (pose.tags || pose.text) : (ui.promptMode === 'short' ? (pose.short || pose.text) : pose.text));
+        else if (ui.neutralFill) setSlot('pose', 'poses', neutralDefaults.pose);
+
+        const fr = config.templates.framings.find(f => f.id === ui.activeFramingId);
+        if (fr) setSlot('framing', 'framings', ui.promptMode === 'tags' ? (fr.tags || fr.text) : (ui.promptMode === 'short' ? (fr.short || fr.text) : fr.text));
+        else if (ui.neutralFill) setSlot('framing', 'framings', neutralDefaults.framing);
+
+        const em = config.templates.emotions.find(e => e.id === ui.activeEmotionId);
+        if (em) setSlot('emotion', 'emotions', ui.promptMode === 'tags' ? (em.tags || em.text) : (ui.promptMode === 'short' ? (em.short || em.text) : em.text));
+        else if (ui.neutralFill) setSlot('emotion', 'emotions', neutralDefaults.emotion);
       }
 
-      const em = config.templates.emotions.find(e => e.id === ui.activeEmotionId);
-      if (em) {
-        pushFrag('emotions', ui.promptMode === 'tags' ? (em.tags || em.text) : (ui.promptMode === 'short' ? (em.short || em.text) : em.text));
-      } else if (ui.neutralFill) {
-        pushFrag('emotions', neutralDefaults.emotion);
+      if (ui.postEnabled) {
+        const post = config.templates.postWrappers.find(w => w.id === ui.activePostId);
+        if (post) setSlot('post', 'postWrappers', post.text);
       }
     }
 
-    if (ui.postEnabled) {
-      const post = config.templates.postWrappers.find(w => w.id === ui.activePostId);
-      if (post) pushFrag('postWrappers', post.text);
-    }
+    const frags = [];
+    order.forEach(slotKey => {
+      if (enabled[slotKey] === false) return;
+      if (slots[slotKey]) frags.push(slots[slotKey]);
+    });
     return frags;
   }
 
   function buildFinalPrompt() {
-    const sep = ui.promptMode === 'tags' ? ', ' : ' ';
+    const preset = getActivePromptOrderPreset();
+    const sep = resolvePromptJoiner(preset);
     return buildPromptFragments().map(f => f.text).join(sep);
   }
 
@@ -4020,6 +4203,9 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
 
     updatePromptOutputOnly();
 
+    // v4.2: Collapsible "⇄ Порядок сборки промпта" (Prompt Assembly Order & Model Presets)
+    renderPromptOrderPanel(container);
+
     // Pre-Prompt & Post-Prompt Wrappers (outside copy box, disabled by default, with color swatch & delete)
     renderWrapperSubBlock(container, 'preWrappers', t('preWrapperTitle'), ui.preEnabled, ui.activePreId, (en) => { ui.preEnabled = en; }, (id) => { ui.activePreId = id; });
     renderWrapperSubBlock(container, 'postWrappers', t('postWrapperTitle'), ui.postEnabled, ui.activePostId, (en) => { ui.postEnabled = en; }, (id) => { ui.activePostId = id; });
@@ -4038,7 +4224,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     const leg = document.getElementById('promptColorLegend');
     if (!div) return;
     const frags = buildPromptFragments();
-    const sep = ui.promptMode === 'tags' ? ', ' : ' ';
+    const sep = resolvePromptJoiner(getActivePromptOrderPreset());
     div.innerHTML = frags.map((f, idx) =>
       '<span class="pfrag" data-group="' + escHtml(f.group) + '" style="color:' + escHtml(f.color) + '">' + escHtml(f.text) + '</span>' +
       (idx < frags.length - 1 ? '<span style="opacity:.45">' + escHtml(sep) + '</span>' : '')
@@ -6114,27 +6300,37 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
 
   function buildSequenceCardPrompt(card) {
     if (!card) return '';
-    const sep = ui.promptMode === 'tags' ? ', ' : ' ';
-    const parts = [];
-    const push = (tStr) => {
-      const clean = String(tStr || '').replace(/\*\*/g, '').trim();
-      if (clean) parts.push(clean);
-    };
-    if (card.preWrapper && card.preWrapper.text) push(card.preWrapper.text);
+    const preset = getActivePromptOrderPreset();
+    const order = (preset && Array.isArray(preset.order) && preset.order.length) ? preset.order : DEFAULT_PROMPT_ORDER_PRESETS[0].order;
+    const enabled = (preset && preset.enabled) ? preset.enabled : {};
+    const sep = resolvePromptJoiner(preset);
+    const clean = (s) => String(s || '').replace(/\*\*/g, '').trim();
+
+    const slotText = {};
+    if (card.preWrapper && card.preWrapper.text) slotText.pre = clean(card.preWrapper.text);
     if (card.unsegmented) {
-      push(card.rawPrompt);
+      slotText.character = clean(card.rawPrompt);
     } else {
+      const segSep = ui.promptMode === 'tags' ? ', ' : ' ';
+      const segVals = [];
       (card.segments || []).forEach(s => {
         if (s.enabled === false) return;
-        const val = ui.promptMode === 'tags' ? (s.tags || s.short || s.text) : (ui.promptMode === 'short' ? (s.short || s.text) : s.text);
-        push(val);
+        const v = clean(ui.promptMode === 'tags' ? (s.tags || s.short || s.text) : (ui.promptMode === 'short' ? (s.short || s.text) : s.text));
+        if (v) segVals.push(v);
       });
-      push(card.background);
+      if (segVals.length) slotText.character = segVals.join(segSep);
+      if (card.background) slotText.background = clean(card.background);
     }
-    if (card.pose && card.pose.text) push(card.pose.text);
-    if (card.framing && card.framing.text) push(card.framing.text);
-    if (card.emotion && card.emotion.text) push(card.emotion.text);
-    if (card.postWrapper && card.postWrapper.text) push(card.postWrapper.text);
+    if (card.pose && card.pose.text) slotText.pose = clean(card.pose.text);
+    if (card.framing && card.framing.text) slotText.framing = clean(card.framing.text);
+    if (card.emotion && card.emotion.text) slotText.emotion = clean(card.emotion.text);
+    if (card.postWrapper && card.postWrapper.text) slotText.post = clean(card.postWrapper.text);
+
+    const parts = [];
+    order.forEach(slotKey => {
+      if (enabled[slotKey] === false) return;
+      if (slotText[slotKey]) parts.push(slotText[slotKey]);
+    });
     return parts.join(sep);
   }
 
@@ -7478,6 +7674,220 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     if (totalPages > 1) {
       wrap.appendChild(buildPaginationBar(ui.extPage, totalPages, total, (p) => { ui.extPage = p; renderWorkspace(); }, 'ext-poses'));
     }
+  }
+
+
+  // =========================================================================
+  // Brandon Library v4.2 — Collapsible Prompt Assembly Order & Model Presets
+  // =========================================================================
+
+  function renderPromptOrderPanel(container) {
+    const preset = getActivePromptOrderPreset();
+    const presets = config.promptOrderPresets || DEFAULT_PROMPT_ORDER_PRESETS;
+    const isOpen = Boolean(config.promptOrderExpanded);
+
+    const panel = document.createElement('div');
+    panel.className = 'po-panel';
+    panel.id = 'promptOrderPanel';
+
+    const toggleBtn = document.createElement('button');
+    toggleBtn.className = 'po-toggle-bar';
+    toggleBtn.id = 'promptOrderToggleBtn';
+    toggleBtn.type = 'button';
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    toggleBtn.innerHTML =
+      '<span style="display:inline-flex;align-items:center;gap:7px"><span>⇄ Порядок сборки промпта</span><span class="po-active-pill" id="poActiveBadge">Порядок: ' + escHtml(preset.name) + '</span></span>' +
+      '<span style="color:var(--mut);font-size:12px">' + (isOpen ? '▾ Свернуть' : '▸ Настроить') + '</span>';
+    toggleBtn.onclick = () => {
+      config.promptOrderExpanded = !config.promptOrderExpanded;
+      saveState();
+      renderWorkspace();
+    };
+    panel.appendChild(toggleBtn);
+
+    if (!isOpen) {
+      container.appendChild(panel);
+      return;
+    }
+
+    const body = document.createElement('div');
+    body.className = 'po-body';
+    body.id = 'promptOrderBody';
+
+    // 1. Preset Switcher Pills
+    const pills = document.createElement('div');
+    pills.className = 'po-preset-pills';
+    presets.forEach(pr => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn xs ' + (pr.id === preset.id ? 'active' : '');
+      b.dataset.poPreset = pr.id;
+      b.textContent = pr.name;
+      b.onclick = () => {
+        config.activePromptOrderId = pr.id;
+        saveState();
+        renderWorkspace();
+      };
+      pills.appendChild(b);
+    });
+    body.appendChild(pills);
+
+    if (preset.desc) {
+      const d = document.createElement('div');
+      d.className = 'po-desc';
+      d.textContent = preset.desc;
+      body.appendChild(d);
+    }
+
+    // 2. Separator selector
+    const sepRow = document.createElement('div');
+    sepRow.className = 'row-inline';
+    sepRow.innerHTML =
+      '<span style="font-size:12px;color:var(--mut)">Разделитель блоков:</span>' +
+      '<select class="select-input" id="poSepSel" style="width:auto;padding:4px 8px;font-size:12px">' +
+        '<option value="auto"' + ((preset.separator || 'auto') === 'auto' ? ' selected' : '') + '>Авто (пробел / запятая в тегах)</option>' +
+        '<option value=", "' + (preset.separator === ', ' ? ' selected' : '') + '>Запятая (, )</option>' +
+        '<option value=". "' + (preset.separator === '. ' ? ' selected' : '') + '>Точка (. )</option>' +
+        '<option value="\n"' + (preset.separator === '\n' ? ' selected' : '') + '>Новая строка (\n)</option>' +
+      '</select>';
+    sepRow.querySelector('#poSepSel').onchange = (e) => {
+      preset.separator = e.target.value;
+      saveState();
+      renderWorkspace();
+    };
+    body.appendChild(sepRow);
+
+    // 3. Reorderable Slot Rows (HTML5 Drag-and-Drop + ↑/↓ buttons + ON/OFF toggle)
+    const rowsWrap = document.createElement('div');
+    rowsWrap.className = 'po-rows';
+    rowsWrap.id = 'promptOrderRows';
+    let dragSlotIdx = -1;
+
+    const moveSlot = (fromIdx, toIdx) => {
+      if (fromIdx < 0 || toIdx < 0 || fromIdx >= preset.order.length || toIdx >= preset.order.length || fromIdx === toIdx) return;
+      const [m] = preset.order.splice(fromIdx, 1);
+      preset.order.splice(toIdx, 0, m);
+      saveState();
+      renderWorkspace();
+    };
+
+    (preset.order || []).forEach((slotKey, idx) => {
+      const meta = PROMPT_ORDER_SLOTS.find(s => s.key === slotKey) || { key: slotKey, label: slotKey, colorGroup: 'character' };
+      const isOn = preset.enabled ? (preset.enabled[slotKey] !== false) : true;
+      const row = document.createElement('div');
+      row.className = 'po-row' + (isOn ? '' : ' is-off');
+      row.draggable = true;
+      row.dataset.slotKey = slotKey;
+      row.innerHTML =
+        '<div class="po-row-left">' +
+          '<span class="po-drag-grip" title="Перетащите строку">⋮⋮</span>' +
+          '<span class="po-slot-num">' + (idx + 1) + '.</span>' +
+          '<input type="checkbox" class="po-slot-cb"' + (isOn ? ' checked' : '') + ' title="Включить / выключить блок" />' +
+          '<span class="po-slot-dot" style="background:' + escHtml(getGroupColor(meta.colorGroup)) + '"></span>' +
+          '<span class="po-slot-lbl">' + escHtml(meta.label) + '</span>' +
+        '</div>' +
+        '<div class="po-row-actions">' +
+          '<button type="button" class="btn xs po-up-btn" title="Поднять выше"' + (idx === 0 ? ' disabled' : '') + '>↑</button>' +
+          '<button type="button" class="btn xs po-dn-btn" title="Опустить ниже"' + (idx === preset.order.length - 1 ? ' disabled' : '') + '>↓</button>' +
+        '</div>';
+
+      row.querySelector('.po-slot-cb').onchange = (e) => {
+        if (!preset.enabled) preset.enabled = {};
+        preset.enabled[slotKey] = e.target.checked;
+        saveState();
+        renderWorkspace();
+      };
+      row.querySelector('.po-up-btn').onclick = () => moveSlot(idx, idx - 1);
+      row.querySelector('.po-dn-btn').onclick = () => moveSlot(idx, idx + 1);
+
+      row.ondragstart = (e) => {
+        dragSlotIdx = idx;
+        row.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', String(idx));
+      };
+      row.ondragend = () => {
+        dragSlotIdx = -1;
+        row.classList.remove('dragging');
+        rowsWrap.querySelectorAll('.po-row').forEach(el => el.classList.remove('drag-over'));
+      };
+      row.ondragover = (e) => { e.preventDefault(); if (dragSlotIdx !== idx) row.classList.add('drag-over'); };
+      row.ondragleave = () => row.classList.remove('drag-over');
+      row.ondrop = (e) => {
+        e.preventDefault();
+        row.classList.remove('drag-over');
+        const from = dragSlotIdx >= 0 ? dragSlotIdx : parseInt(e.dataTransfer.getData('text/plain'), 10);
+        if (!isNaN(from) && from !== idx) moveSlot(from, idx);
+      };
+      rowsWrap.appendChild(row);
+    });
+    body.appendChild(rowsWrap);
+
+    // 4. Preset Save / Overwrite / Reset / Delete Controls
+    const ctrl = document.createElement('div');
+    ctrl.className = 'po-controls-bar';
+    ctrl.innerHTML =
+      '<input type="text" class="text-input" id="poPresetNameIn" style="flex:1 1 150px;font-size:12px" placeholder="Название своего пресета..." value="' + escHtml(preset.builtin ? '' : preset.name) + '" />' +
+      '<button type="button" class="btn xs primary" id="poSaveNewBtn">Сохранить как новый пресет</button>' +
+      '<button type="button" class="btn xs" id="poOverwriteBtn">Перезаписать текущий</button>' +
+      '<button type="button" class="btn xs" id="poResetBtn">Сбросить к оригиналу</button>' +
+      (!preset.builtin ? '<button type="button" class="btn xs danger" id="poDelBtn">Удалить</button>' : '');
+
+    ctrl.querySelector('#poSaveNewBtn').onclick = () => {
+      const rawName = (ctrl.querySelector('#poPresetNameIn').value || '').trim();
+      const name = rawName || ('Мой порядок #' + (presets.length + 1));
+      const created = {
+        id: 'po_custom_' + Date.now().toString(36),
+        name,
+        desc: 'Пользовательский порядок сборки промпта.',
+        builtin: false,
+        separator: preset.separator || 'auto',
+        order: deepClone(preset.order),
+        enabled: deepClone(preset.enabled || {})
+      };
+      config.promptOrderPresets.push(created);
+      config.activePromptOrderId = created.id;
+      saveState();
+      renderWorkspace();
+      showToast('Пресет порядка «' + name + '» сохранён');
+    };
+    ctrl.querySelector('#poOverwriteBtn').onclick = () => {
+      const rawName = (ctrl.querySelector('#poPresetNameIn').value || '').trim();
+      if (!preset.builtin && rawName) preset.name = rawName;
+      saveState();
+      renderWorkspace();
+      showToast('Пресет «' + preset.name + '» обновлён');
+    };
+    ctrl.querySelector('#poResetBtn').onclick = () => {
+      const orig = DEFAULT_PROMPT_ORDER_PRESETS.find(d => d.id === preset.id) || DEFAULT_PROMPT_ORDER_PRESETS[0];
+      preset.order = deepClone(orig.order);
+      preset.enabled = deepClone(orig.enabled);
+      preset.separator = orig.separator;
+      if (!preset.builtin) config.activePromptOrderId = 'po-classic';
+      saveState();
+      renderWorkspace();
+      showToast('Порядок сброшен к оригиналу');
+    };
+    const delBtn = ctrl.querySelector('#poDelBtn');
+    if (delBtn && !preset.builtin) {
+      delBtn.onclick = () => {
+        const idx = config.promptOrderPresets.findIndex(p => p.id === preset.id);
+        if (idx < 0) return;
+        const removed = config.promptOrderPresets.splice(idx, 1)[0];
+        config.activePromptOrderId = 'po-classic';
+        saveState();
+        renderWorkspace();
+        showToast('Пресет «' + removed.name + '» удалён', 'Отменить', () => {
+          config.promptOrderPresets.splice(idx, 0, removed);
+          config.activePromptOrderId = removed.id;
+          saveState();
+          renderWorkspace();
+        }, 5000);
+      };
+    }
+    body.appendChild(ctrl);
+    panel.appendChild(body);
+    container.appendChild(panel);
   }
 
   function initEvents() {
