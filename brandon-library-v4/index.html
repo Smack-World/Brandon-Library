@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Brandon Library v4.3 — Offline Character Prompt Studio + Segment Workbench + Local LLM</title>
+<title>Brandon Library v4.4 — Offline Character Prompt Studio + Slot Bindings + Assembly Tree</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23141520%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 font-size=%2716%27 fill=%27%23b9a7ff%27%3E✦%3C/text%3E%3C/svg%3E" />
 <style>
 /* Brandon Library v3 (Editable Edition) — Styles */
@@ -1804,6 +1804,84 @@ body.light-theme .po-logic-badge { color: #0f766e; background: rgba(15, 118, 110
   border-top: 1px dashed var(--line);
 }
 
+/* ===== Brandon Library v4.4 — Segment-to-Slot Binding, Interactive Order Slots, Assembly Tree & Translucent Block Tints ===== */
+.seg-card-actions { justify-content: space-between; flex-wrap: wrap; gap: 3px 4px; }
+.seg-card-btns { display: inline-flex; align-items: center; gap: 1px; flex-shrink: 0; margin-left: auto; }
+.seg-slot-select {
+  flex: 1 1 86px; min-width: 0; max-width: 100%; font-size: 10.5px; line-height: 1.2; padding: 2px 5px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--mut);
+  cursor: pointer; outline: none; transition: border-color .14s, color .14s, background .14s, opacity .14s;
+}
+.seg-slot-select.is-default { opacity: 0.62; }
+.seg-slot-select.is-default:hover, .seg-slot-select.is-default:focus { opacity: 1; color: var(--fg); border-color: var(--acc); }
+.seg-slot-select.is-custom-slot {
+  opacity: 1; color: var(--fg); font-weight: 600;
+  border-color: color-mix(in srgb, var(--slot-clr, var(--acc)) 65%, transparent);
+  background: color-mix(in srgb, var(--slot-clr, var(--acc)) 18%, transparent);
+}
+.seg-slot-select option { background: #141622; color: #f2f1f7; }
+body.light-theme .seg-slot-select option { background: #ffffff; color: #191b26; }
+@keyframes slotPulseGlow {
+  0%   { box-shadow: 0 0 0 0 rgba(111, 214, 196, 0.65); }
+  40%  { box-shadow: 0 0 0 4px rgba(111, 214, 196, 0.42), 0 0 22px rgba(185, 167, 255, 0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(111, 214, 196, 0); }
+}
+.is-slot-pulse { animation: slotPulseGlow 1.15s ease-out 2; border-color: #6fd6c4 !important; }
+.po-slot-lbl-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0; background: transparent;
+  border: none; padding: 2px 4px; border-radius: 6px; color: var(--fg); font: inherit;
+  font-size: 12.5px; text-align: left; cursor: pointer; transition: background .14s, color .14s;
+}
+.po-slot-lbl-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--acc); }
+body.light-theme .po-slot-lbl-btn:hover { background: rgba(0, 0, 0, 0.06); }
+.po-slot-lbl-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.po-slot-cnt { flex-shrink: 0; font-size: 10px; padding: 1px 6px; border-radius: 999px; background: rgba(111, 214, 196, 0.16); color: #6fd6c4; font-weight: 600; }
+.po-slot-cnt.is-empty { background: rgba(255, 255, 255, 0.06); color: var(--mut); font-weight: 500; }
+body.light-theme .po-slot-cnt { color: #0f766e; background: rgba(15, 118, 110, 0.12); }
+body.light-theme .po-slot-cnt.is-empty { color: var(--mut); background: rgba(0, 0, 0, 0.05); }
+.po-slot-ren-in { flex: 1 1 130px; min-width: 90px; padding: 3px 7px; font-size: 12px; border-radius: 6px; border: 1px solid var(--acc); background: rgba(0, 0, 0, 0.25); color: var(--fg); outline: none; }
+body.light-theme .po-slot-ren-in { background: rgba(255, 255, 255, 0.9); }
+.po-slot-helper { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 9px; border: 1px dashed rgba(185, 167, 255, 0.45); background: rgba(185, 167, 255, 0.09); font-size: 12px; line-height: 1.4; }
+.po-slot-helper-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.at-panel { border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, 0.025); overflow: hidden; }
+.at-toggle-bar { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px; background: transparent; border: none; color: var(--fg); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.at-toggle-bar:hover { background: rgba(255, 255, 255, 0.04); }
+.at-body { display: flex; flex-direction: column; gap: 8px; padding: 8px 11px 11px; border-top: 1px solid var(--line); }
+.at-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.at-tree { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+.at-slot-node { border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; background: rgba(0, 0, 0, 0.14); }
+body.light-theme .at-slot-node { background: rgba(0, 0, 0, 0.025); }
+.at-slot-node.is-off { opacity: 0.48; }
+.at-slot-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; }
+.at-slot-head:hover .at-slot-title { color: var(--acc); }
+.at-slot-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; min-width: 0; }
+.at-slot-state { font-size: 10px; padding: 1px 6px; border-radius: 999px; background: rgba(111, 214, 196, 0.15); color: #6fd6c4; }
+.at-slot-state.off { background: rgba(255, 107, 125, 0.16); color: #ff8e9c; }
+.at-children { margin: 5px 0 0 11px; padding-left: 10px; border-left: 1.5px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.at-child-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 3px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.035); cursor: pointer; transition: background .14s; }
+.at-child-item:hover { background: rgba(185, 167, 255, 0.14); }
+.at-child-lbl { font-weight: 600; color: var(--fg); flex-shrink: 0; font-size: 11.5px; }
+.at-child-prev { color: var(--mut); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.at-empty-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: var(--mut); font-size: 11px; font-style: italic; padding: 2px 4px; }
+.wb-block[data-block-tint="emerald"]  { background: linear-gradient(155deg, rgba(52, 211, 153, 0.13), rgba(16, 185, 129, 0.04)) !important; border-color: rgba(52, 211, 153, 0.30) !important; }
+.wb-block[data-block-tint="sapphire"] { background: linear-gradient(155deg, rgba(96, 165, 250, 0.13), rgba(59, 130, 246, 0.04)) !important; border-color: rgba(96, 165, 250, 0.30) !important; }
+.wb-block[data-block-tint="amethyst"] { background: linear-gradient(155deg, rgba(192, 132, 252, 0.14), rgba(168, 85, 247, 0.04)) !important; border-color: rgba(192, 132, 252, 0.32) !important; }
+.wb-block[data-block-tint="amber"]    { background: linear-gradient(155deg, rgba(251, 191, 36, 0.12), rgba(245, 158, 11, 0.04)) !important; border-color: rgba(251, 191, 36, 0.30) !important; }
+.wb-block[data-block-tint="ruby"]     { background: linear-gradient(155deg, rgba(251, 113, 133, 0.13), rgba(244, 63, 94, 0.04)) !important; border-color: rgba(251, 113, 133, 0.30) !important; }
+.wb-block[data-block-tint="graphite"] { background: linear-gradient(155deg, rgba(148, 163, 184, 0.14), rgba(100, 116, 139, 0.05)) !important; border-color: rgba(148, 163, 184, 0.32) !important; }
+body.light-theme .wb-block[data-block-tint="emerald"]  { background: linear-gradient(155deg, rgba(16, 185, 129, 0.11), rgba(255, 255, 255, 0.72)) !important; border-color: rgba(16, 185, 129, 0.34) !important; }
+body.light-theme .wb-block[data-block-tint="sapphire"] { background: linear-gradient(155deg, rgba(59, 130, 246, 0.11), rgba(255, 255, 255, 0.72)) !important; border-color: rgba(59, 130, 246, 0.34) !important; }
+body.light-theme .wb-block[data-block-tint="amethyst"] { background: linear-gradient(155deg, rgba(168, 85, 247, 0.11), rgba(255, 255, 255, 0.72)) !important; border-color: rgba(168, 85, 247, 0.34) !important; }
+body.light-theme .wb-block[data-block-tint="amber"]    { background: linear-gradient(155deg, rgba(245, 158, 11, 0.12), rgba(255, 255, 255, 0.74)) !important; border-color: rgba(245, 158, 11, 0.36) !important; }
+body.light-theme .wb-block[data-block-tint="ruby"]     { background: linear-gradient(155deg, rgba(244, 63, 94, 0.10), rgba(255, 255, 255, 0.74)) !important; border-color: rgba(244, 63, 94, 0.34) !important; }
+body.light-theme .wb-block[data-block-tint="graphite"] { background: linear-gradient(155deg, rgba(100, 116, 139, 0.12), rgba(255, 255, 255, 0.74)) !important; border-color: rgba(100, 116, 139, 0.34) !important; }
+.tint-blk-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); font-size: 12px; }
+.tint-dots-row { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.tint-dot-btn { width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.25); cursor: pointer; padding: 0; transition: transform .13s, box-shadow .13s, border-color .13s; }
+.tint-dot-btn:hover { transform: scale(1.16); }
+.tint-dot-btn.active { border-color: #fff; box-shadow: 0 0 0 2px var(--acc); transform: scale(1.12); }
+body.light-theme .tint-dot-btn { border-color: rgba(0, 0, 0, 0.22); }
+body.light-theme .tint-dot-btn.active { border-color: #111; }
 </style>
 </head>
 <body class="pc-mode">
@@ -1814,7 +1892,7 @@ body.light-theme .po-logic-badge { color: #0f766e; background: rgba(15, 118, 110
       <div class="brand-wrap">
         <button class="btn sm menu-btn-mobile" id="menuBtn">☰ Персонажи</button>
         <div class="brand-titles">
-          <h1><span id="appTitleText">Brandon Library v4.3</span><button class="btn xs edit-only" id="editTitleBtn" title="Rename">✎</button></h1>
+          <h1><span id="appTitleText">Brandon Library v4.4</span><button class="btn xs edit-only" id="editTitleBtn" title="Rename">✎</button></h1>
           <div class="subtitle" id="appSubtitleText">Редактируемая офлайн-библиотека персонажей и конструктор промтов</div>
         </div>
       </div>
@@ -1939,7 +2017,7 @@ body.light-theme .po-logic-badge { color: #0f766e; background: rgba(15, 118, 110
 /* Brandon Library v3 — RU / EN / 中文 UI Localization */
 window.I18N = {
   ru: {
-    appTitle: 'Brandon Library v4.3',
+    appTitle: 'Brandon Library v4.4',
     blockLlmStudio: '✦ Локальная LLM-студия',
     blockPromptSequence: 'Последовательность промптов',
     appSubtitle: 'Редактируемая офлайн-библиотека персонажей и конструктор промтов',
@@ -2094,7 +2172,7 @@ window.I18N = {
     noSelection: 'Сначала отметьте хотя бы одного персонажа галочкой.'
   },
   en: {
-    appTitle: 'Brandon Library v4.3',
+    appTitle: 'Brandon Library v4.4',
     blockLlmStudio: '✦ Local LLM Studio',
     blockPromptSequence: 'Prompt Sequence',
     appSubtitle: 'Editable offline character gallery & generator-agnostic prompt studio',
@@ -2247,7 +2325,7 @@ window.I18N = {
     noSelection: 'Select at least one character first.'
   },
   zh: {
-    appTitle: 'Brandon Library v4.3',
+    appTitle: 'Brandon Library v4.4',
     blockLlmStudio: '✦ 本地 LLM 工作室',
     blockPromptSequence: '提示词序列',
     appSubtitle: '可编辑离线角色库与通用提示词构建器',
@@ -2542,13 +2620,23 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
   ];
 
   const PROMPT_ORDER_SLOTS = [
-    { key: 'pre',        label: 'Пре-обёртка (Pre-wrapper)',         colorGroup: 'preWrappers' },
-    { key: 'framing',    label: 'План и ракурс (Framing / Camera)',  colorGroup: 'framings' },
-    { key: 'pose',       label: 'Поза (вкл. Внешний каталог)',       colorGroup: 'poses' },
-    { key: 'emotion',    label: 'Эмоция и взгляд',                   colorGroup: 'emotions' },
-    { key: 'character',  label: 'Персонаж (сегменты / описание)',    colorGroup: 'character' },
-    { key: 'background', label: 'Фон / Локация',                     colorGroup: 'raw' },
-    { key: 'post',       label: 'Пост-обёртка / Стиль и свет',       colorGroup: 'postWrappers' }
+    { key: 'pre',        label: 'Пре-обёртка (Pre-wrapper)',         short: 'Пре-обёртка',   colorGroup: 'preWrappers' },
+    { key: 'framing',    label: 'План и ракурс (Framing / Camera)',  short: 'Ракурс',        colorGroup: 'framings' },
+    { key: 'pose',       label: 'Поза (вкл. Внешний каталог)',       short: 'Поза',          colorGroup: 'poses' },
+    { key: 'emotion',    label: 'Эмоция и взгляд',                   short: 'Эмоция',        colorGroup: 'emotions' },
+    { key: 'character',  label: 'Персонаж (сегменты / описание)',    short: 'Персонаж',      colorGroup: 'character' },
+    { key: 'background', label: 'Фон / Локация',                     short: 'Фон / Локация', colorGroup: 'raw' },
+    { key: 'post',       label: 'Пост-обёртка / Стиль и свет',       short: 'Стиль и свет',  colorGroup: 'postWrappers' }
+  ];
+
+  const BLOCK_TINTS = [
+    { id: '',         label: 'По умолчанию', dot: 'rgba(180, 185, 205, 0.32)' },
+    { id: 'emerald',  label: 'Изумруд',      dot: '#34d399' },
+    { id: 'sapphire', label: 'Сапфир',       dot: '#60a5fa' },
+    { id: 'amethyst', label: 'Аметист',      dot: '#c084fc' },
+    { id: 'amber',    label: 'Янтарь',       dot: '#fbbf24' },
+    { id: 'ruby',     label: 'Рубин',        dot: '#fb7185' },
+    { id: 'graphite', label: 'Графит',       dot: '#94a3b8' }
   ];
 
   const DEFAULT_PROMPT_ORDER_PRESETS = [
@@ -2784,7 +2872,11 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       workbenchLayout: {},
       workbenchCardHeight: 0,
       workbenchCompact: false,
-      extThumbMirror: 'anhao'
+      extThumbMirror: 'anhao',
+      promptOrderLabels: {},
+      segmentSlotBindings: {},
+      assemblyTreeExpanded: false,
+      blockTints: {}
     };
   }
 
@@ -2852,6 +2944,9 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     activePackId: '',
     activePackItemIdx: -1,
     openHelpBlock: '',
+    poEditingSlotKey: '',
+    poHelperSlotKey: '',
+    wbNewSlotPrefill: '',
     llmMessages: [],
     llmModels: [],
     llmStatus: 'idle',
@@ -2938,6 +3033,10 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           if (typeof config.workbenchCardHeight !== 'number') config.workbenchCardHeight = 0;
           if (typeof config.workbenchCompact !== 'boolean') config.workbenchCompact = false;
           if (!['anhao', 'jsdelivr', 'ghraw'].includes(config.extThumbMirror)) config.extThumbMirror = 'anhao';
+          if (!config.promptOrderLabels || typeof config.promptOrderLabels !== 'object') config.promptOrderLabels = {};
+          if (!config.segmentSlotBindings || typeof config.segmentSlotBindings !== 'object') config.segmentSlotBindings = {};
+          if (typeof config.assemblyTreeExpanded !== 'boolean') config.assemblyTreeExpanded = false;
+          if (!config.blockTints || typeof config.blockTints !== 'object') config.blockTints = {};
           if (Array.isArray(config.blocks)) {
             const ord = config.blocks.slice().sort((a, b) => a.order - b.order);
             const oldIds = 'character,output,promptSequence,combos,photoScene,llmStudio,charHub';
@@ -3142,6 +3241,215 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     return sep;
   }
 
+  const VALID_PROMPT_SLOT_KEYS = new Set(PROMPT_ORDER_SLOTS.map(s => s.key));
+
+  function getPromptSlotMeta(slotKey) {
+    return PROMPT_ORDER_SLOTS.find(s => s.key === slotKey) || { key: slotKey, label: slotKey, short: slotKey, colorGroup: 'character' };
+  }
+
+  function getPromptSlotLabel(slotKey, useShort) {
+    const custom = config.promptOrderLabels && typeof config.promptOrderLabels[slotKey] === 'string'
+      ? config.promptOrderLabels[slotKey].trim() : '';
+    if (custom) return custom;
+    const meta = getPromptSlotMeta(slotKey);
+    return useShort ? (meta.short || meta.label) : meta.label;
+  }
+
+  function detectDefaultSlotForSegment(label, key) {
+    const src = ((label || '') + ' ' + (key || '')).toLowerCase().trim();
+    if (!src) return 'character';
+    if (/(background|backdrop|location|scene|environment|setting|place|interior|exterior|street|city|forest|room|фон|локац|мест[оа]|окружен|интерьер|улиц|пейзаж|комнат|пространств)/i.test(src)) return 'background';
+    if (/(lighting|light\b|style|camera|lens|color|grade|grading|post-?wrap|post\b|atmosphere|quality|render|cinematic|bokeh|filter|свет|освещ|стил|камер|объектив|цветокор|постобработ|пост-?об|атмосфер|качеств|рендер|эффект|фильтр)/i.test(src)) return 'post';
+    if (/(pre-?wrap|prefix|пре-?об[её]рт|префикс)/i.test(src)) return 'pre';
+    if (/(^|[\s_\-])(pose|posture|stance|action|поз[аыуе]|стойк|действ)/i.test(src)) return 'pose';
+    if (/(framing|shot|angle|closeup|close-up|portrait|full\s*body|ракурс|план\b|кадр|композиц)/i.test(src)) return 'framing';
+    if (/(emotion|expression|gaze|smile|mood|эмоц|выражен|взгляд|улыбк|настроен)/i.test(src)) return 'emotion';
+    return 'character';
+  }
+
+  function getSegmentSlot(segKey, segLabel) {
+    if (config.segmentSlotBindings && VALID_PROMPT_SLOT_KEYS.has(config.segmentSlotBindings[segKey])) {
+      return config.segmentSlotBindings[segKey];
+    }
+    const customSlot = (config.customSegmentSlots || []).find(s => s.key === segKey);
+    if (customSlot && VALID_PROMPT_SLOT_KEYS.has(customSlot.slot)) return customSlot.slot;
+    return 'character';
+  }
+
+  function setSegmentSlot(segKey, slotKey) {
+    const target = VALID_PROMPT_SLOT_KEYS.has(slotKey) ? slotKey : 'character';
+    if (!config.segmentSlotBindings || typeof config.segmentSlotBindings !== 'object') config.segmentSlotBindings = {};
+    if (target === 'character') delete config.segmentSlotBindings[segKey];
+    else config.segmentSlotBindings[segKey] = target;
+    const customSlot = (config.customSegmentSlots || []).find(s => s.key === segKey);
+    if (customSlot) customSlot.slot = target;
+    saveState();
+  }
+
+  function inspectPromptSlotData(slotKey) {
+    const ch = getActiveChar();
+    const preset = getActivePromptOrderPreset();
+    const meta = getPromptSlotMeta(slotKey);
+    const enabled = preset && preset.enabled ? (preset.enabled[slotKey] !== false) : true;
+    const items = [];
+    const clip = (s) => {
+      const c = String(s || '').replace(/\*\*/g, '').trim();
+      return c.length > 72 ? c.slice(0, 72) + '…' : c;
+    };
+    if (ch) {
+      if (ch.unsegmented) {
+        if (slotKey === 'character' && (ch.rawPrompt || '').trim()) {
+          items.push({ kind: 'raw', label: 'Полный текст персонажа', preview: clip(ch.rawPrompt), targetBlock: 'character' });
+        }
+      } else {
+        getOrderedEffectiveSegments(ch).forEach(seg => {
+          if (seg.enabled === false) return;
+          if (seg.key === 'gender' && ch.subgroup === UNGROUPED_ID) return;
+          const val = (ui.promptMode === 'full' ? seg.text : (ui.promptMode === 'short' ? (seg.short || seg.text) : (seg.tags || seg.short || seg.text)) || '').trim();
+          if (!val && ui.skipEmpty) return;
+          if (getSegmentSlot(seg.key, seg.label) === slotKey && val) {
+            items.push({ kind: 'segment', segKey: seg.key, label: seg.label || seg.key, preview: clip(val), targetBlock: 'character' });
+          }
+        });
+        if (slotKey === 'background') {
+          const bgVal = (ui.promptMode === 'tags' ? (ch.background_tags || ch.background) : (ui.promptMode === 'short' ? (ch.background_short || ch.background) : ch.background) || '').trim();
+          if (bgVal) items.push({ kind: 'background', label: 'Фон персонажа', preview: clip(bgVal), targetBlock: 'character' });
+        }
+      }
+      if (slotKey === 'pre' && ui.preEnabled && (!ch.unsegmented || isGroupActiveForCurrentChar('preWrappers'))) {
+        const pre = (config.templates.preWrappers || []).find(w => w.id === ui.activePreId);
+        if (pre) items.push({ kind: 'wrapper', wrapperGroup: 'preWrappers', label: 'Пре-обёртка: ' + pre.label, preview: clip(pre.text), targetBlock: 'output' });
+      }
+      if (slotKey === 'post' && ui.postEnabled && (!ch.unsegmented || isGroupActiveForCurrentChar('postWrappers'))) {
+        const post = (config.templates.postWrappers || []).find(w => w.id === ui.activePostId);
+        if (post) items.push({ kind: 'wrapper', wrapperGroup: 'postWrappers', label: 'Пост-обёртка: ' + post.label, preview: clip(post.text), targetBlock: 'output' });
+      }
+      const packItem = getActivePackItem();
+      if (slotKey === 'pose' && (!ch.unsegmented || isGroupActiveForCurrentChar('poses'))) {
+        if (ui.activeExtPose && ui.activeExtPose.pose) items.push({ kind: 'extPose', label: 'Внешний каталог: ' + (ui.activeExtPose.label || 'Поза'), preview: clip(ui.activeExtPose.pose), targetBlock: 'photoScene', sceneTab: 'external' });
+        else if (packItem && packItem.pose) items.push({ kind: 'pack', label: 'Пак: ' + (packItem.label || 'Поза'), preview: clip(packItem.pose), targetBlock: 'photoScene', sceneTab: 'poses' });
+        else { const p = (config.templates.poses || []).find(x => x.id === ui.activePoseId); if (p) items.push({ kind: 'pose', label: 'Поза: ' + p.label, preview: clip(p.text), targetBlock: 'photoScene', sceneTab: 'poses' }); }
+      }
+      if (slotKey === 'framing' && (!ch.unsegmented || isGroupActiveForCurrentChar('framings'))) {
+        if (ui.activeExtPose && ui.activeExtPose.angle) items.push({ kind: 'extPose', label: 'Внешний ракурс', preview: clip(ui.activeExtPose.angle), targetBlock: 'photoScene', sceneTab: 'external' });
+        else if (packItem && packItem.angle) items.push({ kind: 'pack', label: 'Пак: ракурс', preview: clip(packItem.angle), targetBlock: 'photoScene', sceneTab: 'framings' });
+        else { const f = (config.templates.framings || []).find(x => x.id === ui.activeFramingId); if (f) items.push({ kind: 'framing', label: 'Ракурс: ' + f.label, preview: clip(f.text), targetBlock: 'photoScene', sceneTab: 'framings' }); }
+      }
+      if (slotKey === 'emotion' && (!ch.unsegmented || isGroupActiveForCurrentChar('emotions'))) {
+        if (packItem && packItem.emotion) items.push({ kind: 'pack', label: 'Пак: эмоция', preview: clip(packItem.emotion), targetBlock: 'photoScene', sceneTab: 'emotions' });
+        else { const e = (config.templates.emotions || []).find(x => x.id === ui.activeEmotionId); if (e) items.push({ kind: 'emotion', label: 'Эмоция: ' + e.label, preview: clip(e.text), targetBlock: 'photoScene', sceneTab: 'emotions' }); }
+      }
+    }
+    return { slotKey, label: getPromptSlotLabel(slotKey, false), shortLabel: getPromptSlotLabel(slotKey, true), color: getGroupColor(meta.colorGroup), enabled, items, isEmpty: items.length === 0 };
+  }
+
+  function buildAssemblyTreeText() {
+    const ch = getActiveChar();
+    const preset = getActivePromptOrderPreset();
+    const order = (preset && Array.isArray(preset.order) && preset.order.length) ? preset.order : DEFAULT_PROMPT_ORDER_PRESETS[0].order;
+    const lines = [];
+    lines.push('🌳 Дерево сборки промпта — Brandon Library v4.4');
+    lines.push('Персонаж: ' + (ch ? ch.name : 'не выбран') + ' | Пресет порядка: ' + (preset ? preset.name : 'Классический'));
+    lines.push('');
+    order.forEach((slotKey, idx) => {
+      const info = inspectPromptSlotData(slotKey);
+      const isLastSlot = idx === order.length - 1;
+      const branch = isLastSlot ? '└── ' : '├── ';
+      const subPrefix = isLastSlot ? '    ' : '│   ';
+      lines.push(branch + (idx + 1) + '. ' + info.label + ' [' + (info.enabled ? 'ВКЛ' : 'ВЫКЛ') + ']');
+      if (!info.items.length) {
+        lines.push(subPrefix + '└── (пусто)');
+      } else {
+        info.items.forEach((it, j) => {
+          const leaf = j === info.items.length - 1 ? '└── ' : '├── ';
+          lines.push(subPrefix + leaf + it.label + (it.preview ? ': ' + it.preview : ''));
+        });
+      }
+    });
+    lines.push('');
+    lines.push('Вот текущая схема сборки моего промпта — посоветуй, в каком порядке лучше расположить слоты и сегменты под мою задачу/модель.');
+    return lines.join('\n');
+  }
+
+  function pulseElements(els) {
+    (els || []).forEach(el => {
+      if (!el) return;
+      el.classList.remove('is-slot-pulse');
+      void el.offsetWidth;
+      el.classList.add('is-slot-pulse');
+      setTimeout(() => el.classList.remove('is-slot-pulse'), 2400);
+    });
+  }
+
+  function openAddSegmentForSlot(slotKey) {
+    ui.wbAddSlotOpen = true;
+    ui.wbNewSlotPrefill = VALID_PROMPT_SLOT_KEYS.has(slotKey) ? slotKey : 'character';
+    ui.poHelperSlotKey = '';
+    if (config.collapsedBlocks && config.collapsedBlocks.character) { config.collapsedBlocks.character = false; saveState(); }
+    renderWorkspace();
+    focusWorkspaceBlock('character');
+    setTimeout(() => {
+      const form = document.getElementById('wbAddSegForm');
+      const nameIn = document.getElementById('wbNewSlotName');
+      if (form) { form.scrollIntoView({ behavior: 'smooth', block: 'center' }); pulseElements([form]); }
+      if (nameIn) nameIn.focus();
+    }, 120);
+  }
+
+  function jumpToPromptSlot(slotKey, specificSegKey) {
+    const info = inspectPromptSlotData(slotKey);
+    const boundSegKeys = info.items.filter(it => it.kind === 'segment' && it.segKey).map(it => it.segKey);
+    ui.poHelperSlotKey = info.isEmpty ? slotKey : '';
+    if (specificSegKey) {
+      if (config.collapsedBlocks && config.collapsedBlocks.character) { config.collapsedBlocks.character = false; saveState(); }
+      renderWorkspace();
+      focusWorkspaceBlock('character');
+      setTimeout(() => {
+        const card = document.querySelector('.seg-card[data-seg-key="' + CSS.escape(specificSegKey) + '"]');
+        if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); pulseElements([card]); }
+      }, 120);
+      return;
+    }
+    if (slotKey === 'pose' || slotKey === 'framing' || slotKey === 'emotion') {
+      ui.sceneTab = slotKey === 'pose' ? 'poses' : (slotKey === 'framing' ? 'framings' : 'emotions');
+      if (config.collapsedBlocks && config.collapsedBlocks.photoScene) { config.collapsedBlocks.photoScene = false; saveState(); }
+      renderWorkspace();
+      focusWorkspaceBlock('photoScene');
+      if (boundSegKeys.length) {
+        setTimeout(() => {
+          const cards = boundSegKeys.map(k => document.querySelector('.seg-card[data-seg-key="' + CSS.escape(k) + '"]')).filter(Boolean);
+          pulseElements(cards);
+        }, 140);
+      }
+      return;
+    }
+    if (slotKey === 'pre' || slotKey === 'post') {
+      const grp = slotKey === 'pre' ? 'preWrappers' : 'postWrappers';
+      renderWorkspace();
+      setTimeout(() => {
+        const box = document.querySelector('.wrapper-box[data-wrapper-group="' + grp + '"]');
+        if (box) { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); pulseElements([box]); }
+        if (boundSegKeys.length) {
+          const cards = boundSegKeys.map(k => document.querySelector('.seg-card[data-seg-key="' + CSS.escape(k) + '"]')).filter(Boolean);
+          pulseElements(cards);
+        }
+      }, 80);
+      return;
+    }
+    if (config.collapsedBlocks && config.collapsedBlocks.character) { config.collapsedBlocks.character = false; saveState(); }
+    renderWorkspace();
+    if (!info.isEmpty) {
+      focusWorkspaceBlock('character');
+      if (boundSegKeys.length) {
+        setTimeout(() => {
+          const cards = boundSegKeys.map(k => document.querySelector('.seg-card[data-seg-key="' + CSS.escape(k) + '"]')).filter(Boolean);
+          if (cards[0]) cards[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          pulseElements(cards);
+        }, 120);
+      }
+    }
+  }
+
   // Prompt Assembly returning structured colored fragments ordered by active Prompt Order preset
   function buildPromptFragments() {
     const ch = getActiveChar();
@@ -3149,16 +3457,18 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     const preset = getActivePromptOrderPreset();
     const order = (preset && Array.isArray(preset.order) && preset.order.length) ? preset.order : DEFAULT_PROMPT_ORDER_PRESETS[0].order;
     const enabled = (preset && preset.enabled) ? preset.enabled : {};
+    const sepSeg = ui.promptMode === 'tags' ? ', ' : ' ';
     const slots = {};
     const setSlot = (slotKey, group, text) => {
       const clean = (text || '').replace(/\*\*/g, '').trim();
-      if (clean) slots[slotKey] = { group, text: clean, color: getGroupColor(group) };
+      if (!clean) return;
+      if (slots[slotKey]) slots[slotKey].text = slots[slotKey].text + sepSeg + clean;
+      else slots[slotKey] = { slotKey, group, text: clean, color: getGroupColor(group) };
     };
-
     if (ch.unsegmented) {
       if (!ch.rawAllowModify) {
         const clean = (ch.rawPrompt || '').replace(/\*\*/g, '').trim();
-        return clean ? [{ group: 'raw', text: clean, color: getGroupColor('raw') }] : [];
+        return clean ? [{ slotKey: 'character', group: 'raw', text: clean, color: getGroupColor('raw') }] : [];
       }
       if (ui.preEnabled && isGroupActiveForCurrentChar('preWrappers')) {
         const pre = config.templates.preWrappers.find(w => w.id === ui.activePreId);
@@ -3185,69 +3495,69 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         if (post) setSlot('post', 'postWrappers', post.text);
       }
     } else {
-      // Standard segmented character
       if (ui.preEnabled) {
         const pre = config.templates.preWrappers.find(w => w.id === ui.activePreId);
         if (pre) setSlot('pre', 'preWrappers', pre.text);
       }
-
       const neutralDefaults = {
         pose: 'Natural relaxed standing pose.',
         framing: 'Medium full shot, eye-level camera.',
         emotion: 'Calm natural expression.',
         background: 'Clean neutral studio background, soft diffused lighting.'
       };
-
-      const segParts = [];
+      const boundBySlot = {};
       getOrderedEffectiveSegments(ch).forEach(seg => {
         if (seg.enabled === false) return;
         if (seg.key === 'gender' && ch.subgroup === UNGROUPED_ID) return;
         let val = ui.promptMode === 'full' ? seg.text : (ui.promptMode === 'short' ? (seg.short || seg.text) : (seg.tags || seg.short || seg.text));
         val = (val || '').replace(/\*\*/g, '').trim();
         if (!val && ui.skipEmpty) return;
-        if (val) segParts.push(val);
+        if (!val) return;
+        const targetSlot = getSegmentSlot(seg.key, seg.label);
+        if (!boundBySlot[targetSlot]) boundBySlot[targetSlot] = [];
+        boundBySlot[targetSlot].push(val);
       });
-      const sepSeg = ui.promptMode === 'tags' ? ', ' : ' ';
-      if (segParts.length) setSlot('character', 'character', segParts.join(sepSeg));
-
+      if (boundBySlot.character && boundBySlot.character.length) setSlot('character', 'character', boundBySlot.character.join(sepSeg));
       const bgVal = ui.promptMode === 'tags' ? (ch.background_tags || ch.background) : (ui.promptMode === 'short' ? (ch.background_short || ch.background) : ch.background);
       if (bgVal && bgVal.trim()) setSlot('background', 'raw', bgVal.trim());
-      else if (ui.neutralFill) setSlot('background', 'raw', neutralDefaults.background);
-
+      if (boundBySlot.background && boundBySlot.background.length) setSlot('background', 'raw', boundBySlot.background.join(sepSeg));
+      else if (!slots.background && ui.neutralFill) setSlot('background', 'raw', neutralDefaults.background);
       const packItem = getActivePackItem();
       if (ui.activeExtPose && ui.activeExtPose.pose) {
         setSlot('pose', 'poses', ui.activeExtPose.pose);
         if (ui.activeExtPose.angle) setSlot('framing', 'framings', ui.activeExtPose.angle);
         const emExt = config.templates.emotions.find(e => e.id === ui.activeEmotionId);
         if (emExt) setSlot('emotion', 'emotions', ui.promptMode === 'tags' ? (emExt.tags || emExt.text) : (ui.promptMode === 'short' ? (emExt.short || emExt.text) : emExt.text));
-        else if (ui.neutralFill) setSlot('emotion', 'emotions', neutralDefaults.emotion);
+        else if (ui.neutralFill && !(boundBySlot.emotion && boundBySlot.emotion.length)) setSlot('emotion', 'emotions', neutralDefaults.emotion);
       } else if (packItem) {
         if (packItem.pose) setSlot('pose', 'poses', packItem.pose);
-        else if (ui.neutralFill) setSlot('pose', 'poses', neutralDefaults.pose);
+        else if (ui.neutralFill && !(boundBySlot.pose && boundBySlot.pose.length)) setSlot('pose', 'poses', neutralDefaults.pose);
         if (packItem.angle) setSlot('framing', 'framings', packItem.angle);
-        else if (ui.neutralFill) setSlot('framing', 'framings', neutralDefaults.framing);
+        else if (ui.neutralFill && !(boundBySlot.framing && boundBySlot.framing.length)) setSlot('framing', 'framings', neutralDefaults.framing);
         if (packItem.emotion) setSlot('emotion', 'emotions', packItem.emotion);
-        else if (ui.neutralFill) setSlot('emotion', 'emotions', neutralDefaults.emotion);
+        else if (ui.neutralFill && !(boundBySlot.emotion && boundBySlot.emotion.length)) setSlot('emotion', 'emotions', neutralDefaults.emotion);
       } else {
         const pose = config.templates.poses.find(p => p.id === ui.activePoseId);
         if (pose) setSlot('pose', 'poses', ui.promptMode === 'tags' ? (pose.tags || pose.text) : (ui.promptMode === 'short' ? (pose.short || pose.text) : pose.text));
-        else if (ui.neutralFill) setSlot('pose', 'poses', neutralDefaults.pose);
-
+        else if (ui.neutralFill && !(boundBySlot.pose && boundBySlot.pose.length)) setSlot('pose', 'poses', neutralDefaults.pose);
         const fr = config.templates.framings.find(f => f.id === ui.activeFramingId);
         if (fr) setSlot('framing', 'framings', ui.promptMode === 'tags' ? (fr.tags || fr.text) : (ui.promptMode === 'short' ? (fr.short || fr.text) : fr.text));
-        else if (ui.neutralFill) setSlot('framing', 'framings', neutralDefaults.framing);
-
+        else if (ui.neutralFill && !(boundBySlot.framing && boundBySlot.framing.length)) setSlot('framing', 'framings', neutralDefaults.framing);
         const em = config.templates.emotions.find(e => e.id === ui.activeEmotionId);
         if (em) setSlot('emotion', 'emotions', ui.promptMode === 'tags' ? (em.tags || em.text) : (ui.promptMode === 'short' ? (em.short || em.text) : em.text));
-        else if (ui.neutralFill) setSlot('emotion', 'emotions', neutralDefaults.emotion);
+        else if (ui.neutralFill && !(boundBySlot.emotion && boundBySlot.emotion.length)) setSlot('emotion', 'emotions', neutralDefaults.emotion);
       }
-
       if (ui.postEnabled) {
         const post = config.templates.postWrappers.find(w => w.id === ui.activePostId);
         if (post) setSlot('post', 'postWrappers', post.text);
       }
+      ['pre', 'pose', 'framing', 'emotion', 'post'].forEach(sk => {
+        if (boundBySlot[sk] && boundBySlot[sk].length) {
+          const meta = getPromptSlotMeta(sk);
+          setSlot(sk, meta.colorGroup, boundBySlot[sk].join(sepSeg));
+        }
+      });
     }
-
     const frags = [];
     order.forEach(slotKey => {
       if (enabled[slotKey] === false) return;
@@ -3861,6 +4171,8 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       const section = document.createElement('section');
       section.className = 'wb-block glass' + (blk.hidden ? ' hidden-block' : '') + (blk.locked ? ' is-locked' : '') + (isCollapsed ? ' is-collapsed' : '');
       section.dataset.blockId = blk.id;
+      const blkTint = config.blockTints && config.blockTints[blk.id];
+      if (blkTint) section.dataset.blockTint = blkTint;
       section.style.gridColumn = 'span ' + Math.max(1, Math.min(12, Number(blk.colSpan || 6)));
       if (config.fonts.blockFonts && config.fonts.blockFonts[blk.id]) {
         const bf = (window.BUILTIN_FONTS || []).concat(config.fonts.customFonts || []).find(f => f.id === config.fonts.blockFonts[blk.id]);
@@ -4434,8 +4746,10 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
 
     updatePromptOutputOnly();
 
-    // v4.2: Collapsible "⇄ Порядок сборки промпта" (Prompt Assembly Order & Model Presets)
+    // v4.2/v4.4: Collapsible "⇄ Порядок сборки промпта" + Interactive Slot Bindings
     renderPromptOrderPanel(container);
+    // v4.4: Collapsible "🌳 Дерево сборки" (Assembly Dependency Tree)
+    renderAssemblyTreePanel(container);
 
     // Pre-Prompt & Post-Prompt Wrappers (outside copy box, disabled by default, with color swatch & delete)
     renderWrapperSubBlock(container, 'preWrappers', t('preWrapperTitle'), ui.preEnabled, ui.activePreId, (en) => { ui.preEnabled = en; }, (id) => { ui.activePreId = id; });
@@ -5120,6 +5434,12 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
                     '<label>' + escHtml(t('grpPost')) + '</label>' + makeColorSwatchHtml('postWrappers') + '</div>';
       }
 
+      const renderBlockTintDots = (bid) => {
+        const curTint = (config.blockTints && config.blockTints[bid]) || '';
+        return '<div class="tint-dots-row">' + BLOCK_TINTS.map(tn =>
+          '<button type="button" class="tint-dot-btn' + (curTint === tn.id ? ' active' : '') + '" data-tint-block="' + escHtml(bid) + '" data-tint-val="' + escHtml(tn.id) + '" title="' + escHtml(tn.label) + '" style="background:' + escHtml(tn.dot) + '"></button>'
+        ).join('') + '</div>';
+      };
       bodyEl.innerHTML =
         '<div class="setting-group" data-focused-window="' + escHtml(blk.id) + '">' +
           '<h4><span>' + escHtml(winTitle) + '</span><button class="btn xs" id="resetWinBtn">' + escHtml(t('resetWindow')) + '</button></h4>' +
@@ -5127,20 +5447,29 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           '<input class="text-input" id="winTitleIn" value="' + escHtml(winTitle) + '" />' +
           '<label class="row-inline" style="cursor:pointer;color:var(--fg)"><input type="checkbox" id="winVisCb" ' + (!blk.hidden ? 'checked' : '') + ' /> Visible</label>' +
           '<div class="row-inline"><label>Width (2-12): ' + blk.colSpan + '/12</label><input type="range" min="2" max="12" value="' + blk.colSpan + '" id="winSpanRng" style="flex:1" /></div>' +
+          '<div class="row-inline" style="justify-content:space-between"><label>Оттенок стекла</label>' + renderBlockTintDots(blk.id) + '</div>' +
           '<label>' + escHtml(t('tabFonts')) + '</label>' +
           '<select class="select-input" id="winFontSel">' + fontOpts(config.fonts.blockFonts[blk.id] || '') + '</select>' +
           colorHtml +
         '</div>';
-
       bodyEl.querySelector('#winTitleIn').oninput = (e) => { config.customBlockTitles[blk.id] = e.target.value.trim(); saveState(); renderWorkspace(); };
       bodyEl.querySelector('#winVisCb').onchange = (e) => { blk.hidden = !e.target.checked; saveState(); renderWorkspace(); };
       bodyEl.querySelector('#winSpanRng').oninput = (e) => { blk.colSpan = Number(e.target.value); saveState(); renderWorkspace(); };
       bodyEl.querySelector('#winFontSel').onchange = (e) => { config.fonts.blockFonts[blk.id] = e.target.value; saveState(); renderWorkspace(); };
+      bodyEl.querySelectorAll('.tint-dot-btn').forEach(btn => {
+        btn.onclick = () => {
+          if (!config.blockTints) config.blockTints = {};
+          const v = btn.dataset.tintVal || '';
+          if (v) config.blockTints[blk.id] = v; else delete config.blockTints[blk.id];
+          saveState(); renderWorkspace(); renderSettingsDrawer();
+        };
+      });
       bodyEl.querySelector('#resetWinBtn').onclick = () => {
         const def = DEFAULT_BLOCKS.find(x => x.id === blk.id);
         if (def) { blk.colSpan = def.colSpan; blk.hidden = false; }
         delete config.customBlockTitles[blk.id];
         delete config.fonts.blockFonts[blk.id];
+        if (config.blockTints) delete config.blockTints[blk.id];
         saveState(); renderWorkspace(); renderSettingsDrawer();
       };
       bindColorSwatches(bodyEl);
@@ -5223,6 +5552,18 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           '<input type="file" id="bgFileIn" accept="image/*" hidden />' +
         '</div>' +
         '<div class="row-inline"><label>' + escHtml(t('bgOpacity')) + '</label><input type="range" id="bgOpRng" min="0" max="1" step="0.05" value="' + (config.bgPhoto.opacity != null ? config.bgPhoto.opacity : 0.28) + '" /></div>' +
+        '<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px;display:flex;flex-direction:column;gap:4px">' +
+          '<div class="row-inline" style="justify-content:space-between"><span style="font-size:12px;font-weight:600;color:var(--fg)">Оттенки блоков (стекло)</span><button class="btn xs" id="resetBlockTintsBtn">↺ Сбросить цвета блоков</button></div>' +
+          config.blocks.slice().sort((a, b) => a.order - b.order).map(blk => {
+            const curTint = (config.blockTints && config.blockTints[blk.id]) || '';
+            return '<div class="tint-blk-row">' +
+              '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + escHtml(config.customBlockTitles[blk.id] || t(blk.titleKey)) + '</span>' +
+              '<div class="tint-dots-row">' + BLOCK_TINTS.map(tn =>
+                '<button type="button" class="tint-dot-btn' + (curTint === tn.id ? ' active' : '') + '" data-tint-block="' + escHtml(blk.id) + '" data-tint-val="' + escHtml(tn.id) + '" title="' + escHtml(tn.label) + '" style="background:' + escHtml(tn.dot) + '"></button>'
+              ).join('') + '</div>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
       '</div>' +
 
       // 4. Fonts
@@ -5293,7 +5634,22 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     };
     bodyEl.querySelector('#clrBgBtn').onclick = () => { config.bgPhoto.dataUrl = ''; saveState(); applyVisualSettings(); };
     bodyEl.querySelector('#bgOpRng').oninput = (e) => { config.bgPhoto.opacity = Number(e.target.value); saveState(); applyVisualSettings(); };
-    bodyEl.querySelector('#resetThemeBtn').onclick = () => { config.theme = makeDefaultConfig().theme; config.bgPhoto = makeDefaultConfig().bgPhoto; saveState(); applyVisualSettings(); renderSettingsDrawer(); };
+    bodyEl.querySelector('#resetThemeBtn').onclick = () => { config.theme = makeDefaultConfig().theme; config.bgPhoto = makeDefaultConfig().bgPhoto; config.blockTints = {}; saveState(); applyVisualSettings(); renderWorkspace(); renderSettingsDrawer(); };
+    bodyEl.querySelectorAll('.tint-dot-btn').forEach(btn => {
+      btn.onclick = () => {
+        if (!config.blockTints) config.blockTints = {};
+        const bid = btn.dataset.tintBlock;
+        const val = btn.dataset.tintVal || '';
+        if (val) config.blockTints[bid] = val; else delete config.blockTints[bid];
+        saveState(); renderWorkspace(); renderSettingsDrawer();
+      };
+    });
+    const resetTintsBtn = bodyEl.querySelector('#resetBlockTintsBtn');
+    if (resetTintsBtn) resetTintsBtn.onclick = () => {
+      config.blockTints = {};
+      saveState(); renderWorkspace(); renderSettingsDrawer();
+      showToast('Оттенки блоков сброшены к теме по умолчанию');
+    };
     bodyEl.querySelector('#fBodySel').onchange = (e) => { config.fonts.body = e.target.value || 'modern-sans'; saveState(); applyVisualSettings(); };
     bodyEl.querySelector('#fHeadSel').onchange = (e) => { config.fonts.heading = e.target.value || 'modern-sans'; saveState(); applyVisualSettings(); };
     bodyEl.querySelector('#fPromptSel').onchange = (e) => { config.fonts.prompt = e.target.value || 'mono-code'; saveState(); applyVisualSettings(); };
@@ -5373,19 +5729,22 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       if (!confirm('Сбросить пользовательские слоты сегментов и раскладку столбцов?')) return;
       const prev = {
         slots: deepClone(config.customSegmentSlots || []),
+        bindings: deepClone(config.segmentSlotBindings || {}),
         cols: config.workbenchCols,
         layout: deepClone(config.workbenchLayout || {}),
         h: config.workbenchCardHeight,
         compact: config.workbenchCompact
       };
       config.customSegmentSlots = [];
+      config.segmentSlotBindings = {};
       config.workbenchCols = 3;
       config.workbenchLayout = {};
       config.workbenchCardHeight = 0;
       config.workbenchCompact = false;
       saveState(); renderWorkspace();
-      showToast('Слоты и раскладка сегментов сброшены', 'Отменить', () => {
+      showToast('Слоты, привязки и раскладка сегментов сброшены', 'Отменить', () => {
         config.customSegmentSlots = prev.slots;
+        config.segmentSlotBindings = prev.bindings;
         config.workbenchCols = prev.cols;
         config.workbenchLayout = prev.layout;
         config.workbenchCardHeight = prev.h;
@@ -6580,7 +6939,7 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     const pre = ui.preEnabled ? (config.templates.preWrappers || []).find(x => x.id === ui.activePreId) : null;
     const post = ui.postEnabled ? (config.templates.postWrappers || []).find(x => x.id === ui.activePostId) : null;
     const activeSegs = ch && !ch.unsegmented
-      ? deepClone(getOrderedEffectiveSegments(ch).filter(s => s.enabled !== false && ((s.text && s.text.trim()) || (s.short && s.short.trim()) || (s.tags && s.tags.trim()))))
+      ? deepClone(getOrderedEffectiveSegments(ch).filter(s => s.enabled !== false && ((s.text && s.text.trim()) || (s.short && s.short.trim()) || (s.tags && s.tags.trim())))).map(s => Object.assign(s, { slot: getSegmentSlot(s.key, s.label) }))
       : [];
     return {
       id: 'seq_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5),
@@ -6610,23 +6969,24 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
 
     const slotText = {};
     if (card.preWrapper && card.preWrapper.text) slotText.pre = clean(card.preWrapper.text);
+    const segSep = ui.promptMode === 'tags' ? ', ' : ' ';
+    const pushSlotTxt = (sk, txt) => { const c = clean(txt); if (!c) return; slotText[sk] = slotText[sk] ? (slotText[sk] + segSep + c) : c; };
     if (card.unsegmented) {
-      slotText.character = clean(card.rawPrompt);
+      pushSlotTxt('character', card.rawPrompt);
     } else {
-      const segSep = ui.promptMode === 'tags' ? ', ' : ' ';
-      const segVals = [];
+      if (card.background) pushSlotTxt('background', card.background);
       (card.segments || []).forEach(s => {
         if (s.enabled === false) return;
         const v = clean(ui.promptMode === 'tags' ? (s.tags || s.short || s.text) : (ui.promptMode === 'short' ? (s.short || s.text) : s.text));
-        if (v) segVals.push(v);
+        if (!v) return;
+        const sk = VALID_PROMPT_SLOT_KEYS.has(s.slot) ? s.slot : getSegmentSlot(s.key, s.label);
+        pushSlotTxt(sk, v);
       });
-      if (segVals.length) slotText.character = segVals.join(segSep);
-      if (card.background) slotText.background = clean(card.background);
     }
-    if (card.pose && card.pose.text) slotText.pose = clean(card.pose.text);
-    if (card.framing && card.framing.text) slotText.framing = clean(card.framing.text);
-    if (card.emotion && card.emotion.text) slotText.emotion = clean(card.emotion.text);
-    if (card.postWrapper && card.postWrapper.text) slotText.post = clean(card.postWrapper.text);
+    if (card.pose && card.pose.text) pushSlotTxt('pose', card.pose.text);
+    if (card.framing && card.framing.text) pushSlotTxt('framing', card.framing.text);
+    if (card.emotion && card.emotion.text) pushSlotTxt('emotion', card.emotion.text);
+    if (card.postWrapper && card.postWrapper.text) pushSlotTxt('post', card.postWrapper.text);
 
     const parts = [];
     order.forEach(slotKey => {
@@ -8042,18 +8402,16 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
 
 
   // =========================================================================
-  // Brandon Library v4.2 — Collapsible Prompt Assembly Order & Model Presets
+  // Brandon Library v4.2/v4.4 — Collapsible Prompt Assembly Order, Live Slot Jump, Slot Renaming & Assembly Tree
   // =========================================================================
 
   function renderPromptOrderPanel(container) {
     const preset = getActivePromptOrderPreset();
     const presets = config.promptOrderPresets || DEFAULT_PROMPT_ORDER_PRESETS;
     const isOpen = Boolean(config.promptOrderExpanded);
-
     const panel = document.createElement('div');
     panel.className = 'po-panel';
     panel.id = 'promptOrderPanel';
-
     const toggleBtn = document.createElement('button');
     toggleBtn.className = 'po-toggle-bar';
     toggleBtn.id = 'promptOrderToggleBtn';
@@ -8062,23 +8420,12 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     toggleBtn.innerHTML =
       '<span style="display:inline-flex;align-items:center;gap:7px"><span>⇄ Порядок сборки промпта</span><span class="po-active-pill" id="poActiveBadge">Порядок: ' + escHtml(preset.name) + '</span></span>' +
       '<span style="color:var(--mut);font-size:12px">' + (isOpen ? '▾ Свернуть' : '▸ Настроить') + '</span>';
-    toggleBtn.onclick = () => {
-      config.promptOrderExpanded = !config.promptOrderExpanded;
-      saveState();
-      renderWorkspace();
-    };
+    toggleBtn.onclick = () => { config.promptOrderExpanded = !config.promptOrderExpanded; saveState(); renderWorkspace(); };
     panel.appendChild(toggleBtn);
-
-    if (!isOpen) {
-      container.appendChild(panel);
-      return;
-    }
-
+    if (!isOpen) { container.appendChild(panel); return; }
     const body = document.createElement('div');
     body.className = 'po-body';
     body.id = 'promptOrderBody';
-
-    // 1. Preset Switcher Pills
     const pills = document.createElement('div');
     pills.className = 'po-preset-pills';
     presets.forEach(pr => {
@@ -8088,29 +8435,17 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       b.dataset.poPreset = pr.id;
       b.textContent = pr.name;
       if (pr.logic) b.title = pr.logic;
-      b.onclick = () => {
-        config.activePromptOrderId = pr.id;
-        saveState();
-        renderWorkspace();
-      };
+      b.onclick = () => { config.activePromptOrderId = pr.id; saveState(); renderWorkspace(); };
       pills.appendChild(b);
     });
     body.appendChild(pills);
-
-    if (preset.desc) {
-      const d = document.createElement('div');
-      d.className = 'po-desc';
-      d.textContent = preset.desc;
-      body.appendChild(d);
-    }
+    if (preset.desc) { const d = document.createElement('div'); d.className = 'po-desc'; d.textContent = preset.desc; body.appendChild(d); }
     const logicText = preset.logic || (DEFAULT_PROMPT_ORDER_PRESETS.find(x => x.id === preset.id)?.logic) || 'Пользовательский порядок сборки: настройте последовательность блоков под вашу модель.';
     const lg = document.createElement('div');
     lg.className = 'po-logic-hint';
     lg.id = 'poLogicHint';
     lg.innerHTML = '<span class="po-logic-badge">Логика</span><span>' + escHtml(logicText) + '</span>';
     body.appendChild(lg);
-
-    // 2. Separator selector
     const sepRow = document.createElement('div');
     sepRow.className = 'row-inline';
     sepRow.innerHTML =
@@ -8121,80 +8456,100 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
         '<option value=". "' + (preset.separator === '. ' ? ' selected' : '') + '>Точка (. )</option>' +
         '<option value="\n"' + (preset.separator === '\n' ? ' selected' : '') + '>Новая строка (\n)</option>' +
       '</select>';
-    sepRow.querySelector('#poSepSel').onchange = (e) => {
-      preset.separator = e.target.value;
-      saveState();
-      renderWorkspace();
-    };
+    sepRow.querySelector('#poSepSel').onchange = (e) => { preset.separator = e.target.value; saveState(); renderWorkspace(); };
     body.appendChild(sepRow);
-
-    // 3. Reorderable Slot Rows (HTML5 Drag-and-Drop + ↑/↓ buttons + ON/OFF toggle)
     const rowsWrap = document.createElement('div');
     rowsWrap.className = 'po-rows';
     rowsWrap.id = 'promptOrderRows';
     let dragSlotIdx = -1;
-
     const moveSlot = (fromIdx, toIdx) => {
       if (fromIdx < 0 || toIdx < 0 || fromIdx >= preset.order.length || toIdx >= preset.order.length || fromIdx === toIdx) return;
       const [m] = preset.order.splice(fromIdx, 1);
       preset.order.splice(toIdx, 0, m);
-      saveState();
-      renderWorkspace();
+      saveState(); renderWorkspace();
     };
-
     (preset.order || []).forEach((slotKey, idx) => {
-      const meta = PROMPT_ORDER_SLOTS.find(s => s.key === slotKey) || { key: slotKey, label: slotKey, colorGroup: 'character' };
+      const meta = getPromptSlotMeta(slotKey);
+      const info = inspectPromptSlotData(slotKey);
       const isOn = preset.enabled ? (preset.enabled[slotKey] !== false) : true;
+      const isEditing = ui.poEditingSlotKey === slotKey;
       const row = document.createElement('div');
       row.className = 'po-row' + (isOn ? '' : ' is-off');
-      row.draggable = true;
+      row.draggable = !isEditing;
       row.dataset.slotKey = slotKey;
+      const cntHtml = info.isEmpty ? '<span class="po-slot-cnt is-empty">пусто</span>' : '<span class="po-slot-cnt">' + info.items.length + '</span>';
+      const centerHtml = isEditing
+        ? '<input type="text" class="po-slot-ren-in" value="' + escHtml(info.label) + '" placeholder="' + escHtml(meta.label) + '" />' +
+          '<button type="button" class="btn xs primary po-ren-save" title="Сохранить название">✓</button>' +
+          '<button type="button" class="btn xs po-ren-cancel" title="Отмена">✕</button>'
+        : '<button type="button" class="po-slot-lbl-btn" title="Кликните, чтобы перейти к редактированию этого слота">' +
+            '<span class="po-slot-lbl-text">' + escHtml(info.label) + '</span>' + cntHtml +
+          '</button>';
       row.innerHTML =
         '<div class="po-row-left">' +
           '<span class="po-drag-grip" title="Перетащите строку">⋮⋮</span>' +
           '<span class="po-slot-num">' + (idx + 1) + '.</span>' +
           '<input type="checkbox" class="po-slot-cb"' + (isOn ? ' checked' : '') + ' title="Включить / выключить блок" />' +
           '<span class="po-slot-dot" style="background:' + escHtml(getGroupColor(meta.colorGroup)) + '"></span>' +
-          '<span class="po-slot-lbl">' + escHtml(meta.label) + '</span>' +
+          centerHtml +
         '</div>' +
         '<div class="po-row-actions">' +
+          (!isEditing ? '<button type="button" class="btn xs po-rename-btn" title="Переименовать слот под себя">✎</button>' : '') +
           '<button type="button" class="btn xs po-up-btn" title="Поднять выше"' + (idx === 0 ? ' disabled' : '') + '>↑</button>' +
           '<button type="button" class="btn xs po-dn-btn" title="Опустить ниже"' + (idx === preset.order.length - 1 ? ' disabled' : '') + '>↓</button>' +
         '</div>';
-
-      row.querySelector('.po-slot-cb').onchange = (e) => {
-        if (!preset.enabled) preset.enabled = {};
-        preset.enabled[slotKey] = e.target.checked;
-        saveState();
-        renderWorkspace();
-      };
+      row.querySelector('.po-slot-cb').onchange = (e) => { if (!preset.enabled) preset.enabled = {}; preset.enabled[slotKey] = e.target.checked; saveState(); renderWorkspace(); };
+      if (isEditing) {
+        const renIn = row.querySelector('.po-slot-ren-in');
+        const commitRen = () => {
+          const val = (renIn.value || '').trim();
+          if (!config.promptOrderLabels) config.promptOrderLabels = {};
+          if (!val || val === meta.label) delete config.promptOrderLabels[slotKey];
+          else config.promptOrderLabels[slotKey] = val;
+          ui.poEditingSlotKey = ''; saveState(); renderWorkspace(); showToast('Название слота обновлено');
+        };
+        row.querySelector('.po-ren-save').onclick = commitRen;
+        row.querySelector('.po-ren-cancel').onclick = () => { ui.poEditingSlotKey = ''; renderWorkspace(); };
+        renIn.onkeydown = (e) => { if (e.key === 'Enter') commitRen(); else if (e.key === 'Escape') { ui.poEditingSlotKey = ''; renderWorkspace(); } };
+        setTimeout(() => { renIn.focus(); renIn.select(); }, 30);
+      } else {
+        row.querySelector('.po-slot-lbl-btn').onclick = () => jumpToPromptSlot(slotKey);
+        row.querySelector('.po-rename-btn').onclick = (e) => { e.stopPropagation(); ui.poEditingSlotKey = slotKey; renderWorkspace(); };
+      }
       row.querySelector('.po-up-btn').onclick = () => moveSlot(idx, idx - 1);
       row.querySelector('.po-dn-btn').onclick = () => moveSlot(idx, idx + 1);
-
-      row.ondragstart = (e) => {
-        dragSlotIdx = idx;
-        row.classList.add('dragging');
-        e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/plain', String(idx));
-      };
-      row.ondragend = () => {
-        dragSlotIdx = -1;
-        row.classList.remove('dragging');
-        rowsWrap.querySelectorAll('.po-row').forEach(el => el.classList.remove('drag-over'));
-      };
+      row.ondragstart = (e) => { if (isEditing) { e.preventDefault(); return; } dragSlotIdx = idx; row.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(idx)); };
+      row.ondragend = () => { dragSlotIdx = -1; row.classList.remove('dragging'); rowsWrap.querySelectorAll('.po-row').forEach(el => el.classList.remove('drag-over')); };
       row.ondragover = (e) => { e.preventDefault(); if (dragSlotIdx !== idx) row.classList.add('drag-over'); };
       row.ondragleave = () => row.classList.remove('drag-over');
-      row.ondrop = (e) => {
-        e.preventDefault();
-        row.classList.remove('drag-over');
-        const from = dragSlotIdx >= 0 ? dragSlotIdx : parseInt(e.dataTransfer.getData('text/plain'), 10);
-        if (!isNaN(from) && from !== idx) moveSlot(from, idx);
-      };
+      row.ondrop = (e) => { e.preventDefault(); row.classList.remove('drag-over'); const from = dragSlotIdx >= 0 ? dragSlotIdx : parseInt(e.dataTransfer.getData('text/plain'), 10); if (!isNaN(from) && from !== idx) moveSlot(from, idx); };
       rowsWrap.appendChild(row);
     });
     body.appendChild(rowsWrap);
-
-    // 4. Preset Save / Overwrite / Reset / Delete Controls
+    if (ui.poHelperSlotKey) {
+      const hInfo = inspectPromptSlotData(ui.poHelperSlotKey);
+      const helper = document.createElement('div');
+      helper.className = 'po-slot-helper';
+      helper.id = 'poSlotHelper';
+      let extraBtn = '';
+      if (ui.poHelperSlotKey === 'pre') extraBtn = '<button type="button" class="btn xs" id="poHelperEnableWrapBtn">Включить пре-обёртку</button>';
+      else if (ui.poHelperSlotKey === 'post') extraBtn = '<button type="button" class="btn xs" id="poHelperEnableWrapBtn">Включить пост-обёртку</button>';
+      else if (['pose', 'framing', 'emotion'].includes(ui.poHelperSlotKey)) extraBtn = '<button type="button" class="btn xs" id="poHelperTabBtn">Перейти в каталог</button>';
+      helper.innerHTML =
+        '<span>Слот <strong>«' + escHtml(hInfo.label) + '»</strong> пока пуст — добавьте сегмент прямо сюда или выберите готовый пресет.</span>' +
+        '<div class="po-slot-helper-actions">' +
+          '<button type="button" class="btn xs primary" id="poHelperAddSegBtn">+ Добавить сегмент в «' + escHtml(hInfo.shortLabel) + '»</button>' +
+          extraBtn +
+          '<button type="button" class="btn xs" id="poHelperCloseBtn" title="Скрыть">✕</button>' +
+        '</div>';
+      helper.querySelector('#poHelperAddSegBtn').onclick = () => openAddSegmentForSlot(ui.poHelperSlotKey);
+      const enW = helper.querySelector('#poHelperEnableWrapBtn');
+      if (enW) enW.onclick = () => { if (ui.poHelperSlotKey === 'pre') ui.preEnabled = true; else ui.postEnabled = true; ui.poHelperSlotKey = ''; renderWorkspace(); };
+      const tabB = helper.querySelector('#poHelperTabBtn');
+      if (tabB) tabB.onclick = () => { ui.sceneTab = ui.poHelperSlotKey === 'pose' ? 'poses' : (ui.poHelperSlotKey === 'framing' ? 'framings' : 'emotions'); ui.poHelperSlotKey = ''; renderWorkspace(); focusWorkspaceBlock('photoScene'); };
+      helper.querySelector('#poHelperCloseBtn').onclick = () => { ui.poHelperSlotKey = ''; renderWorkspace(); };
+      body.appendChild(helper);
+    }
     const ctrl = document.createElement('div');
     ctrl.className = 'po-controls-bar';
     ctrl.innerHTML =
@@ -8202,66 +8557,108 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       '<button type="button" class="btn xs primary" id="poSaveNewBtn">Сохранить как новый пресет</button>' +
       '<button type="button" class="btn xs" id="poOverwriteBtn">Перезаписать текущий</button>' +
       '<button type="button" class="btn xs" id="poResetBtn">Сбросить к оригиналу</button>' +
+      '<button type="button" class="btn xs" id="poResetLabelsBtn" title="Вернуть стандартные подписи всех 7 слотов">↺ Сбросить названия слотов</button>' +
       (!preset.builtin ? '<button type="button" class="btn xs danger" id="poDelBtn">Удалить</button>' : '');
-
     ctrl.querySelector('#poSaveNewBtn').onclick = () => {
       const rawName = (ctrl.querySelector('#poPresetNameIn').value || '').trim();
       const name = rawName || ('Мой порядок #' + (presets.length + 1));
-      const created = {
-        id: 'po_custom_' + Date.now().toString(36),
-        name,
-        desc: 'Пользовательский порядок сборки промпта.',
-        builtin: false,
-        separator: preset.separator || 'auto',
-        order: deepClone(preset.order),
-        enabled: deepClone(preset.enabled || {})
-      };
-      config.promptOrderPresets.push(created);
-      config.activePromptOrderId = created.id;
-      saveState();
-      renderWorkspace();
-      showToast('Пресет порядка «' + name + '» сохранён');
+      const created = { id: 'po_custom_' + Date.now().toString(36), name, desc: 'Пользовательский порядок сборки промпта.', builtin: false, separator: preset.separator || 'auto', order: deepClone(preset.order), enabled: deepClone(preset.enabled || {}) };
+      config.promptOrderPresets.push(created); config.activePromptOrderId = created.id; saveState(); renderWorkspace(); showToast('Пресет порядка «' + name + '» сохранён');
     };
     ctrl.querySelector('#poOverwriteBtn').onclick = () => {
       const rawName = (ctrl.querySelector('#poPresetNameIn').value || '').trim();
       if (!preset.builtin && rawName) preset.name = rawName;
-      saveState();
-      renderWorkspace();
-      showToast('Пресет «' + preset.name + '» обновлён');
+      saveState(); renderWorkspace(); showToast('Пресет «' + preset.name + '» обновлён');
     };
     ctrl.querySelector('#poResetBtn').onclick = () => {
       const orig = DEFAULT_PROMPT_ORDER_PRESETS.find(d => d.id === preset.id) || DEFAULT_PROMPT_ORDER_PRESETS[0];
-      preset.order = deepClone(orig.order);
-      preset.enabled = deepClone(orig.enabled);
-      preset.separator = orig.separator;
+      preset.order = deepClone(orig.order); preset.enabled = deepClone(orig.enabled); preset.separator = orig.separator;
+      config.promptOrderLabels = {};
       if (!preset.builtin) config.activePromptOrderId = 'po-classic';
-      saveState();
-      renderWorkspace();
-      showToast('Порядок сброшен к оригиналу');
+      ui.poEditingSlotKey = ''; ui.poHelperSlotKey = '';
+      saveState(); renderWorkspace(); showToast('Порядок и названия слотов сброшены к оригиналу');
+    };
+    ctrl.querySelector('#poResetLabelsBtn').onclick = () => {
+      config.promptOrderLabels = {}; ui.poEditingSlotKey = ''; saveState(); renderWorkspace(); showToast('Названия слотов возвращены к стандартным');
     };
     const delBtn = ctrl.querySelector('#poDelBtn');
     if (delBtn && !preset.builtin) {
       delBtn.onclick = () => {
         if (!confirm('Точно удалить пресет порядка «' + preset.name + '»?')) return;
-        const idx = config.promptOrderPresets.findIndex(p => p.id === preset.id);
-        if (idx < 0) return;
-        const removed = config.promptOrderPresets.splice(idx, 1)[0];
-        config.activePromptOrderId = 'po-classic';
-        saveState();
-        renderWorkspace();
-        showToast('Пресет «' + removed.name + '» удалён', 'Отменить', () => {
-          config.promptOrderPresets.splice(idx, 0, removed);
-          config.activePromptOrderId = removed.id;
-          saveState();
-          renderWorkspace();
-        }, 5000);
+        const idx = config.promptOrderPresets.findIndex(p => p.id === preset.id); if (idx < 0) return;
+        const removed = config.promptOrderPresets.splice(idx, 1)[0]; config.activePromptOrderId = 'po-classic'; saveState(); renderWorkspace();
+        showToast('Пресет «' + removed.name + '» удалён', 'Отменить', () => { config.promptOrderPresets.splice(idx, 0, removed); config.activePromptOrderId = removed.id; saveState(); renderWorkspace(); }, 5000);
       };
     }
-    body.appendChild(ctrl);
-    panel.appendChild(body);
-    container.appendChild(panel);
+    body.appendChild(ctrl); panel.appendChild(body); container.appendChild(panel);
   }
 
+  function renderAssemblyTreePanel(container) {
+    const preset = getActivePromptOrderPreset();
+    const order = (preset && Array.isArray(preset.order) && preset.order.length) ? preset.order : DEFAULT_PROMPT_ORDER_PRESETS[0].order;
+    const isOpen = Boolean(config.assemblyTreeExpanded);
+    const slotInfos = order.map(sk => inspectPromptSlotData(sk));
+    const filledCount = slotInfos.filter(x => x.enabled && !x.isEmpty).length;
+    const panel = document.createElement('div');
+    panel.className = 'at-panel';
+    panel.id = 'assemblyTreePanel';
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'at-toggle-bar';
+    toggleBtn.id = 'assemblyTreeToggleBtn';
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    toggleBtn.innerHTML =
+      '<span style="display:inline-flex;align-items:center;gap:7px"><span>🌳 Дерево сборки</span><span class="po-active-pill">' + filledCount + '/' + order.length + ' заполнено</span></span>' +
+      '<span style="color:var(--mut);font-size:12px">' + (isOpen ? '▾ Свернуть' : '▸ Показать') + '</span>';
+    toggleBtn.onclick = () => { config.assemblyTreeExpanded = !config.assemblyTreeExpanded; saveState(); renderWorkspace(); };
+    panel.appendChild(toggleBtn);
+    if (!isOpen) { container.appendChild(panel); return; }
+    const body = document.createElement('div');
+    body.className = 'at-body';
+    body.id = 'assemblyTreeBody';
+    const acts = document.createElement('div');
+    acts.className = 'at-actions';
+    acts.innerHTML =
+      '<button type="button" class="btn xs primary" id="copyTreeForAiBtn">📋 Скопировать схему для ИИ</button>' +
+      '<button type="button" class="btn xs" id="askTreeInLlmBtn">✦ Спросить в LLM-студии</button>';
+    acts.querySelector('#copyTreeForAiBtn').onclick = () => copyTextPlain(buildAssemblyTreeText(), 'Схема дерева скопирована для ИИ!');
+    acts.querySelector('#askTreeInLlmBtn').onclick = () => { ui.llmSourceKind = 'tree'; ui.llmSourceLabel = 'Дерево сборки'; sendContextToLlm({ draft: buildAssemblyTreeText() }); };
+    body.appendChild(acts);
+    const treeWrap = document.createElement('div');
+    treeWrap.className = 'at-tree';
+    treeWrap.id = 'assemblyTreeVisual';
+    slotInfos.forEach((info, idx) => {
+      const node = document.createElement('div');
+      node.className = 'at-slot-node' + (info.enabled ? '' : ' is-off');
+      node.dataset.treeSlot = info.slotKey;
+      const head = document.createElement('div');
+      head.className = 'at-slot-head';
+      head.innerHTML =
+        '<span class="at-slot-title"><span class="po-slot-dot" style="background:' + escHtml(info.color) + '"></span><span>' + (idx + 1) + '. ' + escHtml(info.label) + '</span></span>' +
+        '<span class="at-slot-state' + (info.enabled ? '' : ' off') + '">' + (info.enabled ? 'ВКЛ' : 'ВЫКЛ') + '</span>';
+      head.onclick = () => jumpToPromptSlot(info.slotKey);
+      node.appendChild(head);
+      const children = document.createElement('div');
+      children.className = 'at-children';
+      if (!info.items.length) {
+        const emp = document.createElement('div');
+        emp.className = 'at-empty-item';
+        emp.innerHTML = '<span>(пусто)</span><button type="button" class="btn xs at-add-slot-btn" title="Добавить сегмент в этот слот">+ Добавить</button>';
+        emp.querySelector('.at-add-slot-btn').onclick = (e) => { e.stopPropagation(); openAddSegmentForSlot(info.slotKey); };
+        children.appendChild(emp);
+      } else {
+        info.items.forEach(it => {
+          const row = document.createElement('div');
+          row.className = 'at-child-item';
+          row.innerHTML = '<span class="at-child-lbl">' + escHtml(it.label) + '</span><span class="at-child-prev">' + escHtml(it.preview) + '</span>';
+          row.onclick = () => jumpToPromptSlot(info.slotKey, it.segKey || '');
+          children.appendChild(row);
+        });
+      }
+      node.appendChild(children); treeWrap.appendChild(node);
+    });
+    body.appendChild(treeWrap); panel.appendChild(body); container.appendChild(panel);
+  }
 
   // =========================================================================
   // Brandon Library v4.3 — Character Segment Workbench, Mirror Resolver, Reset Modal & Drawer UX
@@ -8521,40 +8918,45 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
       const addForm = document.createElement('div');
       addForm.className = 'wb-add-form';
       addForm.id = 'wbAddSegForm';
+      const prefillSlot = VALID_PROMPT_SLOT_KEYS.has(ui.wbNewSlotPrefill) ? ui.wbNewSlotPrefill : 'character';
+      const slotOptsHtml = PROMPT_ORDER_SLOTS.map(s => '<option value="' + escHtml(s.key) + '"' + (s.key === prefillSlot ? ' selected' : '') + '>' + escHtml(getPromptSlotLabel(s.key, true)) + '</option>').join('');
       addForm.innerHTML =
-        '<input type="text" class="text-input" id="wbNewSlotName" style="flex:1 1 150px;font-size:12px" placeholder="Название слота (напр. Фон, Татуировки, Аура)..." />' +
-        '<input type="text" class="text-input" id="wbNewSlotText" style="flex:2 1 220px;font-size:12px" placeholder="Текст для текущего персонажа (необязательно)..." />' +
+        '<input type="text" class="text-input" id="wbNewSlotName" style="flex:1 1 140px;font-size:12px" placeholder="Название слота (напр. Фон, Татуировки, Свет)..." />' +
+        '<select class="select-input" id="wbNewSlotTarget" style="width:auto;min-width:130px;padding:5px 8px;font-size:12px" title="Слот в порядке сборки промпта">' + slotOptsHtml + '</select>' +
+        '<input type="text" class="text-input" id="wbNewSlotText" style="flex:2 1 200px;font-size:12px" placeholder="Текст для текущего персонажа (необязательно)..." />' +
         '<button type="button" class="btn xs primary" id="wbNewSlotSaveBtn">Добавить</button>' +
         '<button type="button" class="btn xs" id="wbNewSlotCancelBtn">Отмена</button>' +
-        '<div style="width:100%;font-size:11px;color:var(--mut)">Новый слот появится сквозным у всех персонажей (пустым и не мешая промпту, пока не заполнен).</div>';
-
+        '<div style="width:100%;font-size:11px;color:var(--mut)">Слот в промпте подбирается автоматически по названию (можно изменить вручную). Новый сегмент появится сквозным у всех персонажей.</div>';
+      let manualSlotPicked = Boolean(ui.wbNewSlotPrefill && ui.wbNewSlotPrefill !== 'character');
+      const nameInputEl = addForm.querySelector('#wbNewSlotName');
+      const targetSelEl = addForm.querySelector('#wbNewSlotTarget');
+      targetSelEl.onchange = () => { manualSlotPicked = true; };
+      nameInputEl.oninput = () => { if (!manualSlotPicked) targetSelEl.value = detectDefaultSlotForSegment(nameInputEl.value, ''); };
       const submitSlot = () => {
-        const label = (addForm.querySelector('#wbNewSlotName').value || '').trim();
+        const label = (nameInputEl.value || '').trim();
         const initText = (addForm.querySelector('#wbNewSlotText').value || '').trim();
         if (!label) { showToast('Введите название сегмента'); return; }
+        const chosenSlot = VALID_PROMPT_SLOT_KEYS.has(targetSelEl.value) ? targetSelEl.value : detectDefaultSlotForSegment(label, '');
         const slug = 'slot_' + label.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '_').replace(/^_+|_+$/g, '').slice(0, 24) + '_' + Date.now().toString(36).slice(-3);
         let existingSlot = (config.customSegmentSlots || []).find(s => s.label.toLowerCase() === label.toLowerCase());
         if (!existingSlot) {
-          existingSlot = { key: slug, label };
+          existingSlot = { key: slug, label, slot: chosenSlot };
           if (!Array.isArray(config.customSegmentSlots)) config.customSegmentSlots = [];
           config.customSegmentSlots.push(existingSlot);
-          saveState();
-        }
+        } else { existingSlot.slot = chosenSlot; }
+        setSegmentSlot(existingSlot.key, chosenSlot);
         let seg = remix.segments.find(s => s.key === existingSlot.key);
         if (!seg) {
           seg = { key: existingSlot.key, label: existingSlot.label, text: initText, short: '', tags: '', enabled: true, locked: false, _opened: true };
           remix.segments.push(seg);
-        } else {
-          seg._opened = true; seg.enabled = true; if (initText) seg.text = initText;
-        }
-        remix.dirty = true;
-        ui.wbAddSlotOpen = false;
+        } else { seg._opened = true; seg.enabled = true; if (initText) seg.text = initText; }
+        remix.dirty = true; ui.wbAddSlotOpen = false; ui.wbNewSlotPrefill = '';
         renderWorkspace();
-        showToast('Сквозной слот «' + existingSlot.label + '» добавлен');
+        showToast('Сегмент «' + existingSlot.label + '» → слот «' + getPromptSlotLabel(chosenSlot, true) + '»');
       };
       addForm.querySelector('#wbNewSlotSaveBtn').onclick = submitSlot;
-      addForm.querySelector('#wbNewSlotCancelBtn').onclick = () => { ui.wbAddSlotOpen = false; renderWorkspace(); };
-      addForm.querySelector('#wbNewSlotName').onkeydown = (e) => { if (e.key === 'Enter') submitSlot(); };
+      addForm.querySelector('#wbNewSlotCancelBtn').onclick = () => { ui.wbAddSlotOpen = false; ui.wbNewSlotPrefill = ''; renderWorkspace(); };
+      nameInputEl.onkeydown = (e) => { if (e.key === 'Enter') submitSlot(); };
       container.appendChild(addForm);
     }
 
@@ -8666,12 +9068,22 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
               '</label>' +
             '</div>' +
             '<div class="seg-card-actions">' +
-              '<button type="button" class="seg-icon-btn seg-prev-btn" title="Предыдущий вариант из библиотеки">◀</button>' +
-              '<button type="button" class="seg-icon-btn seg-next-btn" title="Следующий вариант из библиотеки">▶</button>' +
-              '<button type="button" class="seg-icon-btn seg-pick-btn" title="Выбрать вариант из списка (' + pool.length + ')">▾</button>' +
-              '<button type="button" class="seg-icon-btn seg-rand-btn" title="Случайный вариант для этого сегмента">🎲</button>' +
-              '<button type="button" class="seg-icon-btn seg-lock-btn' + (seg.locked ? ' active' : '') + '" title="' + (seg.locked ? 'Открепить сегмент' : 'Закрепить от случайного микса') + '">' + (seg.locked ? '🔒' : '🔓') + '</button>' +
-              '<button type="button" class="seg-icon-btn del seg-del-btn" title="Удалить сегмент">×</button>' +
+              (() => {
+                const curSlot = getSegmentSlot(seg.key, seg.label);
+                const sMeta = getPromptSlotMeta(curSlot);
+                const isDef = curSlot === 'character';
+                return '<select class="seg-slot-select ' + (isDef ? 'is-default' : 'is-custom-slot') + '" style="--slot-clr:' + escHtml(getGroupColor(sMeta.colorGroup)) + '" title="Слот в порядке сборки промпта">' +
+                  PROMPT_ORDER_SLOTS.map(s => '<option value="' + escHtml(s.key) + '"' + (s.key === curSlot ? ' selected' : '') + '>↳ ' + escHtml(getPromptSlotLabel(s.key, true)) + '</option>').join('') +
+                '</select>';
+              })() +
+              '<div class="seg-card-btns">' +
+                '<button type="button" class="seg-icon-btn seg-prev-btn" title="Предыдущий вариант из библиотеки">◀</button>' +
+                '<button type="button" class="seg-icon-btn seg-next-btn" title="Следующий вариант из библиотеки">▶</button>' +
+                '<button type="button" class="seg-icon-btn seg-pick-btn" title="Выбрать вариант из списка (' + pool.length + ')">▾</button>' +
+                '<button type="button" class="seg-icon-btn seg-rand-btn" title="Случайный вариант для этого сегмента">🎲</button>' +
+                '<button type="button" class="seg-icon-btn seg-lock-btn' + (seg.locked ? ' active' : '') + '" title="' + (seg.locked ? 'Открепить сегмент' : 'Закрепить от случайного микса') + '">' + (seg.locked ? '🔒' : '🔓') + '</button>' +
+                '<button type="button" class="seg-icon-btn del seg-del-btn" title="Удалить сегмент">×</button>' +
+              '</div>' +
             '</div>' +
           '</div>' +
           '<textarea class="seg-text-area" placeholder="Опишите сегмент...">' + escHtml(seg.text || '') + '</textarea>';
@@ -8732,6 +9144,16 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
           const nextIdx = curIdx < 0 ? 0 : (curIdx + delta + pool.length) % pool.length;
           seg.text = pool[nextIdx].text; remix.dirty = true; renderWorkspace();
         };
+        const slotSelEl = card.querySelector('.seg-slot-select');
+        if (slotSelEl) {
+          slotSelEl.onclick = (e) => e.stopPropagation();
+          slotSelEl.onchange = (e) => {
+            const nextSlot = e.target.value;
+            setSegmentSlot(seg.key, nextSlot);
+            renderWorkspace();
+            showToast('«' + (seg.label || seg.key) + '» → слот «' + getPromptSlotLabel(nextSlot, true) + '»');
+          };
+        }
         card.querySelector('.seg-prev-btn').onclick = () => cyclePool(-1);
         card.querySelector('.seg-next-btn').onclick = () => cyclePool(1);
         card.querySelector('.seg-pick-btn').onclick = () => { ui.wbPickerSegKey = (ui.wbPickerSegKey === seg.key ? '' : seg.key); renderWorkspace(); };
@@ -9017,7 +9439,14 @@ window.INITIAL_CHARACTERS = [{"id": "lgb-sufixese", "name": "LGB-Sufixese", "sub
     loadPackIntoWorkspace,
     buildSequenceCardPrompt,
     collectSegmentTemplates,
-    openManualCharModal
+    openManualCharModal,
+    detectDefaultSlotForSegment,
+    getSegmentSlot,
+    setSegmentSlot,
+    getPromptSlotLabel,
+    inspectPromptSlotData,
+    buildAssemblyTreeText,
+    jumpToPromptSlot
   };
 })();
 
