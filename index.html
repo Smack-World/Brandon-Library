@@ -25,10 +25,10 @@ h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background
 .body{padding:clamp(16px,3vw,24px);display:flex;flex-direction:column;gap:10px;flex:1}
 .body h2{margin:0;font-size:22px;font-weight:620}
 .sub{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.c1 .sub,.c3 .sub{color:var(--a1)}.c2 .sub{color:var(--a2)}
+.c1 .sub,.c3 .sub,.c4 .sub{color:var(--a1)}.c2 .sub{color:var(--a2)}
 .body p{margin:0;color:var(--mut);flex:1}
 .btn{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:14px;color:var(--tx);text-decoration:none;font-weight:560;border:1px solid var(--line);background:rgba(255,255,255,.07);transition:background .2s,border-color .2s}
-.c3 .btn{border-color:rgba(185,167,255,.5);background:rgba(185,167,255,.14)}
+.c4 .btn,.c3 .btn{border-color:rgba(185,167,255,.5);background:rgba(185,167,255,.14)}
 .c1 .btn{border-color:rgba(185,167,255,.5);background:rgba(185,167,255,.14)}
 .c2 .btn{border-color:rgba(111,214,196,.5);background:rgba(111,214,196,.13)}
 .btn:hover{background:rgba(255,255,255,.14)}
@@ -52,10 +52,19 @@ footer a{color:var(--a1)}
 </header>
 <main>
 <div class="grid">
+<article class="card c4">
+<img src="brandon-library-v4/screenshots/v4_desktop_llm.png" alt="Brandon Library v4: локальная LLM-студия, системные промпты и конвейер датасетов LoRA" loading="lazy">
+<div class="body">
+<span class="sub">Новое · LLM Studio + LoRA Conveyor</span>
+<h2>Brandon Library v4</h2>
+<p>Всё из v3 + встроенная локальная LLM-студия (Ollama, LM Studio, KoboldCPP, llama.cpp), менеджер системных промптов с drag-and-drop и отменой удаления, конвейер JSON-паков поз для датасетов LoRA, подсказки «С чего начать?» и единое скроллируемое полотно для планшетов и смартфонов.</p>
+<a class="btn" href="brandon-library-v4/">Открыть v4 →</a>
+</div>
+</article>
 <article class="card c3">
 <img src="brandon-library-v3/screenshots/v3-desktop.png" alt="Brandon Library v3 (Editable Edition): редактируемая библиотека" loading="lazy">
 <div class="body">
-<span class="sub">Новое · Editable Edition</span>
+<span class="sub">Editable Edition</span>
 <h2>Brandon Library v3</h2>
 <p>113 персонажей и редактируемый шаблон: языки RU / EN / 中文, перетаскивание и растягивание блоков мышью, режим ПК и смартфона, свои подгруппы, 4 режима JSON, ветка «Без сегментов», обёртки «До/После промта», темы и шрифты.</p>
 <a class="btn" href="brandon-library-v3/">Открыть v3 →</a>
