@@ -1,6 +1,27 @@
 # Brandon Library
 
-## Новое: Brandon Library v3 (Editable Edition) · New: v3
+## Актуальная версия: Brandon Library v4.4 · Latest: v4.4
+
+- **Открыть онлайн / Open Online:** https://smack-world.github.io/Brandon-Library/brandon-library-v4/
+- **Скачать для оффлайна / Download Offline (Latest Release):** https://github.com/Smack-World/Brandon-Library/releases/latest
+
+**RU.** Актуальная автономная сборка конструктора промтов и персонажей (работает в любом браузере, онлайн и полностью оффлайн, подходит для любого генератора изображений — ComfyUI, SwarmUI и др.).
+- Единый рабочий стол конструктора, дерево категорий и сегментов, удобная сортировка порядка блоков промта.
+- Поддержка внешних каталогов поз и материалов, экспорт/импорт персонажей в JSON и сохранение собственных сборок.
+- Безопасный сброс к базовым настройкам и откат удалений (Undo), адаптация под ПК, планшет и смартфон.
+
+**EN.** Latest standalone prompt & character builder (runs in any browser, online or fully offline, compatible with any image generator — ComfyUI, SwarmUI, etc.).
+- Unified workbench, category/segment tree, and flexible prompt block ordering.
+- External pose/reference catalog links, JSON character import/export, and custom standalone saves.
+- Safe reset-to-defaults with Undo protection, responsive across desktop, tablet, and mobile.
+
+| ПК · Desktop (`v4.4`) | Смартфон · Mobile (`v4.4`) |
+|---|---|
+| ![Brandon Library v4.4 — ПК](brandon-library-v4/screenshots/v44-desktop-tree.png) | ![Brandon Library v4.4 — смартфон](brandon-library-v4/screenshots/v44-mobile.png) |
+
+---
+
+## Предыдущая версия: Brandon Library v3 (Editable Edition) · Previous: v3
 
 **RU.** Редактируемая версия библиотеки: **113 персонажей** (все 112 из оригинальной Brandon Library + LGB-Sufixese). Открыть онлайн: https://smack-world.github.io/Brandon-Library/brandon-library-v3/ · файл для скачивания: [`brandon-library-v3/Brandon-Library-v3.html`](brandon-library-v3/Brandon-Library-v3.html). Оригинальные сборки остались на своих местах.
 
